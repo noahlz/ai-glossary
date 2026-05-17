@@ -1,12 +1,12 @@
 # AI Glossary
 
-A working glossary of GenAI terminology, concepts, and jargon for AI professionals.
+A working glossary of GenAI terminology, concepts, and jargon.
 
 [`glossary.md`](./glossary.md)
 
 ## Attribution
 
-**Reseach and Synthes:** [Claude](https://www.anthropic.com/claude) (Anthropic)
+**Reseach and Synthesis:** [Claude](https://www.anthropic.com/claude) (Anthropic)
 **Prompting and HITL:** [@noahlz](https://github.com/noahlz)
 
 ## License

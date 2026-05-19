@@ -128,11 +128,13 @@ The process of further training a pre-trained model on a smaller, domain-specifi
 
 ### Embeddings
 
-Numerical representations of data, such as text, images, or audio, in which semantic meaning is encoded as vectors. An embedding is a list of floating-point numbers that captures semantic meaning, such that two pieces of text with similar meaning produce vectors that are close together in vector space. For example, in an embedding space, "king" and "queen" sit near each other because of their semantic relationship.
+Numerical representations of data, such as text, images, or audio, in which semantic meaning is encoded as vectors. An embedding is a list of floating-point numbers that captures semantic meaning, such that two pieces of text with similar meaning produce vectors that are close together in vector space. For example, in an embedding space, "king" and "queen" sit near each other because of their semantic relationship. Modern contextual embeddings produced by transformer encoders descend from earlier static word embeddings such as Word2Vec (Mikolov et al., 2013) and GloVe (Pennington et al., 2014), which assigned a single vector per word type. The shift to contextual embeddings was driven by ELMo and BERT, where the vector for a token depends on the surrounding sentence.
 
 **Sources:**
 - ["Vector Embeddings"](https://keymakr.com/blog/vector-embeddings-explained-semantic-search-llm-integration-guide/) (Keymakr)
 - ["Vector Databases and Embeddings"](https://medium.com/data-science-collective/vector-databases-and-embeddings-the-foundation-of-semantic-search-d7db677af9ae) (Medium)
+- ["Efficient Estimation of Word Representations in Vector Space"](https://arxiv.org/abs/1301.3781) (Mikolov et al., 2013 – Word2Vec)
+- ["GloVe: Global Vectors for Word Representation"](https://nlp.stanford.edu/projects/glove/) (Pennington, Socher & Manning, 2014)
 
 > **Mix-up: Embedding vs. encoding vs. vector.** A vector is the generic mathematical object, an ordered list of numbers. An encoding is any deterministic mapping from data into a structured representation, including simple schemes like one-hot or ASCII. An embedding is a specific kind of learned vector representation, typically dense and low-dimensional, where geometric proximity reflects semantic similarity. All embeddings are vectors and a form of encoding, but not all vectors or encodings are embeddings. The distinction matters when an architecture document says "we will encode the documents" (ambiguous) versus "we will embed the documents into a vector store" (a specific semantic retrieval design).
 >
@@ -155,6 +157,359 @@ A search technique that understands the intent and contextual meaning behind a q
 - ["Understanding Semantic Search"](https://dev.to/derrickryangiggs/understanding-semantic-search-vector-embeddings-and-similarity-search-2ahp) (DEV Community)
 - ["How do vector embeddings work in semantic search?"](https://milvus.io/ai-quick-reference/how-do-vector-embeddings-work-in-semantic-search) (Milvus)
 - ["Vector Databases and Embeddings"](https://medium.com/data-science-collective/vector-databases-and-embeddings-the-foundation-of-semantic-search-d7db677af9ae) (Medium)
+
+## Learning Paradigms
+
+### Reinforcement Learning (RL)
+
+A learning paradigm in which an agent interacts with an environment, takes actions according to a policy, and updates that policy based on a scalar reward signal. The formalism (agent, environment, state, action, reward, policy, value function) was codified by Sutton and Barto and predates modern LLMs by decades. RL drove DeepMind's Atari-playing DQN in 2013 and AlphaGo's defeat of Lee Sedol in 2016, both well before the generative-AI era. RLHF and RLAIF (defined later in this glossary) are LLM-era applications of the same machinery, and recent reasoning models such as OpenAI's o1 and DeepSeek-R1 use RL with verifiable rewards – math and code problems where correctness can be checked automatically – to train chain-of-thought behavior without human preference labels.
+
+**Sources:**
+- ["Reinforcement Learning: An Introduction (2nd ed.)"](http://incompleteideas.net/book/the-book-2nd.html) (Sutton & Barto)
+- ["What is reinforcement learning?"](https://www.ibm.com/think/topics/reinforcement-learning) (IBM Think)
+- ["AlphaGo"](https://deepmind.google/research/projects/alphago/) (Google DeepMind)
+- ["DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"](https://arxiv.org/abs/2501.12948) (arXiv)
+
+### Supervised Learning
+
+A learning paradigm in which a model is trained on labeled input-output pairs and learns to predict the output for new inputs. The two canonical task types are classification (discrete labels, such as spam vs. not-spam) and regression (continuous values, such as house price). Most pre-LLM industrial machine learning – credit scoring, fraud detection, churn prediction, ad click-through prediction, recommendation ranking – is supervised, and most of that work continues unchanged in production today. The label is the expensive ingredient, which is why later paradigms in this section spend so much effort avoiding the need for one.
+
+**Sources:**
+- ["What is supervised learning?"](https://www.ibm.com/think/topics/supervised-learning) (IBM Think)
+- ["Supervised learning"](https://en.wikipedia.org/wiki/Supervised_learning) (Wikipedia)
+
+### Unsupervised Learning
+
+A learning paradigm that works on unlabeled data and tries to uncover structure rather than predict a target. The main task families are clustering (grouping similar items, with k-means as the textbook algorithm), dimensionality reduction (compressing many features into a few, with PCA as the textbook algorithm), and density estimation. Unsupervised methods are common in exploratory data analysis, customer segmentation, and anomaly detection, where no ground-truth label exists or where labeling every example would be impractical.
+
+**Sources:**
+- ["What is unsupervised learning?"](https://www.ibm.com/think/topics/unsupervised-learning) (IBM Think)
+- ["Unsupervised learning"](https://en.wikipedia.org/wiki/Unsupervised_learning) (Wikipedia)
+
+### Self-Supervised Learning
+
+A learning paradigm in which the supervision signal is generated from the input data itself rather than from external human labels. Next-token prediction in LLMs is the canonical example – the "label" for any position in a text is simply the next token already present in the corpus, so any pile of text becomes a labeled dataset for free. BERT-style masked language modeling (predict the hidden word) and CLIP-style image-text contrastive learning (match each image to its caption) are other widely used variants. Yann LeCun has argued that self-supervised learning is the "dark matter of intelligence" because most of what humans and animals learn arrives without explicit labels, and that the scale of unlabeled data is what makes foundation-model pre-training possible.
+
+**Sources:**
+- ["Self-supervised learning: The dark matter of intelligence"](https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/) (Meta AI)
+- ["What is self-supervised learning?"](https://www.ibm.com/think/topics/self-supervised-learning) (IBM Think)
+
+### Semi-Supervised Learning
+
+A learning paradigm that combines a small labeled dataset with a much larger unlabeled one, using the unlabeled data to improve a model that the labels alone could not adequately train. Common techniques include pseudo-labeling (train on the labeled set, then label the unlabeled set with the model's own predictions and retrain) and consistency regularization (require the model to give the same answer on different augmentations of the same input). Semi-supervised methods are most valuable when labels are expensive (medical imaging, legal review) but raw data is abundant.
+
+**Sources:**
+- ["What is semi-supervised learning?"](https://www.ibm.com/think/topics/semi-supervised-learning) (IBM Think)
+- ["Semi-supervised learning"](https://en.wikipedia.org/wiki/Semi-supervised_learning) (Wikipedia)
+
+### Transfer Learning
+
+The principle of reusing a model trained on one task or domain as the starting point for another, on the assumption that the representations learned upstream carry useful information downstream. Pre-training followed by fine-tuning is the canonical modern instance, but transfer learning predates LLMs by years – the standard computer-vision recipe of the mid-2010s was to take a CNN pre-trained on ImageNet and fine-tune it for medical imaging, satellite imagery, or industrial inspection. Transfer learning is a strategy, not a specific algorithm, and any technique that propagates knowledge from one model to another (feature extraction, fine-tuning, LoRA, knowledge distillation) qualifies.
+
+**Sources:**
+- ["What is transfer learning?"](https://www.ibm.com/think/topics/transfer-learning) (IBM Think)
+- ["Transfer learning"](https://en.wikipedia.org/wiki/Transfer_learning) (Wikipedia)
+
+### Federated Learning
+
+A distributed training paradigm in which many clients (phones, hospitals, banks) collaboratively train a shared model while their raw data never leaves the device or organization. Each client trains locally on its own data, sends only model updates (gradients or weights) to a central server, and the server aggregates those updates into a new global model. The approach was formalized by McMahan et al. in 2017 with the FedAvg algorithm, and Google has deployed it in production for Gboard next-word prediction. Federated learning is attractive in regulated domains (healthcare, finance) where the data is too sensitive to centralize, though it does not by itself guarantee privacy – update messages can still leak information without additional defenses such as differential privacy or secure aggregation.
+
+**Sources:**
+- ["Federated Learning: Collaborative Machine Learning without Centralized Training Data"](https://research.google/blog/federated-learning-collaborative-machine-learning-without-centralized-training-data/) (Google Research)
+- ["Communication-Efficient Learning of Deep Networks from Decentralized Data"](https://arxiv.org/abs/1602.05629) (McMahan et al., arXiv)
+- ["What is federated learning?"](https://www.ibm.com/think/topics/federated-learning) (IBM Think)
+
+> **Mix-up: Supervised vs. unsupervised vs. self-supervised.** Self-supervised learning is technically a form of unsupervised learning, since no human annotator ever writes a label, and older textbooks lump them together. In practice the field now treats self-supervised as a distinct third category because the training signal is predictive – the model is asked to predict a held-out part of the input from the rest – rather than merely structure-revealing in the way clustering or PCA are. Conflating the three obscures why LLM pre-training works: it is not that the model is "finding hidden structure" in text, it is that the model is solving billions of self-generated supervised prediction problems whose answers happen to be free.
+>
+> **Sources:**
+> - ["Self-supervised learning: The dark matter of intelligence"](https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/) (Meta AI)
+> - ["What is self-supervised learning?"](https://www.ibm.com/think/topics/self-supervised-learning) (IBM Think)
+
+> **Mix-up: Transfer learning vs. fine-tuning vs. pre-training.** These three overlap but are not synonyms, and using them interchangeably hides important engineering decisions. Transfer learning is the general principle of reusing a model across tasks. Pre-training is the upstream phase that produces the reusable model, typically on a large generic corpus with self-supervised objectives. Fine-tuning is one downstream adaptation step, and even "fine-tuning" hides a family of options: full-parameter SFT, LoRA and other parameter-efficient methods, frozen-feature extraction, and continued pre-training on in-domain data. "We used transfer learning" by itself tells you nothing about which of those choices was made, how much compute it took, or what the resulting model can be expected to do.
+>
+> **Sources:**
+> - ["What is transfer learning?"](https://www.ibm.com/think/topics/transfer-learning) (IBM Think)
+> - ["What is parameter-efficient fine-tuning?"](https://www.ibm.com/think/topics/parameter-efficient-fine-tuning) (IBM Think)
+
+## Neural Network Fundamentals
+
+### Neural Network
+
+A neural network is a model composed of layers of simple units, each computing a weighted sum of its inputs followed by a non-linear activation. The weights are the learnable parameters, fit by gradient descent against a loss function. The simplest case is the multilayer perceptron (MLP) – an input layer, one or more fully connected hidden layers, and an output layer. Despite the brain metaphor in the name, modern neural networks are better understood as parameterized differentiable functions than as biological models. The transformer is one specific neural network architecture, not a separate category.
+
+**Sources:**
+- ["Neural network (machine learning)"](https://en.wikipedia.org/wiki/Neural_network_(machine_learning)) (Wikipedia)
+- ["What is a neural network?"](https://www.ibm.com/think/topics/neural-networks) (IBM Think)
+
+### Deep Learning
+
+Deep learning is the subset of machine learning that uses neural networks with many hidden layers, allowing the model to learn a hierarchy of features – edges to textures to object parts in vision, characters to words to phrases in language – rather than relying on hand-engineered inputs. The practical inflection point was AlexNet's 2012 ImageNet result (Krizhevsky, Sutskever & Hinton), which showed that GPU-trained deep convolutional networks could beat the best classical computer-vision pipelines by a wide margin. See the AI ⊃ ML ⊃ DL ⊃ generative AI hierarchy in the Foundation Model mix-up for how deep learning sits inside the broader stack.
+
+**Sources:**
+- ["Deep learning"](https://en.wikipedia.org/wiki/Deep_learning) (Wikipedia)
+- ["ImageNet Classification with Deep Convolutional Neural Networks"](https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) (NeurIPS 2012, Krizhevsky et al.)
+- ["What is deep learning?"](https://www.ibm.com/think/topics/deep-learning) (IBM Think)
+
+### Backpropagation
+
+Backpropagation is the algorithm that computes the gradient of the loss with respect to every weight in a neural network by applying the chain rule layer by layer from output back to input. It is what makes gradient-based training of deep networks tractable – without it, you would have to estimate gradients numerically, which is prohibitively expensive at scale. The canonical reference is Rumelhart, Hinton & Williams' 1986 Nature paper "Learning representations by back-propagating errors." Every modern deep learning framework – PyTorch, JAX, TensorFlow – implements backpropagation as automatic differentiation over a computation graph.
+
+**Sources:**
+- ["Learning representations by back-propagating errors"](https://www.nature.com/articles/323533a0) (Nature, Rumelhart, Hinton & Williams 1986)
+- ["Backpropagation"](https://en.wikipedia.org/wiki/Backpropagation) (Wikipedia)
+
+### Gradient Descent (SGD / Mini-batch SGD)
+
+Gradient descent is the optimization procedure that updates weights by stepping in the direction of the negative gradient of the loss, scaled by a learning rate. Vanilla gradient descent computes the gradient over the entire training set per step, which is accurate but slow. Stochastic gradient descent (SGD) uses a single example per step, which is noisy but cheap. Mini-batch SGD – computing the gradient over a small batch, typically 32 to several million tokens for LLM training – is the practical default and the one almost everyone means when they say "SGD." Larger batches give smoother gradients and better hardware utilization but can hurt generalization if pushed too far.
+
+**Sources:**
+- ["An overview of gradient descent optimization algorithms"](https://arxiv.org/abs/1609.04747) (arXiv, Sebastian Ruder)
+- ["Stochastic gradient descent"](https://en.wikipedia.org/wiki/Stochastic_gradient_descent) (Wikipedia)
+
+### Optimizer (Adam, AdamW)
+
+An optimizer is the rule that turns gradients into weight updates. Beyond plain SGD, the dominant family is adaptive optimizers, which maintain per-parameter statistics – running averages of the gradient and its squared magnitude – to give each parameter its own effective learning rate. Adam (Kingma & Ba, 2014) combines momentum with this per-parameter scaling and became the default for deep learning broadly. AdamW (Loshchilov & Hutter, 2017) fixes a subtle but consequential issue in how Adam handles weight decay, decoupling it from the gradient update. AdamW is the standard optimizer for training transformers and LLMs.
+
+**Sources:**
+- ["Adam: A Method for Stochastic Optimization"](https://arxiv.org/abs/1412.6980) (arXiv, Kingma & Ba 2014)
+- ["Decoupled Weight Decay Regularization"](https://arxiv.org/abs/1711.05101) (arXiv, Loshchilov & Hutter 2017)
+
+### Loss Function
+
+The loss function is the scalar objective the optimizer minimizes – a single number summarizing how wrong the model's predictions are on the current batch. The choice of loss encodes what "good" means for the task. Cross-entropy loss is used for classification and, crucially, for next-token prediction in language models, where every training step is a classification over the vocabulary. Mean squared error (MSE) is the default for regression. Specialized losses such as contrastive loss (for representation learning) and KL divergence (for RLHF and distillation) appear when the goal is not direct prediction but matching a distribution or a reference model.
+
+**Sources:**
+- ["Loss function"](https://en.wikipedia.org/wiki/Loss_function) (Wikipedia)
+- ["What is a loss function?"](https://www.ibm.com/think/topics/loss-function) (IBM Think)
+
+### Activation Function
+
+The activation function is the non-linearity applied to each unit's weighted sum. Without it, stacking layers would collapse into a single linear transformation, so activation functions are what make depth meaningful. ReLU (max(0, x)) was the historical default once deep networks took off, cheap and resistant to vanishing gradients. GELU is the activation inside the feed-forward sub-layer of most modern transformers, including GPT and BERT variants. Softmax sits at the output of a classifier or language model, turning logits into a probability distribution over classes or vocabulary tokens. Sigmoid and tanh survive mostly in older gated architectures such as LSTMs.
+
+**Sources:**
+- ["Activation function"](https://en.wikipedia.org/wiki/Activation_function) (Wikipedia)
+- ["Gaussian Error Linear Units (GELUs)"](https://arxiv.org/abs/1606.08415) (arXiv, Hendrycks & Gimpel)
+
+### Dropout
+
+Dropout is a regularization technique that randomly zeros a fraction of activations during training – typically 10 to 50 percent – and rescales the rest, forcing the network not to rely on any single unit. At inference time, dropout is turned off and the full network is used. Introduced by Srivastava, Hinton et al. in 2014, it was one of the central tricks that made training large deep networks reliable before normalization layers and modern initialization schemes matured. Dropout is still common in vision and speech models, though in current LLM pre-training it is often set to zero because the dataset is large enough that overfitting is not the dominant concern.
+
+**Sources:**
+- ["Dropout: A Simple Way to Prevent Neural Networks from Overfitting"](https://jmlr.org/papers/v15/srivastava14a.html) (JMLR, Srivastava et al. 2014)
+
+### Batch Normalization and Layer Normalization
+
+Normalization layers rescale activations during training so that the inputs to each layer have a more stable distribution, which lets the optimizer use larger learning rates and reduces sensitivity to weight initialization. Batch normalization (Ioffe & Szegedy, 2015) normalizes across the batch dimension and became standard in convolutional networks. Layer normalization (Ba, Kiros & Hinton, 2016) normalizes across the feature dimension within a single example, which works better for variable-length sequences and is the form used inside every transformer block. RMSNorm is a simplified variant – dropping the mean-centering step – used in Llama and several other current open-weight model families because it is cheaper without measurable quality loss.
+
+**Sources:**
+- ["Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"](https://arxiv.org/abs/1502.03167) (arXiv, Ioffe & Szegedy 2015)
+- ["Layer Normalization"](https://arxiv.org/abs/1607.06450) (arXiv, Ba, Kiros & Hinton 2016)
+- ["Root Mean Square Layer Normalization"](https://arxiv.org/abs/1910.07467) (arXiv, Zhang & Sennrich 2019)
+
+### Regularization
+
+Regularization is any technique that discourages the model from fitting the training data too closely, with the goal of better performance on unseen data. L2 regularization, also called weight decay, penalizes large weights and is built into AdamW. L1 regularization adds a penalty proportional to the absolute weight value, which tends to drive weights all the way to zero and produce sparse models. Dropout, early stopping, data augmentation, and label smoothing are also regularizers in the broader sense – each constrains what the model can memorize. In practice, modern large models lean more on scale and data than on heavy explicit regularization.
+
+**Sources:**
+- ["Regularization (mathematics)"](https://en.wikipedia.org/wiki/Regularization_(mathematics)) (Wikipedia)
+- ["What is regularization?"](https://www.ibm.com/think/topics/regularization) (IBM Think)
+
+### Vanishing and Exploding Gradients
+
+In a deep network, gradients are products of many per-layer Jacobians, and that product can shrink toward zero (vanishing) or blow up (exploding) as it propagates back through many layers. Vanishing gradients stall learning in early layers, exploding gradients cause numerical instability and NaN losses. Pascanu, Mikolov & Bengio's 2013 analysis of recurrent networks is the standard reference. Most of what is now considered "modern" deep learning practice exists in part to control this – LSTM gating, residual connections, normalization layers, careful weight initialization (Xavier, He), and gradient clipping during training.
+
+**Sources:**
+- ["On the difficulty of training Recurrent Neural Networks"](https://arxiv.org/abs/1211.5063) (arXiv, Pascanu, Mikolov & Bengio 2013)
+- ["Vanishing gradient problem"](https://en.wikipedia.org/wiki/Vanishing_gradient_problem) (Wikipedia)
+
+### Residual Connection (Skip Connection)
+
+A residual connection adds a layer's input directly to its output – y = f(x) + x – so the layer only has to learn the difference from the identity rather than the full transformation. Introduced in ResNet (He et al., 2015), this single change made it practical to train networks hundreds of layers deep, where previously training had collapsed past roughly twenty layers. Every transformer block uses residual connections twice, around the attention sub-layer and around the feed-forward sub-layer, which is what allows transformers to scale to dozens or hundreds of layers without the gradient pathologies that plagued earlier deep architectures.
+
+**Sources:**
+- ["Deep Residual Learning for Image Recognition"](https://arxiv.org/abs/1512.03385) (arXiv, He et al. 2015)
+- ["Residual neural network"](https://en.wikipedia.org/wiki/Residual_neural_network) (Wikipedia)
+
+> **Mix-up: Neural network vs. deep learning vs. machine learning.** These are nested, not synonymous. Machine learning is the broad field of models that learn from data and includes tree ensembles (XGBoost, random forests), kernel methods (SVMs), and probabilistic graphical models alongside neural networks. A neural network is one specific model class within ML. Deep learning is the subset of neural networks with many hidden layers. Linear regression is machine learning but not a neural network. A two-layer MLP is a neural network but rarely called deep learning. The practical consequence is that when a business stakeholder says "we need ML for this," they usually mean supervised learning on tabular data, where gradient boosting almost always outperforms a neural network and trains in minutes on a laptop. Reaching for deep learning by default for problems that fit in a spreadsheet is one of the most common and expensive mistakes in applied ML.
+>
+> **Sources:**
+> - ["What's the difference between AI, ML, and Deep Learning?"](https://blogs.nvidia.com/blog/whats-difference-artificial-intelligence-machine-learning-deep-learning-ai/) (NVIDIA)
+> - ["Why do tree-based models still outperform deep learning on tabular data?"](https://arxiv.org/abs/2207.08815) (arXiv, Grinsztajn, Oyallon & Varoquaux 2022)
+
+## Training Mechanics
+
+### Epoch, Batch, and Iteration
+
+Three terms that get conflated when discussing training duration and throughput. An epoch is one full pass through the training dataset. A batch (or mini-batch) is the subset of examples processed in a single forward-and-backward pass before the optimizer updates weights. An iteration is one such optimizer step over one batch, so iterations per epoch equals dataset size divided by batch size. Batch size has effects in two directions at once: smaller batches inject gradient noise that can improve generalization, while larger batches keep accelerators saturated and reduce wall-clock training time. Reporting "we trained for 100,000 steps" and "we trained for 3 epochs" describe different quantities, and the conversion depends on dataset and batch size.
+
+**Sources:**
+- ["Epoch (machine learning)"](https://en.wikipedia.org/wiki/Epoch_(machine_learning)) (Wikipedia)
+- ["Stochastic gradient descent"](https://en.wikipedia.org/wiki/Stochastic_gradient_descent) (Wikipedia)
+
+### Train, Validation, Test Split
+
+A three-way partition of the labeled data used to develop a model. The training set is what the optimizer sees and fits parameters to. The validation set, sometimes called the development set, is used for model selection and hyperparameter tuning, including choices like learning rate, architecture size, and when to stop training. The test set is held out and touched only once, at the end, to produce an unbiased estimate of generalization. Typical splits range from 60/20/20 to 80/10/10 depending on dataset size, with very large datasets often using smaller validation and test fractions in absolute terms. The most common malpractice in applied ML is repeatedly evaluating on the test set during development, which silently turns it into a second validation set and inflates reported performance.
+
+**Sources:**
+- ["Training, validation, and test data sets"](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) (Wikipedia)
+- ["Training and test sets"](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets) (Google ML Crash Course)
+
+### Cross-Validation (K-fold)
+
+A resampling procedure that partitions the training data into K equal-sized folds, then trains and evaluates K times, rotating which fold serves as validation while the remaining K-1 folds are used for fitting. The K results are averaged to produce a more stable estimate of model performance than any single train/validation split, which is particularly useful when data is limited and a single held-out fold would be too small to draw conclusions from. Typical K values are 5 or 10. The cost is K times the compute of a single training run, which is why cross-validation is common in classical ML and rare in frontier LLM pre-training. Stratified variants preserve class proportions in each fold for classification problems.
+
+**Sources:**
+- ["Cross-validation: evaluating estimator performance"](https://scikit-learn.org/stable/modules/cross_validation.html) (scikit-learn)
+- ["Cross-validation (statistics)"](https://en.wikipedia.org/wiki/Cross-validation_(statistics)) (Wikipedia)
+
+### Overfitting and Underfitting
+
+The two failure modes a model can fall into relative to the underlying signal in the data. Overfitting means the model has memorized idiosyncrasies and noise in the training set, producing high training accuracy and noticeably worse performance on unseen data. Underfitting means the model lacks the capacity, features, or training time to capture the actual structure, producing poor performance on both training and validation data. The standard diagnostic is to plot training and validation loss against epochs: a widening gap with training loss continuing down while validation loss flattens or rises indicates overfitting, while both curves stuck at high loss indicates underfitting. Remedies include adding regularization, gathering more data, or reducing capacity for overfitting, and increasing capacity, training longer, or improving features for underfitting.
+
+**Sources:**
+- ["What is overfitting?"](https://www.ibm.com/think/topics/overfitting) (IBM Think)
+- ["What is underfitting?"](https://www.ibm.com/think/topics/underfitting) (IBM Think)
+- ["Overfitting"](https://en.wikipedia.org/wiki/Overfitting) (Wikipedia)
+
+### Bias-Variance Tradeoff
+
+A decomposition of expected generalization error into three additive components: bias from oversimplified modeling assumptions that prevent capturing the true signal, variance from sensitivity to fluctuations in the particular training sample, and an irreducible noise term inherent to the problem. High-bias models underfit, high-variance models overfit, and most ML design choices – model capacity, regularization strength, ensemble size, amount of training data – amount to repositioning the model along this tradeoff. The formal decomposition was set out by Geman, Bienenstock, and Doursat in their 1992 paper "Neural Networks and the Bias/Variance Dilemma," which remains the standard reference. Deep learning has complicated the classical picture with phenomena like double descent, where very overparameterized models can generalize well despite the textbook prediction of catastrophic variance.
+
+**Sources:**
+- ["Bias-variance tradeoff"](https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff) (Wikipedia)
+- ["Neural Networks and the Bias/Variance Dilemma"](https://direct.mit.edu/neco/article/4/1/1/5648/Neural-Networks-and-the-Bias-Variance-Dilemma) (Geman, Bienenstock, Doursat, 1992)
+
+### Hyperparameter
+
+A configuration value set before training begins, rather than learned by the optimizer during training. Examples include the learning rate, batch size, number of layers, embedding dimension, dropout rate, weight decay coefficient, and number of attention heads. Hyperparameters are tuned on the validation set using methods that range from manual sweeps and grid search to random search and Bayesian optimization, with Bergstra and Bengio's 2012 result showing that random search consistently outperforms grid search at equal compute budgets. Hyperparameter choices interact – the best learning rate depends on batch size and architecture – which is why automated tuning frameworks treat the full joint space rather than optimizing one knob at a time.
+
+**Sources:**
+- ["What is hyperparameter tuning?"](https://www.ibm.com/think/topics/hyperparameter-tuning) (IBM Think)
+- ["Tuning the hyper-parameters of an estimator"](https://scikit-learn.org/stable/modules/grid_search.html) (scikit-learn)
+- ["Random Search for Hyper-Parameter Optimization"](https://www.jmlr.org/papers/v13/bergstra12a.html) (Bergstra & Bengio, JMLR 2012)
+
+### Early Stopping
+
+A regularization technique that halts training once validation loss stops improving for a configured number of evaluation steps, called the patience. The intuition is that continuing to train past the point of best validation performance pushes the model into the overfitting regime, where additional epochs fit training noise rather than signal. Early stopping is cheap to implement, requires no extra hyperparameters beyond patience and a monitoring metric, and stacks with other regularization methods like dropout and weight decay rather than replacing them. Most training frameworks expose it as a callback that also restores the best checkpoint seen during the run.
+
+**Sources:**
+- ["Early stopping"](https://en.wikipedia.org/wiki/Early_stopping) (Wikipedia)
+- ["EarlyStopping callback"](https://keras.io/api/callbacks/early_stopping/) (Keras)
+
+> **Mix-up: Parameter vs. hyperparameter.** Parameters are the weights the optimizer learns during training and that constitute the trained model artifact. Hyperparameters are the dials a human or tuning algorithm sets before training and refines against the validation set. In LLM contexts, "a 70B-parameter model" refers to learned weights stored on disk after training, while "we tuned the learning rate and batch size" refers to hyperparameters that shaped how those weights were produced. This is a distinct confusion from the earlier Parameters mix-up about tokens and context window – here the issue is conflating what the optimizer produces with what the optimizer is told to do.
+>
+> **Sources:**
+> - ["Hyperparameter (machine learning)"](https://en.wikipedia.org/wiki/Hyperparameter_(machine_learning)) (Wikipedia)
+> - ["What is hyperparameter tuning?"](https://www.ibm.com/think/topics/hyperparameter-tuning) (IBM Think)
+
+> **Mix-up: Validation set vs. test set.** Validation is for tuning, test is for the final report. The moment you look at test-set numbers and use what you saw to change anything – model architecture, hyperparameter, feature, prompt, decoding strategy – the test set has effectively become another validation set, and any subsequently reported numbers are no longer an honest estimate of generalization. A surprising fraction of published benchmark results suffer from this through repeated leaderboard submissions and informal "let me just check one more thing" iterations. Dwork et al.'s 2015 Science paper "The Reusable Holdout" formalized the problem and proposed differentially private mechanisms that allow a holdout set to be queried many times without the usual statistical decay, which is the closest thing to a principled remedy.
+>
+> **Sources:**
+> - ["The reusable holdout: Preserving validity in adaptive data analysis"](https://www.science.org/doi/10.1126/science.aaa9375) (Dwork et al., Science 2015)
+> - ["Training, validation, and test data sets"](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) (Wikipedia)
+
+## Pre-Transformer Architectures
+
+### Convolutional Neural Network (CNN)
+
+A neural network architecture built around learnable convolutional filters that slide across an input and detect local patterns – edges and textures in early layers, increasingly abstract shapes and objects in deeper layers. Parameter sharing across spatial positions gives CNNs translation equivariance and dramatically reduces parameter counts versus fully-connected networks on image data. CNNs dominated computer vision from AlexNet's 2012 ImageNet win through the ResNet era, with LeNet, VGG, Inception, and ResNet as the canonical lineage. Vision Transformers (ViT) have since matched or surpassed CNNs on many benchmarks given enough data, but CNNs remain the practical default for edge deployment, on-device inference, and smaller training budgets where their inductive bias toward locality pays off.
+
+**Sources:**
+- ["Gradient-Based Learning Applied to Document Recognition"](http://yann.lecun.com/exdb/publis/pdf/lecun-98.pdf) (LeCun et al., 1998 – LeNet paper)
+- ["What are Convolutional Neural Networks?"](https://www.ibm.com/think/topics/convolutional-neural-networks) (IBM Think)
+- ["Convolutional neural network"](https://en.wikipedia.org/wiki/Convolutional_neural_network) (Wikipedia)
+
+### Recurrent Neural Network (RNN)
+
+A neural network that processes sequences one element at a time, maintaining a hidden state that is updated at each step and carried forward as a running summary of everything seen so far. This recurrence lets the network handle variable-length inputs and was the default approach to language modeling, machine translation, and speech recognition before 2017. Vanilla RNNs are notoriously hard to train on long sequences because gradients propagated through many time steps either vanish or explode, which limits how far back useful signal can flow. Their inherently sequential computation also resists GPU parallelism, since step t+1 cannot start until step t finishes – a constraint transformers were specifically designed to escape.
+
+**Sources:**
+- ["What are Recurrent Neural Networks?"](https://www.ibm.com/think/topics/recurrent-neural-networks) (IBM Think)
+- ["Recurrent neural network"](https://en.wikipedia.org/wiki/Recurrent_neural_network) (Wikipedia)
+
+### LSTM and GRU
+
+Gated variants of the RNN designed to fix the vanishing-gradient problem and let networks learn longer-range dependencies. The Long Short-Term Memory cell (Hochreiter & Schmidhuber, 1997) introduces an explicit memory cell guarded by input, forget, and output gates that decide what to write, retain, and emit. The Gated Recurrent Unit (Cho et al., 2014) collapses LSTM's gating into a simpler two-gate design with comparable performance on many tasks and fewer parameters. Together they dominated sequence modeling for roughly a decade and powered production systems including Google Translate's pre-2017 neural machine translation stack. They remain in active use for time-series forecasting, low-resource settings, and on-device sequence tasks where transformer memory and compute are excessive.
+
+**Sources:**
+- ["Long Short-Term Memory"](https://www.bioinf.jku.at/publications/older/2604.pdf) (Hochreiter & Schmidhuber, 1997 – Neural Computation)
+- ["Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation"](https://arxiv.org/abs/1406.1078) (Cho et al., 2014 – GRU paper, arXiv:1406.1078)
+- ["Long short-term memory"](https://en.wikipedia.org/wiki/Long_short-term_memory) (Wikipedia)
+
+### Sequence-to-Sequence (seq2seq)
+
+The encoder-decoder paradigm introduced by Sutskever, Vinyals, and Le (2014) in which one RNN reads a variable-length input sequence and compresses it into a fixed-size context vector, and a second RNN generates a variable-length output sequence conditioned on that context. This framing unified machine translation, summarization, and dialogue under a single training objective and became the standard architecture for neural machine translation. The fixed-size bottleneck is also its main weakness – a single vector has to carry the entire meaning of a sentence regardless of length, which degrades sharply on long inputs. Seq2seq is the conceptual ancestor of the encoder-decoder transformer (T5, BART), which keeps the encoder-decoder split but replaces the recurrence with attention.
+
+**Sources:**
+- ["Sequence to Sequence Learning with Neural Networks"](https://arxiv.org/abs/1409.3215) (Sutskever, Vinyals & Le, 2014 – arXiv:1409.3215)
+- ["Seq2seq"](https://en.wikipedia.org/wiki/Seq2seq) (Wikipedia)
+
+### Bahdanau Attention
+
+The first widely-adopted attention mechanism in deep learning, introduced by Bahdanau, Cho, and Bengio (2014) to fix the fixed-size context bottleneck in vanilla seq2seq. Instead of compressing the entire input into one vector, the decoder at each output step computes a weighted combination of all encoder hidden states, with weights produced by a small feed-forward alignment network – effectively letting the decoder "look back" at relevant parts of the source sentence as it generates each target token. The change immediately improved long-sentence translation quality and made attention the standard component in neural machine translation systems. It is the direct precursor to transformer self-attention – see the existing "Attention Mechanism" and "Self-Attention" entries for the modern formulation, which generalizes Bahdanau's decoder-over-encoder attention into attention within a single sequence and drops the recurrence entirely.
+
+**Sources:**
+- ["Neural Machine Translation by Jointly Learning to Align and Translate"](https://arxiv.org/abs/1409.0473) (Bahdanau, Cho & Bengio, 2014 – arXiv:1409.0473)
+- ["Attention (machine learning)"](https://en.wikipedia.org/wiki/Attention_(machine_learning)) (Wikipedia)
+
+> **Mix-up: RNN vs. transformer.** Both process sequences but consume them in fundamentally different ways, and the distinction explains most of the modern scaling story. RNNs read tokens one at a time, with step t+1 depending on the hidden state from step t – computation is inherently sequential and resists GPU parallelism, which is why RNN training never scaled past a few hundred million parameters in practice. Transformers process all tokens in a sequence simultaneously at training time via self-attention, which is the main reason they scale to hundreds of billions of parameters on current hardware. The catch is that transformer decoding at inference time is still sequential token-by-token (modulo speculative decoding), since each generated token feeds into the next step's attention – this is why the KV cache exists. See the existing KV Cache entry for how that incremental decoding is made efficient.
+>
+> **Sources:**
+> - ["Attention Is All You Need"](https://arxiv.org/abs/1706.03762) (Vaswani et al., 2017 – arXiv:1706.03762)
+> - ["The Illustrated Transformer"](https://jalammar.github.io/illustrated-transformer/) (Jay Alammar)
+
+## Classical ML Algorithms
+
+This section is intentionally short. It covers the handful of pre-deep-learning algorithms that an AI professional is expected to recognize by name, especially because most production ML in industry still runs on them.
+
+### Linear and Logistic Regression
+
+Linear regression fits a line or hyperplane through the data by minimizing squared error between predictions and observed values – the workhorse of forecasting and continuous prediction for over a century. Logistic regression passes a linear combination of features through a sigmoid function to produce a probability between zero and one, making it the workhorse of binary classification on tabular data such as churn, default, and conversion modeling. Both are fast to train, easy to interpret coefficient by coefficient, and remain strong baselines that more complex models often fail to beat on modestly sized tabular datasets. Worth noting for AI literacy: the final softmax layer of an LLM is structurally a multi-class generalization of logistic regression, applied across the entire token vocabulary at every position.
+
+**Sources:**
+- ["Linear Models"](https://scikit-learn.org/stable/modules/linear_model.html) (scikit-learn)
+- ["Logistic regression"](https://en.wikipedia.org/wiki/Logistic_regression) (Wikipedia)
+- ["What is logistic regression?"](https://www.ibm.com/think/topics/logistic-regression) (IBM Think)
+
+### K-Means Clustering
+
+An unsupervised algorithm that partitions data into K clusters by iteratively assigning each point to its nearest centroid and then recomputing each centroid as the mean of its assigned points, repeating until assignments stop changing. It is the canonical "clustering" algorithm and is almost always what non-specialists mean when they say "let's cluster the customers." Practical limitations matter: results depend heavily on initialization (k-means++ is the standard fix), K must be chosen up front, and the algorithm implicitly assumes roughly spherical, equally sized clusters. When those assumptions break, DBSCAN or hierarchical clustering are common alternatives.
+
+**Sources:**
+- ["Clustering: K-means"](https://scikit-learn.org/stable/modules/clustering.html#k-means) (scikit-learn)
+- ["k-means clustering"](https://en.wikipedia.org/wiki/K-means_clustering) (Wikipedia)
+
+### Decision Tree and Random Forest
+
+A decision tree recursively partitions the feature space by selecting, at each node, the feature and threshold that best separate the target variable according to a criterion such as Gini impurity or information gain. A single tree is highly interpretable but tends to overfit. Random Forest, introduced by Leo Breiman in 2001, is an ensemble of many decision trees, each trained on a bootstrap sample of the data with a randomized subset of features available at each split, with predictions averaged across trees. The result is robust to feature scaling, handles mixed numeric and categorical inputs gracefully, and serves as a reasonable first baseline for any tabular supervised problem.
+
+**Sources:**
+- ["Random Forests"](https://link.springer.com/article/10.1023/A:1010933404324) (Breiman 2001, Machine Learning journal)
+- ["Ensemble methods: Random Forests"](https://scikit-learn.org/stable/modules/ensemble.html#random-forests) (scikit-learn)
+- ["Random forest"](https://en.wikipedia.org/wiki/Random_forest) (Wikipedia)
+
+### Gradient Boosting (XGBoost, LightGBM, CatBoost)
+
+A supervised ensemble method that builds shallow decision trees sequentially, where each new tree is fit to the residual errors of the current ensemble, gradually reducing prediction error through gradient descent in function space. Three implementations dominate production use: XGBoost (Chen and Guestrin, KDD 2016), LightGBM from Microsoft, and CatBoost from Yandex. Each adds engineering refinements such as histogram-based split finding, leaf-wise growth, and native categorical handling. Gradient boosting remains the algorithm to beat on structured tabular data and is the default choice in fraud detection, credit scoring, learning-to-rank, click-through-rate prediction, and demand forecasting.
+
+**Sources:**
+- ["XGBoost: A Scalable Tree Boosting System"](https://arxiv.org/abs/1603.02754) (Chen and Guestrin, arXiv)
+- ["Gradient-boosted trees"](https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosted-trees) (scikit-learn)
+- ["Gradient boosting"](https://en.wikipedia.org/wiki/Gradient_boosting) (Wikipedia)
+
+### Principal Component Analysis (PCA)
+
+A linear dimensionality-reduction technique that finds the orthogonal axes along which the data has maximum variance and projects the data onto the top K of them, compressing many correlated features into a smaller set of uncorrelated components. PCA predates modern embedding methods by decades and is still the right tool when interpretability, training cost, and predictable behavior matter more than capturing non-linear structure. Common uses include preprocessing before clustering, visualization of high-dimensional data in two or three dimensions, and noise reduction. For non-linear structure, t-SNE and UMAP are the usual successors.
+
+**Sources:**
+- ["Decomposition: PCA"](https://scikit-learn.org/stable/modules/decomposition.html#pca) (scikit-learn)
+- ["Principal component analysis"](https://en.wikipedia.org/wiki/Principal_component_analysis) (Wikipedia)
+
+> **Mix-up: "Just use deep learning."** Boards and executives often treat deep learning as the default answer to every prediction problem, on the assumption that newer is better. On tabular data with modest feature counts and row counts in the millions rather than billions, gradient boosting typically outperforms deep learning at a small fraction of the training and serving cost, and with far better interpretability. Multiple benchmark studies have shown XGBoost, LightGBM, and CatBoost matching or beating carefully tuned MLPs and tabular transformers across dozens of datasets. The right question for a new ML project is "what is the structure of our data," not "do we have GPUs available." For most enterprise fraud, churn, pricing, and forecasting work, the answer is still a boosted tree.
+>
+> **Sources:**
+> - ["Tabular Data: Deep Learning is Not All You Need"](https://arxiv.org/abs/2106.03253) (Shwartz-Ziv and Armon, arXiv)
+> - ["XGBoost: A Scalable Tree Boosting System"](https://arxiv.org/abs/1603.02754) (Chen and Guestrin, arXiv)
 
 ## Prompting and Inference
 
@@ -433,7 +788,7 @@ The architecture used by nearly all autoregressive LLMs, composed of transformer
 
 ### Encoder-Decoder Architecture
 
-An architecture commonly used for tasks like translation, where one component encodes the input into a representation and another decodes that representation into output. T5, BART, and FLAN-T5 are classic encoder-decoder LLMs. SAM (Segment Anything Model) uses encoder-decoder for segmentation, with an image encoder, prompt encoder, and mask decoder. CLIP, by contrast, uses a dual-encoder design (parallel image and text encoders trained with contrastive loss to align them in a shared embedding space) rather than encoder-decoder.
+An architecture commonly used for tasks like translation, where one component encodes the input into a representation and another decodes that representation into output. The transformer encoder-decoder is the direct successor of the RNN-based seq2seq paradigm (see the Pre-Transformer Architectures section), inheriting the same encoder-decoder split while replacing recurrence with attention. T5, BART, and FLAN-T5 are classic encoder-decoder LLMs. SAM (Segment Anything Model) uses encoder-decoder for segmentation, with an image encoder, prompt encoder, and mask decoder. CLIP, by contrast, uses a dual-encoder design (parallel image and text encoders trained with contrastive loss to align them in a shared embedding space) rather than encoder-decoder.
 
 **Sources:**
 - ["Learning Transferable Visual Models From Natural Language Supervision"](https://arxiv.org/abs/2103.00020) (Radford et al., 2021)

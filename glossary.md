@@ -1,8 +1,8 @@
 # GenAI and LLM Terminology Reference
 
-A working glossary of foundational and tangential terms that comprise common knowledge for an AI professional. Definitions are paraphrased and cited to primary sources or recognized industry references.
+A working glossary of foundational and tangential terms that comprise common knowledge for an AI professional. Definitions are paraphrased and cited to primary sources or industry references.
 
-Throughout the document, inline callouts in this format flag the most common mix-ups and misuses heard in enterprise conversations:
+Inline callouts in this format flag common mix-ups and misuses heard in enterprise conversations:
 
 > **Mix-up:** Brief statement of what people commonly say or believe, and what they actually mean.
 
@@ -10,7 +10,7 @@ Throughout the document, inline callouts in this format flag the most common mix
 
 ### Foundation Model
 
-A foundation model is a machine learning or deep learning model trained on vast datasets so it can be applied across a wide range of use cases, with LLMs being one prominent example. The term reflects a shift from specialized tools to adaptable, general-purpose models. All LLMs are foundation models, but not all foundation models are LLMs. Foundation models can be unimodal (handling text only, for example) or multimodal, combining text with images, audio, or video. Building them is resource-intensive, with the most advanced costing hundreds of millions of dollars in data acquisition and compute.
+A foundation model is a machine learning or deep learning model trained on large datasets so it can be applied across a wide range of use cases, with LLMs being one example. The term reflects a shift from specialized tools to adaptable, general-purpose models. All LLMs are foundation models, but not all foundation models are LLMs. Foundation models can be unimodal (handling text only, for example) or multimodal, combining text with images, audio, or video. Building them is resource-intensive, with the most advanced costing hundreds of millions of dollars in data acquisition and compute.
 
 **Sources:**
 - ["Foundation model"](https://en.wikipedia.org/wiki/Foundation_model) (Wikipedia)
@@ -24,12 +24,12 @@ A foundation model is a machine learning or deep learning model trained on vast 
 
 ### Large Language Model (LLM)
 
-A subset of foundation models specifically trained on large-scale text corpora and optimized for token prediction. Architecturally, most LLMs use a decoder-only transformer setup optimized for generative tasks. Examples include GPT-4, Claude, LLaMA, and Mistral, which are trained on terabytes of text and predict the next token in a sequence.
+A subset of foundation models trained on large-scale text corpora and optimized for token prediction. Most LLMs use a decoder-only transformer architecture optimized for generative tasks. Examples include GPT-4, Claude, LLaMA, and Mistral, which are trained on terabytes of text and predict the next token in a sequence.
 
 **Sources:**
 - ["Foundation Model vs LLM"](https://labelyourdata.com/articles/foundation-model-vs-llm) (Label Your Data)
 
-> **Mix-up: AI vs. AGI vs. LLM vs. ChatGPT vs. GPT.** These five terms sit at five different levels of abstraction but collapse into one word in most boardroom conversations. AI is the field, AGI is a hypothetical human-level general system, an LLM is one specific class of deep-learning model, GPT is OpenAI's proprietary Generative Pre-trained Transformer family, and ChatGPT is the consumer product wrapping a GPT model in a UI, system prompt, memory, and moderation stack. TechTarget's analogy is useful: GPT is the engine, ChatGPT is the car, OpenAI is the manufacturer, AGI is a destination none of them has reached.
+> **Mix-up: AI vs. AGI vs. LLM vs. ChatGPT vs. GPT.** These five terms sit at different levels of abstraction but collapse into one word in most boardroom conversations. AI is the field, AGI is a hypothetical human-level general system, an LLM is one class of deep-learning model, GPT is OpenAI's proprietary Generative Pre-trained Transformer family, and ChatGPT is the consumer product wrapping a GPT model in a UI, system prompt, memory, and moderation stack. TechTarget's analogy: GPT is the engine, ChatGPT is the car, OpenAI is the manufacturer, AGI is a destination none of them has reached.
 >
 > **Sources:**
 > - ["ChatGPT vs. GPT"](https://www.techtarget.com/searchenterpriseai/feature/ChatGPT-vs-GPT-How-are-they-different) (TechTarget)
@@ -38,7 +38,7 @@ A subset of foundation models specifically trained on large-scale text corpora a
 
 ### Transformer
 
-A neural network architecture introduced by Vaswani et al. in the 2017 paper "Attention Is All You Need," which replaces recurrence and convolution with attention mechanisms. The transformer relies solely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution. This change enabled parallelization and scalability across long sequences, and as of 2026, transformers underpin nearly all current AI systems including GPT-4, Claude, and vision transformers.
+A neural network architecture introduced by Vaswani et al. in the 2017 paper "Attention Is All You Need," which replaces recurrence and convolution with attention mechanisms. The transformer relies on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution. This enabled parallelization and scalability across long sequences, and as of 2026, transformers underpin nearly all current AI systems including GPT-4, Claude, and vision transformers.
 
 **Sources:**
 - ["Transformer Architecture"](https://calmops.com/algorithms/transformer-attention-mechanisms/) (CalmOps)
@@ -46,7 +46,7 @@ A neural network architecture introduced by Vaswani et al. in the 2017 paper "At
 
 ### Attention Mechanism
 
-A component of transformer models that computes a weighted combination of all inputs at each position, allowing the model to assign higher weights to more relevant tokens and lower weights to less relevant ones rather than treating all positions identically. Instead of processing tokens step by step, attention lets a token "look" at every other token directly and in parallel, weighting which words matter most in the current context.
+A component of transformer models that computes a weighted combination of all inputs at each position, so the model assigns higher weights to more relevant tokens and lower weights to less relevant ones rather than treating all positions identically. Instead of processing tokens step by step, attention lets a token "look" at every other token directly and in parallel, weighting which words matter most in the current context.
 
 **Sources:**
 - ["The Attention Mechanism and Transformer Architecture Explained"](https://www.colabcodes.com/post/attention-mechanism-and-transformer-architecture) (Colabcodes)
@@ -76,7 +76,7 @@ The unit of text that an LLM processes, which can be a whole word, a subword, a 
 
 ### Tokenization
 
-The process of breaking text into tokens, enabling models to convert human-readable text into numerical representations that neural networks can process. Modern LLMs typically use subword tokenization methods like Byte Pair Encoding (BPE), WordPiece, or SentencePiece to handle diverse vocabulary efficiently.
+The process of breaking text into tokens, converting human-readable text into numerical representations that neural networks can process. Modern LLMs typically use subword tokenization methods like Byte Pair Encoding (BPE), WordPiece, or SentencePiece to handle diverse vocabulary.
 
 **Sources:**
 - ["Context Window and Token Complete Guide"](https://qubittool.com/blog/context-window-token-complete-guide) (QubitTool)
@@ -84,7 +84,7 @@ The process of breaking text into tokens, enabling models to convert human-reada
 
 ### Context Window
 
-The maximum amount of text in tokens that a model can consider at one time when generating output, often described as the model's "working memory." Everything sent in a prompt, retrieved documents, conversation history, and the response itself must fit within this limit. Increasing context window size generally translates to increased accuracy, fewer hallucinations, and more coherent responses, though models exhibit a U-shaped position bias known as the "lost-in-the-middle" effect, where information placed in the middle of a long context is recalled less reliably than information placed at the beginning or end.
+The maximum amount of text in tokens that a model can consider at one time when generating output, often described as the model's "working memory." Everything sent in a prompt, retrieved documents, conversation history, and the response itself must fit within this limit. Larger context windows generally translate to increased accuracy, fewer hallucinations, and more coherent responses, though models exhibit a U-shaped position bias known as the "lost-in-the-middle" effect, where information placed in the middle of a long context is recalled less reliably than information placed at the beginning or end.
 
 **Sources:**
 - ["Context window"](https://en.wikipedia.org/wiki/Context_window) (Wikipedia)
@@ -95,7 +95,7 @@ The maximum amount of text in tokens that a model can consider at one time when 
 
 ### Parameters
 
-The numerical values learned during training that define an LLM's behavior. At the end of training, the model's parameters appear as billions or trillions of seemingly random numbers, but when assembled correctly, an LLM trained to predict the next word of internet text can write stories, solve math problems, and generate code. Modern frontier models can have hundreds of billions to trillions of parameters.
+The numerical values learned during training that define an LLM's behavior. At the end of training, the model's parameters appear as billions or trillions of numbers, but assembled correctly, an LLM trained to predict the next word of internet text can write stories, solve math problems, and generate code. Modern frontier models can have hundreds of billions to trillions of parameters.
 
 **Sources:**
 - ["Emergent Abilities in Large Language Models"](https://cset.georgetown.edu/article/emergent-abilities-in-large-language-models-an-explainer/) (CSET)
@@ -115,12 +115,12 @@ The process of further training a pre-trained model on a smaller, domain-specifi
 **Sources:**
 - ["What Are Foundation Models in AI?"](https://www.datacamp.com/blog/introduction-to-foundation-models) (DataCamp)
 
-> **Mix-up: "I trained the AI."** The single most common error in enterprise conversations is the claim "I trained Claude to do X" when what actually happened was a chat session. Training updates model weights through gradient descent, and fine-tuning is a smaller, targeted continuation of that same process. Both produce new parameters. Prompting and in-context learning, by contrast, leave weights completely untouched. The model conditions its predictions on whatever sits in the current context window, and the moment that context is gone, the conditioning is gone with it. Executives who believe their team "trained" a frontier model often also believe the resulting behavior is a durable corporate asset, when in reality it is a prompt that disappears when the session ends or that any other user could replicate.
+> **Mix-up: "I trained the AI."** A common error in enterprise conversations is the claim "I trained Claude to do X" when what actually happened was a chat session. Training updates model weights through gradient descent, and fine-tuning is a smaller, targeted continuation of that same process. Both produce new parameters. Prompting and in-context learning, by contrast, leave weights untouched. The model conditions its predictions on whatever sits in the current context window, and the moment that context is gone, the conditioning is gone with it. Executives who believe their team "trained" a frontier model often also believe the resulting behavior is a durable corporate asset, when it is a prompt that disappears when the session ends or that any other user could replicate.
 >
 > **Sources:**
 > - ["What is parameter-efficient fine-tuning?"](https://www.ibm.com/think/topics/parameter-efficient-fine-tuning) (IBM)
 
-> **Mix-up: Fine-tuning vs. RAG vs. prompt engineering.** These three are routinely treated as competing answers to the same question, when they are complementary techniques addressing different problems. Prompt engineering shapes the input without touching the model or its data store, and is the fastest and cheapest lever. RAG inserts task-relevant documents into the prompt at inference time, addressing knowledge that is too current, too proprietary, or too voluminous for the weights. Fine-tuning updates the weights themselves on a curated dataset, which is the right tool for locking in a consistent style or format that prompting cannot reliably enforce. The common executive mistake is demanding fine-tuning when the actual problem is a missing knowledge base (which calls for RAG) or an underspecified instruction (which calls for better prompting).
+> **Mix-up: Fine-tuning vs. RAG vs. prompt engineering.** These three are often treated as competing answers to the same question, when they are complementary techniques addressing different problems. Prompt engineering shapes the input without touching the model or its data store, and is the fastest and cheapest lever. RAG inserts task-relevant documents into the prompt at inference time, addressing knowledge that is too current, too proprietary, or too voluminous for the weights. Fine-tuning updates the weights themselves on a curated dataset, which is the right tool for locking in a style or format that prompting cannot reliably enforce. A common executive mistake is demanding fine-tuning when the actual problem is a missing knowledge base (which calls for RAG) or an underspecified instruction (which calls for better prompting).
 >
 > **Sources:**
 > - ["What is parameter-efficient fine-tuning?"](https://www.ibm.com/think/topics/parameter-efficient-fine-tuning) (IBM)
@@ -128,7 +128,7 @@ The process of further training a pre-trained model on a smaller, domain-specifi
 
 ### Embeddings
 
-Numerical representations of data, such as text, images, or audio, in which semantic meaning is encoded as vectors. An embedding is a list of floating-point numbers that captures semantic meaning, such that two pieces of text with similar meaning produce vectors that are close together in vector space. For example, in an embedding space, "king" and "queen" sit near each other because of their semantic relationship. Modern contextual embeddings produced by transformer encoders descend from earlier static word embeddings such as Word2Vec (Mikolov et al., 2013) and GloVe (Pennington et al., 2014), which assigned a single vector per word type. The shift to contextual embeddings was driven by ELMo and BERT, where the vector for a token depends on the surrounding sentence.
+Numerical representations of data, such as text, images, or audio, in which semantic meaning is encoded as vectors. An embedding is a list of floating-point numbers that captures semantic meaning, so that two pieces of text with similar meaning produce vectors close together in vector space. In an embedding space, "king" and "queen" sit near each other because of their semantic relationship. Modern contextual embeddings produced by transformer encoders descend from earlier static word embeddings such as Word2Vec (Mikolov et al., 2013) and GloVe (Pennington et al., 2014), which assigned a single vector per word type. The shift to contextual embeddings was driven by ELMo and BERT, where the vector for a token depends on the surrounding sentence.
 
 **Sources:**
 - ["Vector Embeddings"](https://keymakr.com/blog/vector-embeddings-explained-semantic-search-llm-integration-guide/) (Keymakr)
@@ -143,7 +143,7 @@ Numerical representations of data, such as text, images, or audio, in which sema
 
 ### Vector Database
 
-A specialized data storage system designed to handle embeddings, optimized for fast storage, indexing, and retrieval of high-dimensional vectors. Unlike traditional relational databases, vector databases enable fast similarity searches using metrics like cosine similarity or Euclidean distance, and they are central to RAG architectures and semantic search.
+A data storage system designed to handle embeddings, optimized for storage, indexing, and retrieval of high-dimensional vectors. Unlike relational databases, vector databases support similarity searches using metrics like cosine similarity or Euclidean distance, and they are central to RAG architectures and semantic search.
 
 **Sources:**
 - ["Embeddings, Vector Databases, and Semantic Search"](https://dev.to/imsushant12/embeddings-vector-databases-and-semantic-search-a-comprehensive-guide-2j01) (DEV Community)
@@ -151,7 +151,7 @@ A specialized data storage system designed to handle embeddings, optimized for f
 
 ### Semantic Search
 
-A search technique that understands the intent and contextual meaning behind a query rather than relying on exact keyword matches. Both the query and the documents are converted into embeddings using the same model, and similarity is calculated between vectors so that "can't log in" matches an "Authentication Troubleshooting Guide" even when no words overlap.
+A search technique that uses the intent and contextual meaning behind a query rather than exact keyword matches. Both the query and the documents are converted into embeddings using the same model, and similarity is calculated between vectors so that "can't log in" matches an "Authentication Troubleshooting Guide" even when no words overlap.
 
 **Sources:**
 - ["Understanding Semantic Search"](https://dev.to/derrickryangiggs/understanding-semantic-search-vector-embeddings-and-similarity-search-2ahp) (DEV Community)
@@ -162,7 +162,7 @@ A search technique that understands the intent and contextual meaning behind a q
 
 ### Reinforcement Learning (RL)
 
-A learning paradigm in which an agent interacts with an environment, takes actions according to a policy, and updates that policy based on a scalar reward signal. The formalism (agent, environment, state, action, reward, policy, value function) was codified by Sutton and Barto and predates modern LLMs by decades. RL drove DeepMind's Atari-playing DQN in 2013 and AlphaGo's defeat of Lee Sedol in 2016, both well before the generative-AI era. RLHF and RLAIF (defined later in this glossary) are LLM-era applications of the same machinery, and recent reasoning models such as OpenAI's o1 and DeepSeek-R1 use RL with verifiable rewards – math and code problems where correctness can be checked automatically – to train chain-of-thought behavior without human preference labels.
+A learning paradigm in which an agent interacts with an environment, takes actions according to a policy, and updates that policy based on a scalar reward signal. The formalism (agent, environment, state, action, reward, policy, value function) was codified by Sutton and Barto and predates modern LLMs by decades. RL drove DeepMind's Atari-playing DQN in 2013 and AlphaGo's defeat of Lee Sedol in 2016, both before the generative-AI era. RLHF and RLAIF (defined later) are LLM-era applications of the same machinery, and recent reasoning models such as OpenAI's o1 and DeepSeek-R1 use RL with verifiable rewards – math and code problems where correctness can be checked automatically – to train chain-of-thought behavior without human preference labels.
 
 **Sources:**
 - ["Reinforcement Learning: An Introduction (2nd ed.)"](http://incompleteideas.net/book/the-book-2nd.html) (Sutton & Barto)
@@ -188,7 +188,7 @@ A learning paradigm that works on unlabeled data and tries to uncover structure 
 
 ### Self-Supervised Learning
 
-A learning paradigm in which the supervision signal is generated from the input data itself rather than from external human labels. Next-token prediction in LLMs is the canonical example – the "label" for any position in a text is simply the next token already present in the corpus, so any pile of text becomes a labeled dataset for free. BERT-style masked language modeling (predict the hidden word) and CLIP-style image-text contrastive learning (match each image to its caption) are other widely used variants. Yann LeCun has argued that self-supervised learning is the "dark matter of intelligence" because most of what humans and animals learn arrives without explicit labels, and that the scale of unlabeled data is what makes foundation-model pre-training possible.
+A learning paradigm in which the supervision signal is generated from the input data itself rather than from external human labels. Next-token prediction in LLMs is the canonical example – the "label" for any position in a text is the next token already present in the corpus, so any pile of text becomes a labeled dataset for free. BERT-style masked language modeling (predict the hidden word) and CLIP-style image-text contrastive learning (match each image to its caption) are other variants. Yann LeCun has argued that self-supervised learning is the "dark matter of intelligence" because most of what humans and animals learn arrives without explicit labels, and that the scale of unlabeled data is what makes foundation-model pre-training possible.
 
 **Sources:**
 - ["Self-supervised learning: The dark matter of intelligence"](https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/) (Meta AI)
@@ -196,7 +196,7 @@ A learning paradigm in which the supervision signal is generated from the input 
 
 ### Semi-Supervised Learning
 
-A learning paradigm that combines a small labeled dataset with a much larger unlabeled one, using the unlabeled data to improve a model that the labels alone could not adequately train. Common techniques include pseudo-labeling (train on the labeled set, then label the unlabeled set with the model's own predictions and retrain) and consistency regularization (require the model to give the same answer on different augmentations of the same input). Semi-supervised methods are most valuable when labels are expensive (medical imaging, legal review) but raw data is abundant.
+A learning paradigm that combines a small labeled dataset with a much larger unlabeled one, using the unlabeled data to improve a model that the labels alone could not adequately train. Common techniques include pseudo-labeling (train on the labeled set, then label the unlabeled set with the model's own predictions and retrain) and consistency regularization (require the model to give the same answer on different augmentations of the same input). Semi-supervised methods help when labels are expensive (medical imaging, legal review) but raw data is abundant.
 
 **Sources:**
 - ["What is semi-supervised learning?"](https://www.ibm.com/think/topics/semi-supervised-learning) (IBM Think)
@@ -212,14 +212,14 @@ The principle of reusing a model trained on one task or domain as the starting p
 
 ### Federated Learning
 
-A distributed training paradigm in which many clients (phones, hospitals, banks) collaboratively train a shared model while their raw data never leaves the device or organization. Each client trains locally on its own data, sends only model updates (gradients or weights) to a central server, and the server aggregates those updates into a new global model. The approach was formalized by McMahan et al. in 2017 with the FedAvg algorithm, and Google has deployed it in production for Gboard next-word prediction. Federated learning is attractive in regulated domains (healthcare, finance) where the data is too sensitive to centralize, though it does not by itself guarantee privacy – update messages can still leak information without additional defenses such as differential privacy or secure aggregation.
+A distributed training paradigm in which many clients (phones, hospitals, banks) collaboratively train a shared model while their raw data never leaves the device or organization. Each client trains locally on its own data, sends only model updates (gradients or weights) to a central server, and the server aggregates those updates into a new global model. The approach was formalized by McMahan et al. in 2017 with the FedAvg algorithm, and Google has deployed it in production for Gboard next-word prediction. Federated learning fits regulated domains (healthcare, finance) where the data is too sensitive to centralize, though it does not by itself guarantee privacy – update messages can still leak information without additional defenses such as differential privacy or secure aggregation.
 
 **Sources:**
 - ["Federated Learning: Collaborative Machine Learning without Centralized Training Data"](https://research.google/blog/federated-learning-collaborative-machine-learning-without-centralized-training-data/) (Google Research)
 - ["Communication-Efficient Learning of Deep Networks from Decentralized Data"](https://arxiv.org/abs/1602.05629) (McMahan et al., arXiv)
 - ["What is federated learning?"](https://www.ibm.com/think/topics/federated-learning) (IBM Think)
 
-> **Mix-up: Supervised vs. unsupervised vs. self-supervised.** Self-supervised learning is technically a form of unsupervised learning, since no human annotator ever writes a label, and older textbooks lump them together. In practice the field now treats self-supervised as a distinct third category because the training signal is predictive – the model is asked to predict a held-out part of the input from the rest – rather than merely structure-revealing in the way clustering or PCA are. Conflating the three obscures why LLM pre-training works: it is not that the model is "finding hidden structure" in text, it is that the model is solving billions of self-generated supervised prediction problems whose answers happen to be free.
+> **Mix-up: Supervised vs. unsupervised vs. self-supervised.** Self-supervised learning is a form of unsupervised learning, since no human annotator writes a label, and older textbooks lump them together. The field now treats self-supervised as a distinct third category because the training signal is predictive – the model is asked to predict a held-out part of the input from the rest – rather than merely structure-revealing in the way clustering or PCA are. Conflating the three obscures why LLM pre-training works: the model is not "finding hidden structure" in text, it is solving billions of self-generated supervised prediction problems whose answers happen to be free.
 >
 > **Sources:**
 > - ["Self-supervised learning: The dark matter of intelligence"](https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/) (Meta AI)
@@ -235,7 +235,7 @@ A distributed training paradigm in which many clients (phones, hospitals, banks)
 
 ### Neural Network
 
-A neural network is a model composed of layers of simple units, each computing a weighted sum of its inputs followed by a non-linear activation. The weights are the learnable parameters, fit by gradient descent against a loss function. The simplest case is the multilayer perceptron (MLP) – an input layer, one or more fully connected hidden layers, and an output layer. Despite the brain metaphor in the name, modern neural networks are better understood as parameterized differentiable functions than as biological models. The transformer is one specific neural network architecture, not a separate category.
+A neural network is a model composed of layers of simple units, each computing a weighted sum of its inputs followed by a non-linear activation. The weights are the learnable parameters, fit by gradient descent against a loss function. The simplest case is the multilayer perceptron (MLP) – an input layer, one or more fully connected hidden layers, and an output layer. Despite the brain metaphor in the name, modern neural networks are better understood as parameterized differentiable functions than as biological models. The transformer is one neural network architecture, not a separate category.
 
 **Sources:**
 - ["Neural network (machine learning)"](https://en.wikipedia.org/wiki/Neural_network_(machine_learning)) (Wikipedia)
@@ -252,7 +252,7 @@ Deep learning is the subset of machine learning that uses neural networks with m
 
 ### Backpropagation
 
-Backpropagation is the algorithm that computes the gradient of the loss with respect to every weight in a neural network by applying the chain rule layer by layer from output back to input. It is what makes gradient-based training of deep networks tractable – without it, you would have to estimate gradients numerically, which is prohibitively expensive at scale. The canonical reference is Rumelhart, Hinton & Williams' 1986 Nature paper "Learning representations by back-propagating errors." Every modern deep learning framework – PyTorch, JAX, TensorFlow – implements backpropagation as automatic differentiation over a computation graph.
+Backpropagation is the algorithm that computes the gradient of the loss with respect to every weight in a neural network by applying the chain rule layer by layer from output back to input. It makes gradient-based training of deep networks tractable – without it, you would have to estimate gradients numerically, which is prohibitively expensive at scale. The canonical reference is Rumelhart, Hinton & Williams' 1986 Nature paper "Learning representations by back-propagating errors." Modern deep learning frameworks – PyTorch, JAX, TensorFlow – implement backpropagation as automatic differentiation over a computation graph.
 
 **Sources:**
 - ["Learning representations by back-propagating errors"](https://www.nature.com/articles/323533a0) (Nature, Rumelhart, Hinton & Williams 1986)
@@ -268,7 +268,7 @@ Gradient descent is the optimization procedure that updates weights by stepping 
 
 ### Optimizer (Adam, AdamW)
 
-An optimizer is the rule that turns gradients into weight updates. Beyond plain SGD, the dominant family is adaptive optimizers, which maintain per-parameter statistics – running averages of the gradient and its squared magnitude – to give each parameter its own effective learning rate. Adam (Kingma & Ba, 2014) combines momentum with this per-parameter scaling and became the default for deep learning broadly. AdamW (Loshchilov & Hutter, 2017) fixes a subtle but consequential issue in how Adam handles weight decay, decoupling it from the gradient update. AdamW is the standard optimizer for training transformers and LLMs.
+An optimizer is the rule that turns gradients into weight updates. Beyond plain SGD, the dominant family is adaptive optimizers, which maintain per-parameter statistics – running averages of the gradient and its squared magnitude – to give each parameter its own effective learning rate. Adam (Kingma & Ba, 2014) combines momentum with this per-parameter scaling and became the default for deep learning broadly. AdamW (Loshchilov & Hutter, 2017) fixes an issue in how Adam handles weight decay, decoupling it from the gradient update. AdamW is the standard optimizer for training transformers and LLMs.
 
 **Sources:**
 - ["Adam: A Method for Stochastic Optimization"](https://arxiv.org/abs/1412.6980) (arXiv, Kingma & Ba 2014)
@@ -276,7 +276,7 @@ An optimizer is the rule that turns gradients into weight updates. Beyond plain 
 
 ### Loss Function
 
-The loss function is the scalar objective the optimizer minimizes – a single number summarizing how wrong the model's predictions are on the current batch. The choice of loss encodes what "good" means for the task. Cross-entropy loss is used for classification and, crucially, for next-token prediction in language models, where every training step is a classification over the vocabulary. Mean squared error (MSE) is the default for regression. Specialized losses such as contrastive loss (for representation learning) and KL divergence (for RLHF and distillation) appear when the goal is not direct prediction but matching a distribution or a reference model.
+The loss function is the scalar objective the optimizer minimizes – a single number summarizing how wrong the model's predictions are on the current batch. The choice of loss encodes what "good" means for the task. Cross-entropy loss is used for classification and for next-token prediction in language models, where every training step is a classification over the vocabulary. Mean squared error (MSE) is the default for regression. Specialized losses such as contrastive loss (for representation learning) and KL divergence (for RLHF and distillation) appear when the goal is not direct prediction but matching a distribution or a reference model.
 
 **Sources:**
 - ["Loss function"](https://en.wikipedia.org/wiki/Loss_function) (Wikipedia)
@@ -284,7 +284,7 @@ The loss function is the scalar objective the optimizer minimizes – a single n
 
 ### Activation Function
 
-The activation function is the non-linearity applied to each unit's weighted sum. Without it, stacking layers would collapse into a single linear transformation, so activation functions are what make depth meaningful. ReLU (max(0, x)) was the historical default once deep networks took off, cheap and resistant to vanishing gradients. GELU is the activation inside the feed-forward sub-layer of most modern transformers, including GPT and BERT variants. Softmax sits at the output of a classifier or language model, turning logits into a probability distribution over classes or vocabulary tokens. Sigmoid and tanh survive mostly in older gated architectures such as LSTMs.
+The activation function is the non-linearity applied to each unit's weighted sum. Without it, stacking layers would collapse into a single linear transformation, so activation functions make depth meaningful. ReLU (max(0, x)) was the historical default once deep networks took off, cheap and resistant to vanishing gradients. GELU is the activation inside the feed-forward sub-layer of most modern transformers, including GPT and BERT variants. Softmax sits at the output of a classifier or language model, turning logits into a probability distribution over classes or vocabulary tokens. Sigmoid and tanh survive mostly in older gated architectures such as LSTMs.
 
 **Sources:**
 - ["Activation function"](https://en.wikipedia.org/wiki/Activation_function) (Wikipedia)
@@ -292,14 +292,14 @@ The activation function is the non-linearity applied to each unit's weighted sum
 
 ### Dropout
 
-Dropout is a regularization technique that randomly zeros a fraction of activations during training – typically 10 to 50 percent – and rescales the rest, forcing the network not to rely on any single unit. At inference time, dropout is turned off and the full network is used. Introduced by Srivastava, Hinton et al. in 2014, it was one of the central tricks that made training large deep networks reliable before normalization layers and modern initialization schemes matured. Dropout is still common in vision and speech models, though in current LLM pre-training it is often set to zero because the dataset is large enough that overfitting is not the dominant concern.
+Dropout is a regularization technique that randomly zeros a fraction of activations during training – typically 10 to 50 percent – and rescales the rest, forcing the network not to rely on any single unit. At inference time, dropout is turned off and the full network is used. Introduced by Srivastava, Hinton et al. in 2014, it was one of the tricks that made training large deep networks reliable before normalization layers and modern initialization schemes matured. Dropout is still common in vision and speech models, though in current LLM pre-training it is often set to zero because the dataset is large enough that overfitting is not the dominant concern.
 
 **Sources:**
 - ["Dropout: A Simple Way to Prevent Neural Networks from Overfitting"](https://jmlr.org/papers/v15/srivastava14a.html) (JMLR, Srivastava et al. 2014)
 
 ### Batch Normalization and Layer Normalization
 
-Normalization layers rescale activations during training so that the inputs to each layer have a more stable distribution, which lets the optimizer use larger learning rates and reduces sensitivity to weight initialization. Batch normalization (Ioffe & Szegedy, 2015) normalizes across the batch dimension and became standard in convolutional networks. Layer normalization (Ba, Kiros & Hinton, 2016) normalizes across the feature dimension within a single example, which works better for variable-length sequences and is the form used inside every transformer block. RMSNorm is a simplified variant – dropping the mean-centering step – used in Llama and several other current open-weight model families because it is cheaper without measurable quality loss.
+Normalization layers rescale activations during training so that the inputs to each layer have a more stable distribution, which lets the optimizer use larger learning rates and reduces sensitivity to weight initialization. Batch normalization (Ioffe & Szegedy, 2015) normalizes across the batch dimension and became standard in convolutional networks. Layer normalization (Ba, Kiros & Hinton, 2016) normalizes across the feature dimension within a single example, which works better for variable-length sequences and is the form used inside every transformer block. RMSNorm is a simplified variant – dropping the mean-centering step – used in Llama and other current open-weight model families because it is cheaper without measurable quality loss.
 
 **Sources:**
 - ["Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"](https://arxiv.org/abs/1502.03167) (arXiv, Ioffe & Szegedy 2015)
@@ -308,7 +308,7 @@ Normalization layers rescale activations during training so that the inputs to e
 
 ### Regularization
 
-Regularization is any technique that discourages the model from fitting the training data too closely, with the goal of better performance on unseen data. L2 regularization, also called weight decay, penalizes large weights and is built into AdamW. L1 regularization adds a penalty proportional to the absolute weight value, which tends to drive weights all the way to zero and produce sparse models. Dropout, early stopping, data augmentation, and label smoothing are also regularizers in the broader sense – each constrains what the model can memorize. In practice, modern large models lean more on scale and data than on heavy explicit regularization.
+Regularization is any technique that discourages the model from fitting the training data too closely, to improve performance on unseen data. L2 regularization, also called weight decay, penalizes large weights and is built into AdamW. L1 regularization adds a penalty proportional to the absolute weight value, which tends to drive weights all the way to zero and produce sparse models. Dropout, early stopping, data augmentation, and label smoothing are also regularizers in a broad sense – each constrains what the model can memorize. Modern large models lean more on scale and data than on heavy explicit regularization.
 
 **Sources:**
 - ["Regularization (mathematics)"](https://en.wikipedia.org/wiki/Regularization_(mathematics)) (Wikipedia)
@@ -316,7 +316,7 @@ Regularization is any technique that discourages the model from fitting the trai
 
 ### Vanishing and Exploding Gradients
 
-In a deep network, gradients are products of many per-layer Jacobians, and that product can shrink toward zero (vanishing) or blow up (exploding) as it propagates back through many layers. Vanishing gradients stall learning in early layers, exploding gradients cause numerical instability and NaN losses. Pascanu, Mikolov & Bengio's 2013 analysis of recurrent networks is the standard reference. Most of what is now considered "modern" deep learning practice exists in part to control this – LSTM gating, residual connections, normalization layers, careful weight initialization (Xavier, He), and gradient clipping during training.
+In a deep network, gradients are products of many per-layer Jacobians, and that product can shrink toward zero (vanishing) or blow up (exploding) as it propagates back through many layers. Vanishing gradients stall learning in early layers, exploding gradients cause numerical instability and NaN losses. Pascanu, Mikolov & Bengio's 2013 analysis of recurrent networks is the standard reference. Much of modern deep learning practice exists in part to control this – LSTM gating, residual connections, normalization layers, careful weight initialization (Xavier, He), and gradient clipping during training.
 
 **Sources:**
 - ["On the difficulty of training Recurrent Neural Networks"](https://arxiv.org/abs/1211.5063) (arXiv, Pascanu, Mikolov & Bengio 2013)
@@ -324,13 +324,13 @@ In a deep network, gradients are products of many per-layer Jacobians, and that 
 
 ### Residual Connection (Skip Connection)
 
-A residual connection adds a layer's input directly to its output – y = f(x) + x – so the layer only has to learn the difference from the identity rather than the full transformation. Introduced in ResNet (He et al., 2015), this single change made it practical to train networks hundreds of layers deep, where previously training had collapsed past roughly twenty layers. Every transformer block uses residual connections twice, around the attention sub-layer and around the feed-forward sub-layer, which is what allows transformers to scale to dozens or hundreds of layers without the gradient pathologies that plagued earlier deep architectures.
+A residual connection adds a layer's input directly to its output – y = f(x) + x – so the layer only has to learn the difference from the identity rather than the full transformation. Introduced in ResNet (He et al., 2015), this change made it practical to train networks hundreds of layers deep, where previously training had collapsed past roughly twenty layers. Every transformer block uses residual connections twice, around the attention sub-layer and around the feed-forward sub-layer, which lets transformers scale to dozens or hundreds of layers without the gradient pathologies that plagued earlier deep architectures.
 
 **Sources:**
 - ["Deep Residual Learning for Image Recognition"](https://arxiv.org/abs/1512.03385) (arXiv, He et al. 2015)
 - ["Residual neural network"](https://en.wikipedia.org/wiki/Residual_neural_network) (Wikipedia)
 
-> **Mix-up: Neural network vs. deep learning vs. machine learning.** These are nested, not synonymous. Machine learning is the broad field of models that learn from data and includes tree ensembles (XGBoost, random forests), kernel methods (SVMs), and probabilistic graphical models alongside neural networks. A neural network is one specific model class within ML. Deep learning is the subset of neural networks with many hidden layers. Linear regression is machine learning but not a neural network. A two-layer MLP is a neural network but rarely called deep learning. The practical consequence is that when a business stakeholder says "we need ML for this," they usually mean supervised learning on tabular data, where gradient boosting almost always outperforms a neural network and trains in minutes on a laptop. Reaching for deep learning by default for problems that fit in a spreadsheet is one of the most common and expensive mistakes in applied ML.
+> **Mix-up: Neural network vs. deep learning vs. machine learning.** These are nested, not synonymous. Machine learning is the broad field of models that learn from data and includes tree ensembles (XGBoost, random forests), kernel methods (SVMs), and probabilistic graphical models alongside neural networks. A neural network is one model class within ML. Deep learning is the subset of neural networks with many hidden layers. Linear regression is machine learning but not a neural network. A two-layer MLP is a neural network but rarely called deep learning. When a business stakeholder says "we need ML for this," they usually mean supervised learning on tabular data, where gradient boosting almost always outperforms a neural network and trains in minutes on a laptop. Reaching for deep learning by default for problems that fit in a spreadsheet is a common and expensive mistake in applied ML.
 >
 > **Sources:**
 > - ["What's the difference between AI, ML, and Deep Learning?"](https://blogs.nvidia.com/blog/whats-difference-artificial-intelligence-machine-learning-deep-learning-ai/) (NVIDIA)
@@ -340,7 +340,7 @@ A residual connection adds a layer's input directly to its output – y = f(x) +
 
 ### Epoch, Batch, and Iteration
 
-Three terms that get conflated when discussing training duration and throughput. An epoch is one full pass through the training dataset. A batch (or mini-batch) is the subset of examples processed in a single forward-and-backward pass before the optimizer updates weights. An iteration is one such optimizer step over one batch, so iterations per epoch equals dataset size divided by batch size. Batch size has effects in two directions at once: smaller batches inject gradient noise that can improve generalization, while larger batches keep accelerators saturated and reduce wall-clock training time. Reporting "we trained for 100,000 steps" and "we trained for 3 epochs" describe different quantities, and the conversion depends on dataset and batch size.
+Terms often conflated when discussing training duration and throughput. An epoch is one full pass through the training dataset. A batch (or mini-batch) is the subset of examples processed in a single forward-and-backward pass before the optimizer updates weights. An iteration is one such optimizer step over one batch, so iterations per epoch equals dataset size divided by batch size. Batch size has effects in two directions at once: smaller batches inject gradient noise that can improve generalization, while larger batches keep accelerators saturated and reduce wall-clock training time. Reporting "we trained for 100,000 steps" and "we trained for 3 epochs" describe different quantities, and the conversion depends on dataset and batch size.
 
 **Sources:**
 - ["Epoch (machine learning)"](https://en.wikipedia.org/wiki/Epoch_(machine_learning)) (Wikipedia)
@@ -348,7 +348,7 @@ Three terms that get conflated when discussing training duration and throughput.
 
 ### Train, Validation, Test Split
 
-A three-way partition of the labeled data used to develop a model. The training set is what the optimizer sees and fits parameters to. The validation set, sometimes called the development set, is used for model selection and hyperparameter tuning, including choices like learning rate, architecture size, and when to stop training. The test set is held out and touched only once, at the end, to produce an unbiased estimate of generalization. Typical splits range from 60/20/20 to 80/10/10 depending on dataset size, with very large datasets often using smaller validation and test fractions in absolute terms. The most common malpractice in applied ML is repeatedly evaluating on the test set during development, which silently turns it into a second validation set and inflates reported performance.
+A three-way partition of the labeled data used to develop a model. The training set is what the optimizer sees and fits parameters to. The validation set, sometimes called the development set, is used for model selection and hyperparameter tuning, including choices like learning rate, architecture size, and when to stop training. The test set is held out and touched only once, at the end, to produce an unbiased estimate of generalization. Typical splits range from 60/20/20 to 80/10/10 depending on dataset size, with very large datasets often using smaller validation and test fractions in absolute terms. A common malpractice in applied ML is repeatedly evaluating on the test set during development, which silently turns it into a second validation set and inflates reported performance.
 
 **Sources:**
 - ["Training, validation, and test data sets"](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) (Wikipedia)
@@ -356,7 +356,7 @@ A three-way partition of the labeled data used to develop a model. The training 
 
 ### Cross-Validation (K-fold)
 
-A resampling procedure that partitions the training data into K equal-sized folds, then trains and evaluates K times, rotating which fold serves as validation while the remaining K-1 folds are used for fitting. The K results are averaged to produce a more stable estimate of model performance than any single train/validation split, which is particularly useful when data is limited and a single held-out fold would be too small to draw conclusions from. Typical K values are 5 or 10. The cost is K times the compute of a single training run, which is why cross-validation is common in classical ML and rare in frontier LLM pre-training. Stratified variants preserve class proportions in each fold for classification problems.
+A resampling procedure that partitions the training data into K equal-sized folds, then trains and evaluates K times, rotating which fold serves as validation while the remaining K-1 folds are used for fitting. The K results are averaged to produce a more stable estimate of model performance than any single train/validation split, which helps when data is limited and a single held-out fold would be too small to draw conclusions from. Typical K values are 5 or 10. The cost is K times the compute of a single training run, which is why cross-validation is common in classical ML and rare in frontier LLM pre-training. Stratified variants preserve class proportions in each fold for classification problems.
 
 **Sources:**
 - ["Cross-validation: evaluating estimator performance"](https://scikit-learn.org/stable/modules/cross_validation.html) (scikit-learn)
@@ -381,7 +381,7 @@ A decomposition of expected generalization error into three additive components:
 
 ### Hyperparameter
 
-A configuration value set before training begins, rather than learned by the optimizer during training. Examples include the learning rate, batch size, number of layers, embedding dimension, dropout rate, weight decay coefficient, and number of attention heads. Hyperparameters are tuned on the validation set using methods that range from manual sweeps and grid search to random search and Bayesian optimization, with Bergstra and Bengio's 2012 result showing that random search consistently outperforms grid search at equal compute budgets. Hyperparameter choices interact – the best learning rate depends on batch size and architecture – which is why automated tuning frameworks treat the full joint space rather than optimizing one knob at a time.
+A configuration value set before training begins, rather than learned by the optimizer during training. Examples include the learning rate, batch size, number of layers, embedding dimension, dropout rate, weight decay coefficient, and number of attention heads. Hyperparameters are tuned on the validation set using methods that range from manual sweeps and grid search to random search and Bayesian optimization, with Bergstra and Bengio's 2012 result showing that random search outperforms grid search at equal compute budgets. Hyperparameter choices interact – the best learning rate depends on batch size and architecture – which is why automated tuning frameworks treat the full joint space rather than optimizing one knob at a time.
 
 **Sources:**
 - ["What is hyperparameter tuning?"](https://www.ibm.com/think/topics/hyperparameter-tuning) (IBM Think)
@@ -402,7 +402,7 @@ A regularization technique that halts training once validation loss stops improv
 > - ["Hyperparameter (machine learning)"](https://en.wikipedia.org/wiki/Hyperparameter_(machine_learning)) (Wikipedia)
 > - ["What is hyperparameter tuning?"](https://www.ibm.com/think/topics/hyperparameter-tuning) (IBM Think)
 
-> **Mix-up: Validation set vs. test set.** Validation is for tuning, test is for the final report. The moment you look at test-set numbers and use what you saw to change anything – model architecture, hyperparameter, feature, prompt, decoding strategy – the test set has effectively become another validation set, and any subsequently reported numbers are no longer an honest estimate of generalization. A surprising fraction of published benchmark results suffer from this through repeated leaderboard submissions and informal "let me just check one more thing" iterations. Dwork et al.'s 2015 Science paper "The Reusable Holdout" formalized the problem and proposed differentially private mechanisms that allow a holdout set to be queried many times without the usual statistical decay, which is the closest thing to a principled remedy.
+> **Mix-up: Validation set vs. test set.** Validation is for tuning, test is for the final report. The moment you look at test-set numbers and use what you saw to change anything – model architecture, hyperparameter, feature, prompt, decoding strategy – the test set has become another validation set, and any subsequently reported numbers are no longer an honest estimate of generalization. A large fraction of published benchmark results suffer from this through repeated leaderboard submissions and informal "let me just check one more thing" iterations. Dwork et al.'s 2015 Science paper "The Reusable Holdout" formalized the problem and proposed differentially private mechanisms that allow a holdout set to be queried many times without the usual statistical decay, the closest thing to a principled remedy.
 >
 > **Sources:**
 > - ["The reusable holdout: Preserving validity in adaptive data analysis"](https://www.science.org/doi/10.1126/science.aaa9375) (Dwork et al., Science 2015)
@@ -412,7 +412,7 @@ A regularization technique that halts training once validation loss stops improv
 
 ### Convolutional Neural Network (CNN)
 
-A neural network architecture built around learnable convolutional filters that slide across an input and detect local patterns – edges and textures in early layers, increasingly abstract shapes and objects in deeper layers. Parameter sharing across spatial positions gives CNNs translation equivariance and dramatically reduces parameter counts versus fully-connected networks on image data. CNNs dominated computer vision from AlexNet's 2012 ImageNet win through the ResNet era, with LeNet, VGG, Inception, and ResNet as the canonical lineage. Vision Transformers (ViT) have since matched or surpassed CNNs on many benchmarks given enough data, but CNNs remain the practical default for edge deployment, on-device inference, and smaller training budgets where their inductive bias toward locality pays off.
+A neural network architecture built around learnable convolutional filters that slide across an input and detect local patterns – edges and textures in early layers, more abstract shapes and objects in deeper layers. Parameter sharing across spatial positions gives CNNs translation equivariance and reduces parameter counts versus fully-connected networks on image data. CNNs dominated computer vision from AlexNet's 2012 ImageNet win through the ResNet era, with LeNet, VGG, Inception, and ResNet as the canonical lineage. Vision Transformers (ViT) have since matched or surpassed CNNs on many benchmarks given enough data, but CNNs remain the default for edge deployment, on-device inference, and smaller training budgets where their inductive bias toward locality pays off.
 
 **Sources:**
 - ["Gradient-Based Learning Applied to Document Recognition"](http://yann.lecun.com/exdb/publis/pdf/lecun-98.pdf) (LeCun et al., 1998 – LeNet paper)
@@ -421,7 +421,7 @@ A neural network architecture built around learnable convolutional filters that 
 
 ### Recurrent Neural Network (RNN)
 
-A neural network that processes sequences one element at a time, maintaining a hidden state that is updated at each step and carried forward as a running summary of everything seen so far. This recurrence lets the network handle variable-length inputs and was the default approach to language modeling, machine translation, and speech recognition before 2017. Vanilla RNNs are notoriously hard to train on long sequences because gradients propagated through many time steps either vanish or explode, which limits how far back useful signal can flow. Their inherently sequential computation also resists GPU parallelism, since step t+1 cannot start until step t finishes – a constraint transformers were specifically designed to escape.
+A neural network that processes sequences one element at a time, maintaining a hidden state that is updated at each step and carried forward as a running summary of everything seen so far. This recurrence lets the network handle variable-length inputs and was the default approach to language modeling, machine translation, and speech recognition before 2017. Vanilla RNNs are hard to train on long sequences because gradients propagated through many time steps either vanish or explode, which limits how far back useful signal can flow. Their sequential computation also resists GPU parallelism, since step t+1 cannot start until step t finishes – a constraint transformers were designed to escape.
 
 **Sources:**
 - ["What are Recurrent Neural Networks?"](https://www.ibm.com/think/topics/recurrent-neural-networks) (IBM Think)
@@ -446,13 +446,13 @@ The encoder-decoder paradigm introduced by Sutskever, Vinyals, and Le (2014) in 
 
 ### Bahdanau Attention
 
-The first widely-adopted attention mechanism in deep learning, introduced by Bahdanau, Cho, and Bengio (2014) to fix the fixed-size context bottleneck in vanilla seq2seq. Instead of compressing the entire input into one vector, the decoder at each output step computes a weighted combination of all encoder hidden states, with weights produced by a small feed-forward alignment network – effectively letting the decoder "look back" at relevant parts of the source sentence as it generates each target token. The change immediately improved long-sentence translation quality and made attention the standard component in neural machine translation systems. It is the direct precursor to transformer self-attention – see the existing "Attention Mechanism" and "Self-Attention" entries for the modern formulation, which generalizes Bahdanau's decoder-over-encoder attention into attention within a single sequence and drops the recurrence entirely.
+The first widely-adopted attention mechanism in deep learning, introduced by Bahdanau, Cho, and Bengio (2014) to fix the fixed-size context bottleneck in vanilla seq2seq. Instead of compressing the entire input into one vector, the decoder at each output step computes a weighted combination of all encoder hidden states, with weights produced by a small feed-forward alignment network – effectively letting the decoder "look back" at relevant parts of the source sentence as it generates each target token. The change immediately improved long-sentence translation quality and made attention the standard component in neural machine translation systems. It is the direct precursor to transformer self-attention – see the "Attention Mechanism" and "Self-Attention" entries for the modern formulation, which generalizes Bahdanau's decoder-over-encoder attention into attention within a single sequence and drops the recurrence entirely.
 
 **Sources:**
 - ["Neural Machine Translation by Jointly Learning to Align and Translate"](https://arxiv.org/abs/1409.0473) (Bahdanau, Cho & Bengio, 2014 – arXiv:1409.0473)
 - ["Attention (machine learning)"](https://en.wikipedia.org/wiki/Attention_(machine_learning)) (Wikipedia)
 
-> **Mix-up: RNN vs. transformer.** Both process sequences but consume them in fundamentally different ways, and the distinction explains most of the modern scaling story. RNNs read tokens one at a time, with step t+1 depending on the hidden state from step t – computation is inherently sequential and resists GPU parallelism, which is why RNN training never scaled past a few hundred million parameters in practice. Transformers process all tokens in a sequence simultaneously at training time via self-attention, which is the main reason they scale to hundreds of billions of parameters on current hardware. The catch is that transformer decoding at inference time is still sequential token-by-token (modulo speculative decoding), since each generated token feeds into the next step's attention – this is why the KV cache exists. See the existing KV Cache entry for how that incremental decoding is made efficient.
+> **Mix-up: RNN vs. transformer.** Both process sequences but consume them in different ways, and the distinction explains most of the modern scaling story. RNNs read tokens one at a time, with step t+1 depending on the hidden state from step t – computation is sequential and resists GPU parallelism, which is why RNN training never scaled past a few hundred million parameters in practice. Transformers process all tokens in a sequence simultaneously at training time via self-attention, which is why they scale to hundreds of billions of parameters on current hardware. The catch is that transformer decoding at inference time is still sequential token-by-token (modulo speculative decoding), since each generated token feeds into the next step's attention – this is why the KV cache exists. See the KV Cache entry for how that incremental decoding is made efficient.
 >
 > **Sources:**
 > - ["Attention Is All You Need"](https://arxiv.org/abs/1706.03762) (Vaswani et al., 2017 – arXiv:1706.03762)
@@ -460,11 +460,11 @@ The first widely-adopted attention mechanism in deep learning, introduced by Bah
 
 ## Classical ML Algorithms
 
-This section is intentionally short. It covers the handful of pre-deep-learning algorithms that an AI professional is expected to recognize by name, especially because most production ML in industry still runs on them.
+Pre-deep-learning algorithms that an AI professional is expected to recognize by name. Most production ML in industry still runs on them.
 
 ### Linear and Logistic Regression
 
-Linear regression fits a line or hyperplane through the data by minimizing squared error between predictions and observed values – the workhorse of forecasting and continuous prediction for over a century. Logistic regression passes a linear combination of features through a sigmoid function to produce a probability between zero and one, making it the workhorse of binary classification on tabular data such as churn, default, and conversion modeling. Both are fast to train, easy to interpret coefficient by coefficient, and remain strong baselines that more complex models often fail to beat on modestly sized tabular datasets. Worth noting for AI literacy: the final softmax layer of an LLM is structurally a multi-class generalization of logistic regression, applied across the entire token vocabulary at every position.
+Linear regression fits a line or hyperplane through the data by minimizing squared error between predictions and observed values – the workhorse of forecasting and continuous prediction for over a century. Logistic regression passes a linear combination of features through a sigmoid function to produce a probability between zero and one, making it the workhorse of binary classification on tabular data such as churn, default, and conversion modeling. Both are fast to train, easy to interpret coefficient by coefficient, and remain baselines that more complex models often fail to beat on modestly sized tabular datasets. The final softmax layer of an LLM is structurally a multi-class generalization of logistic regression, applied across the entire token vocabulary at every position.
 
 **Sources:**
 - ["Linear Models"](https://scikit-learn.org/stable/modules/linear_model.html) (scikit-learn)
@@ -473,7 +473,7 @@ Linear regression fits a line or hyperplane through the data by minimizing squar
 
 ### K-Means Clustering
 
-An unsupervised algorithm that partitions data into K clusters by iteratively assigning each point to its nearest centroid and then recomputing each centroid as the mean of its assigned points, repeating until assignments stop changing. It is the canonical "clustering" algorithm and is almost always what non-specialists mean when they say "let's cluster the customers." Practical limitations matter: results depend heavily on initialization (k-means++ is the standard fix), K must be chosen up front, and the algorithm implicitly assumes roughly spherical, equally sized clusters. When those assumptions break, DBSCAN or hierarchical clustering are common alternatives.
+An unsupervised algorithm that partitions data into K clusters by iteratively assigning each point to its nearest centroid and then recomputing each centroid as the mean of its assigned points, repeating until assignments stop changing. It is the canonical "clustering" algorithm and is what non-specialists usually mean when they say "let's cluster the customers." Results depend heavily on initialization (k-means++ is the standard fix), K must be chosen up front, and the algorithm assumes roughly spherical, equally sized clusters. When those assumptions break, DBSCAN or hierarchical clustering are common alternatives.
 
 **Sources:**
 - ["Clustering: K-means"](https://scikit-learn.org/stable/modules/clustering.html#k-means) (scikit-learn)
@@ -481,7 +481,7 @@ An unsupervised algorithm that partitions data into K clusters by iteratively as
 
 ### Decision Tree and Random Forest
 
-A decision tree recursively partitions the feature space by selecting, at each node, the feature and threshold that best separate the target variable according to a criterion such as Gini impurity or information gain. A single tree is highly interpretable but tends to overfit. Random Forest, introduced by Leo Breiman in 2001, is an ensemble of many decision trees, each trained on a bootstrap sample of the data with a randomized subset of features available at each split, with predictions averaged across trees. The result is robust to feature scaling, handles mixed numeric and categorical inputs gracefully, and serves as a reasonable first baseline for any tabular supervised problem.
+A decision tree recursively partitions the feature space by selecting, at each node, the feature and threshold that best separate the target variable according to a criterion such as Gini impurity or information gain. A single tree is interpretable but tends to overfit. Random Forest, introduced by Leo Breiman in 2001, is an ensemble of many decision trees, each trained on a bootstrap sample of the data with a randomized subset of features available at each split, with predictions averaged across trees. The result is insensitive to feature scaling, handles mixed numeric and categorical inputs, and serves as a first baseline for any tabular supervised problem.
 
 **Sources:**
 - ["Random Forests"](https://link.springer.com/article/10.1023/A:1010933404324) (Breiman 2001, Machine Learning journal)
@@ -490,7 +490,7 @@ A decision tree recursively partitions the feature space by selecting, at each n
 
 ### Gradient Boosting (XGBoost, LightGBM, CatBoost)
 
-A supervised ensemble method that builds shallow decision trees sequentially, where each new tree is fit to the residual errors of the current ensemble, gradually reducing prediction error through gradient descent in function space. Three implementations dominate production use: XGBoost (Chen and Guestrin, KDD 2016), LightGBM from Microsoft, and CatBoost from Yandex. Each adds engineering refinements such as histogram-based split finding, leaf-wise growth, and native categorical handling. Gradient boosting remains the algorithm to beat on structured tabular data and is the default choice in fraud detection, credit scoring, learning-to-rank, click-through-rate prediction, and demand forecasting.
+A supervised ensemble method that builds shallow decision trees sequentially, where each new tree is fit to the residual errors of the current ensemble, gradually reducing prediction error through gradient descent in function space. Three implementations dominate production use: XGBoost (Chen and Guestrin, KDD 2016), LightGBM from Microsoft, and CatBoost from Yandex. Each adds engineering refinements such as histogram-based split finding, leaf-wise growth, and native categorical handling. Gradient boosting remains the algorithm to beat on structured tabular data and is the default in fraud detection, credit scoring, learning-to-rank, click-through-rate prediction, and demand forecasting.
 
 **Sources:**
 - ["XGBoost: A Scalable Tree Boosting System"](https://arxiv.org/abs/1603.02754) (Chen and Guestrin, arXiv)
@@ -505,7 +505,7 @@ A linear dimensionality-reduction technique that finds the orthogonal axes along
 - ["Decomposition: PCA"](https://scikit-learn.org/stable/modules/decomposition.html#pca) (scikit-learn)
 - ["Principal component analysis"](https://en.wikipedia.org/wiki/Principal_component_analysis) (Wikipedia)
 
-> **Mix-up: "Just use deep learning."** Boards and executives often treat deep learning as the default answer to every prediction problem, on the assumption that newer is better. On tabular data with modest feature counts and row counts in the millions rather than billions, gradient boosting typically outperforms deep learning at a small fraction of the training and serving cost, and with far better interpretability. Multiple benchmark studies have shown XGBoost, LightGBM, and CatBoost matching or beating carefully tuned MLPs and tabular transformers across dozens of datasets. The right question for a new ML project is "what is the structure of our data," not "do we have GPUs available." For most enterprise fraud, churn, pricing, and forecasting work, the answer is still a boosted tree.
+> **Mix-up: "Just use deep learning."** Boards and executives often treat deep learning as the default answer to every prediction problem, on the assumption that newer is better. On tabular data with modest feature counts and row counts in the millions rather than billions, gradient boosting outperforms deep learning at a fraction of the training and serving cost, and with better interpretability. Benchmark studies have shown XGBoost, LightGBM, and CatBoost matching or beating tuned MLPs and tabular transformers across dozens of datasets. The right question for a new ML project is "what is the structure of our data," not "do we have GPUs available." For most enterprise fraud, churn, pricing, and forecasting work, the answer is still a boosted tree.
 >
 > **Sources:**
 > - ["Tabular Data: Deep Learning is Not All You Need"](https://arxiv.org/abs/2106.03253) (Shwartz-Ziv and Armon, arXiv)
@@ -520,11 +520,11 @@ A structured input designed to instruct, direct, or constrain an LLM's response.
 **Sources:**
 - ["Prompt Engineering for LLMs"](https://www.gravitee.io/blog/prompt-engineering-for-llms) (Gravitee)
 
-> **Mix-up: Prompt vs. query vs. question vs. input.** In casual usage these are synonyms, but in technical and contractual contexts they are not. A prompt is the full structured input to the model, typically combining a system message, developer instructions, retrieved context, few-shot examples, conversation history, and the user's latest turn. A query is the narrower retrieval-side concept, the string used to search a vector store or search index. A question is one possible kind of user message inside a prompt. An input is the most generic term. Prompt engineering, query rewriting for RAG, and user-message validation are three different engineering disciplines, and conflating them produces job descriptions and SOWs that no one can deliver against.
+> **Mix-up: Prompt vs. query vs. question vs. input.** In casual usage these are synonyms, but in technical and contractual contexts they are not. A prompt is the full structured input to the model, typically combining a system message, developer instructions, retrieved context, few-shot examples, conversation history, and the user's latest turn. A query is the narrower retrieval-side concept, the string used to search a vector store or search index. A question is one kind of user message inside a prompt. An input is the most generic term. Prompt engineering, query rewriting for RAG, and user-message validation are three different engineering disciplines, and conflating them produces job descriptions and SOWs that no one can deliver against.
 
 ### Prompt Engineering
 
-The practice of designing and refining input instructions given to a generative AI model to produce more accurate, relevant, or useful outputs. Effective prompt engineering involves understanding how a model interprets language and may include techniques such as few-shot prompting, chain-of-thought prompting, and role assignment.
+The practice of designing and refining input instructions given to a generative AI model to produce more accurate, relevant, or useful outputs. Prompt engineering involves understanding how a model interprets language and may include techniques such as few-shot prompting, chain-of-thought prompting, and role assignment.
 
 **Sources:**
 - ["Prompt engineering"](https://en.wikipedia.org/wiki/Prompt_engineering) (Wikipedia)
@@ -546,14 +546,14 @@ A prompting approach where the model performs a task without seeing any task-spe
 
 ### One-shot Learning
 
-Prompting the model with a single example of the desired input-output pattern before asking it to perform the task. Studies show the largest performance gain often occurs when moving from zero-shot to one-shot, since even a single example provides context the model can pattern-match against.
+Prompting the model with a single example of the desired input-output pattern before asking it to perform the task. The largest performance gain often occurs when moving from zero-shot to one-shot, since a single example provides context the model can pattern-match against.
 
 **Sources:**
 - ["0-Shot vs Few-Shot vs Partial-Shot Examples"](https://promptengineering.org/0-shot-vs-few-shot-vs-partial-shot-examples-in-language-model-learning/) (PromptEngineering.org)
 
 ### Few-shot Learning
 
-Prompting the model with multiple examples, typically 2 to 10, before the actual task so the model can learn the format and style more effectively. Few-shot prompting consists of a prompt with triples of (input, output) examples that the model uses to infer the task structure. The downside is increased token cost and sensitivity to example selection.
+Prompting the model with multiple examples, typically 2 to 10, before the actual task so the model can learn the format and style. Few-shot prompting consists of a prompt with triples of (input, output) examples that the model uses to infer the task structure. The downside is increased token cost and sensitivity to example selection.
 
 **Sources:**
 - ["What are few-shot, zero-shot, and one-shot learning in LLMs"](https://www.c-sharpcorner.com/article/what-are-few-shot-zero-shot-and-one-shot-learning-in-llms/) (C# Corner)
@@ -566,7 +566,7 @@ An emergent capability of LLMs where the model incorporates arbitrary contextual
 **Sources:**
 - ["What is In-Context Learning (ICL)?"](https://www.ibm.com/think/topics/in-context-learning) (IBM)
 
-> **Mix-up: "The AI is learning from our conversations."** Boards and legal teams frequently raise this as if every keystroke into a chatbot retrains the frontier model. Vendor documentation contradicts this assumption. OpenAI excludes ChatGPT Business, Enterprise, Edu, and API content from training by default, Anthropic does not train on commercial customer inputs by default, and Google's Gemini for Workspace makes the same commitment. Consumer products differ, and the user-facing "Improve the model for everyone" toggle in ChatGPT is the actual lever, not the memory toggle. Data residency and training-use are governed by the contract and the tier, not by whether the chat "felt" like it remembered something.
+> **Mix-up: "The AI is learning from our conversations."** Boards and legal teams frequently raise this as if every keystroke into a chatbot retrains the frontier model. Vendor documentation contradicts this assumption. OpenAI excludes ChatGPT Business, Enterprise, Edu, and API content from training by default, Anthropic does not train on commercial customer inputs by default, and Google's Gemini for Workspace makes the same commitment. Consumer products differ, and the user-facing "Improve the model for everyone" toggle in ChatGPT is the lever, not the memory toggle. Data residency and training-use are governed by the contract and the tier, not by whether the chat "felt" like it remembered something.
 >
 > **Sources:**
 > - ["Memory FAQ"](https://help.openai.com/en/articles/8590148-memory-faq) (OpenAI)
@@ -580,7 +580,7 @@ A prompt engineering technique that instructs LLMs to show their reasoning by ge
 - ["What Is Chain-of-Thought Prompting?"](https://aws.amazon.com/what-is/chain-of-thought-prompting/) (AWS)
 - ["Chain-of-Thought Prompting"](https://learnprompting.org/docs/intermediate/chain_of_thought) (LearnPrompting)
 
-> **Mix-up: Reasoning vs. thinking vs. chain of thought.** With the rise of o-series and Claude extended-thinking models, executives now ask whether the model "really thinks." Chain of thought is a specific technique that induces intermediate tokens before the final answer. Reasoning models are trained to use long chains of thought by default. Anthropic's own research, "Reasoning models don't always say what they think," shows that the visible chain of thought is not a faithful transcript of the model's internal computation. The model sometimes reaches an answer one way and produces a plausible-looking derivation after the fact. This matters because audit teams treat visible reasoning traces as evidence of how a decision was reached, when in practice the trace is itself a generated artifact that may omit the actual cause of the output.
+> **Mix-up: Reasoning vs. thinking vs. chain of thought.** With the rise of o-series and Claude extended-thinking models, executives now ask whether the model "really thinks." Chain of thought is a technique that induces intermediate tokens before the final answer. Reasoning models are trained to use long chains of thought by default. Anthropic's research, "Reasoning models don't always say what they think," shows that the visible chain of thought is not a faithful transcript of the model's internal computation. The model sometimes reaches an answer one way and produces a plausible-looking derivation after the fact. Audit teams treat visible reasoning traces as evidence of how a decision was reached, when the trace is itself a generated artifact that may omit the actual cause of the output.
 
 ### Temperature
 
@@ -590,7 +590,7 @@ A parameter for adjusting the output of LLMs that controls the randomness of gen
 - ["What is LLM Temperature?"](https://www.ibm.com/think/topics/llm-temperature) (IBM)
 - ["LLM Temperature, Top-P, and Top-K Explained"](https://machinelearningplus.com/gen-ai/llm-temperature-top-p-top-k-explained/) (Machine Learning Plus)
 
-> **Mix-up: Temperature equals creativity.** "Turn up the temperature to make it more creative" is common shorthand and misleading. Temperature controls randomness, not creativity. At high values it produces output that is more varied but also more incoherent and more prone to factual errors, because low-probability tokens include both inventive continuations and outright nonsense. Teams that crank temperature up for marketing copy and then complain about hallucinations are using the wrong dial. The more reliable path to varied output is better prompting and example diversity at a moderate temperature.
+> **Mix-up: Temperature equals creativity.** "Turn up the temperature to make it more creative" is common shorthand and misleading. Temperature controls randomness, not creativity. At high values it produces output that is more varied but also more incoherent and more prone to factual errors, because low-probability tokens include both inventive continuations and outright nonsense. Teams that crank temperature up for marketing copy and then complain about hallucinations are using the wrong dial. A more reliable path to varied output is better prompting and example diversity at a moderate temperature.
 >
 > **Sources:**
 > - ["What is LLM Temperature?"](https://www.ibm.com/think/topics/llm-temperature) (IBM)
@@ -611,19 +611,19 @@ A dynamic alternative to top-K that selects the smallest set of top tokens whose
 
 ### Inference
 
-The process of running a trained model to generate outputs. Inference is distinct from training and has different computational characteristics. The decoding phase of LLM inference generates tokens one at a time due to the autoregressive nature of transformer architectures, which makes it memory-bound.
+The process of running a trained model to generate outputs. Inference is distinct from training and has different computational characteristics. The decoding phase of LLM inference generates tokens one at a time because transformer architectures are autoregressive, which makes it memory-bound.
 
 **Sources:**
 - ["Accelerating LLM Inference Throughput via Asynchronous KV Cache Prefetching"](https://arxiv.org/abs/2504.06319) (arXiv)
 
-> **Mix-up: Inference vs. training compute.** When boards discuss "AI compute," they typically picture the headline-grabbing training runs that cost hundreds of millions of dollars. The operational reality is different. Training is a one-time or infrequent capital event, while inference is a continuous operating expense that scales with usage and, at production volume, typically dominates total spend. Industry estimates put steady-state inference at roughly 80% of enterprise AI infrastructure cost. The two phases also have very different hardware profiles, with training bottlenecked by floating-point throughput and inter-GPU bandwidth, and inference bottlenecked by memory bandwidth and latency-sensitive scheduling. Treating "GPU spend" as one undifferentiated line item obscures the fact that the levers (quantization, distillation, caching, batching, routing to smaller models) are inference-side.
+> **Mix-up: Inference vs. training compute.** When boards discuss "AI compute," they picture the headline-grabbing training runs that cost hundreds of millions of dollars. Training is a one-time or infrequent capital event, while inference is a continuous operating expense that scales with usage and, at production volume, dominates total spend. Industry estimates put steady-state inference at roughly 80% of enterprise AI infrastructure cost. The two phases have different hardware profiles, with training bottlenecked by floating-point throughput and inter-GPU bandwidth, and inference bottlenecked by memory bandwidth and latency-sensitive scheduling. Treating "GPU spend" as one undifferentiated line item obscures the fact that the levers (quantization, distillation, caching, batching, routing to smaller models) are inference-side.
 >
 > **Sources:**
 > - ["Optimizing Inference Costs"](https://www.mirantis.com/blog/inference-costs/) (Mirantis)
 
 ### Test-Time Compute
 
-The amount of computational resources spent during inference, particularly when models are allowed to "think" longer before producing an answer. Reasoning models like OpenAI o1, DeepSeek R1, and Qwen QwQ implement test-time compute by reasoning at inference time, which has emerged as a new scaling law where greater inference compute produces better answers. DeepSeek-R1 matched o1 on reasoning benchmarks by also generating 10 to 100 times more tokens per query than non-reasoning models, reflecting the inference-time compute paradigm both systems use.
+The amount of computational resources spent during inference, particularly when models are allowed to "think" longer before producing an answer. Reasoning models like OpenAI o1, DeepSeek R1, and Qwen QwQ implement test-time compute by reasoning at inference time, a new scaling law where greater inference compute produces better answers. DeepSeek-R1 matched o1 on reasoning benchmarks by generating 10 to 100 times more tokens per query than non-reasoning models, reflecting the inference-time compute paradigm both systems use.
 
 **Sources:**
 - ["Mechanisms for test-time compute"](https://www.innovationendeavors.com/insights/mechanisms-for-test-time-compute) (Innovation Endeavors)
@@ -632,7 +632,7 @@ The amount of computational resources spent during inference, particularly when 
 
 ### Reasoning Model
 
-A model that spends time "thinking" before giving an answer, typically by generating extended chain-of-thought reasoning at inference time. OpenAI's o1, released in September 2024, was the first widely available reasoning model and is trained via reinforcement learning to get better at implicit search via chain of thought. The o-series implements opaque reasoning, where users see that the model is thinking but don't have access to the full reasoning trace.
+A model that spends time "thinking" before giving an answer, typically by generating extended chain-of-thought reasoning at inference time. OpenAI's o1, released in September 2024, was the first widely available reasoning model and is trained via reinforcement learning to improve implicit search via chain of thought. The o-series implements opaque reasoning, where users see that the model is thinking but don't have access to the full reasoning trace.
 
 **Sources:**
 - ["o1: A Technical Primer"](https://www.lesswrong.com/posts/byNYzsfFmb2TpYFPW/o1-a-technical-primer) (LessWrong)
@@ -640,7 +640,7 @@ A model that spends time "thinking" before giving an answer, typically by genera
 
 ### KV Cache (Key-Value Cache)
 
-A memory structure in transformer inference that stores intermediate key and value tensors from the attention mechanism so they don't need to be recomputed at each decoding step. The KV cache grows linearly with context length, and its memory footprint can exceed a single GPU's high-bandwidth memory for large models or long contexts, making it a primary bottleneck for LLM inference.
+A memory structure in transformer inference that stores intermediate key and value tensors from the attention mechanism so they don't need to be recomputed at each decoding step. The KV cache grows linearly with context length, and its memory footprint can exceed a single GPU's high-bandwidth memory for large models or long contexts, making it a bottleneck for LLM inference.
 
 **Sources:**
 - [arXiv 2504.06319](https://arxiv.org/abs/2504.06319)
@@ -651,7 +651,7 @@ The time delay between a request being sent and the response being received. In 
 
 ### Throughput
 
-The number of tokens or requests a system can process per unit time. There is a fundamental tradeoff in LLM serving between latency-sensitive decoding and throughput-oriented prefill phases, which has driven trends toward prefill-decode disaggregation across separate GPUs.
+The number of tokens or requests a system can process per unit time. LLM serving involves a tradeoff between latency-sensitive decoding and throughput-oriented prefill phases, which has driven trends toward prefill-decode disaggregation across separate GPUs.
 
 **Sources:**
 - [arXiv 2510.09665](https://arxiv.org/abs/2510.09665)
@@ -668,7 +668,7 @@ A machine learning technique that uses human feedback to optimize models to alig
 
 ### Reinforcement Learning from AI Feedback (RLAIF)
 
-A variant of RLHF that uses a ready-made LLM to mimic the job of human annotators, creating AI-generated preferences instead of human-labeled ones. On tasks like summarization and crafting helpful or non-offensive dialogue, RLAIF keeps up with and sometimes outperforms RLHF.
+A variant of RLHF that uses a ready-made LLM to mimic the job of human annotators, creating AI-generated preferences instead of human-labeled ones. On tasks like summarization and producing helpful or non-offensive dialogue, RLAIF matches and sometimes outperforms RLHF.
 
 **Sources:**
 - ["Reinforcement learning with human feedback"](https://www.superannotate.com/blog/rlhf-for-llm) (SuperAnnotate)
@@ -682,21 +682,21 @@ A training stage where the model is fine-tuned on a small dataset of high-qualit
 
 ### Direct Preference Optimization (DPO)
 
-A method that fine-tunes a language model to fit human feedback without the explicit reward model and reinforcement learning loop used in PPO-based RLHF. Results show DPO matches or exceeds RLHF on tasks like summarization while being substantially simpler to implement.
+A method that fine-tunes a language model to fit human feedback without the explicit reward model and reinforcement learning loop used in PPO-based RLHF. DPO matches or exceeds RLHF on tasks like summarization while being simpler to implement.
 
 **Sources:**
 - ["Direct Preference Optimization"](https://www.superannotate.com/blog/direct-preference-optimization-dpo) (SuperAnnotate)
 
 ### Alignment
 
-The broader research area focused on ensuring AI systems behave in accordance with human values and intentions. Alignment includes techniques like RLHF, Constitutional AI, and DPO, and quality control matters most for high-stakes use cases.
+The research area focused on ensuring AI systems behave in accordance with human values and intentions. Alignment includes techniques like RLHF, Constitutional AI, and DPO, and quality control matters most for high-stakes use cases.
 
 **Sources:**
 - ["LLM alignment to human values and goals"](https://toloka.ai/blog/llm-alignment-to-human-values-and-goals/) (Toloka)
 
 ### Constitutional AI (CAI)
 
-An alignment approach developed by Anthropic that gives an AI system a set of principles (a "constitution") against which it can evaluate its own outputs. Rather than relying solely on human feedback, the model critiques and refines its own responses based on predefined principles, then trains on the self-generated preference data. Anthropic released a new constitution for Claude in January 2026 that defines a four-tier priority structure: safety, ethical behavior, compliance with guidelines, and helpfulness.
+An alignment approach developed by Anthropic that gives an AI system a set of principles (a "constitution") against which it can evaluate its own outputs. Rather than relying on human feedback alone, the model critiques and refines its own responses based on predefined principles, then trains on the self-generated preference data. Anthropic released a new constitution for Claude in January 2026 defining four priority tiers: safety, ethical behavior, compliance with guidelines, and helpfulness.
 
 **Sources:**
 - ["Constitutional AI: Harmlessness from AI Feedback"](https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback) (Anthropic)
@@ -704,12 +704,12 @@ An alignment approach developed by Anthropic that gives an AI system a set of pr
 
 ### Hallucination
 
-When AI models generate text that appears credible and authoritative but is not grounded in accurate facts or evidence. Hallucinations can range from outputs with fabricated specifics layered on a correct topic to entirely invented claims. They emerge from the model's pattern-matching capabilities: the system produces what statistically "should" come next based on training data, not what actually exists in reality. LLMs are designed to predict tokens given previous tokens and have no inherent understanding of the limits of their own knowledge.
+When AI models generate text that appears credible and authoritative but is not grounded in accurate facts or evidence. Hallucinations range from outputs with fabricated specifics layered on a correct topic to entirely invented claims. They emerge from the model's pattern-matching: the system produces what statistically "should" come next based on training data, not what exists in reality. LLMs predict tokens given previous tokens and have no inherent understanding of the limits of their own knowledge.
 
 **Sources:**
 - ["Understanding LLM hallucinations"](https://www.glean.com/perspectives/when-llms-hallucinate-in-enterprise-contexts-and-how-contextual-grounding) (Glean)
 
-> **Mix-up: Hallucination vs. lying vs. being wrong.** Non-technical users often say "the model lied to me," which anthropomorphizes the system and invites the wrong remediation. A hallucination is fluent and plausible output unsupported by training data or external evidence. The model is not concealing a true answer it knows. It is producing the statistically likely continuation of the prompt without any internal mechanism for verifying truth. Recent academic work formalizes this as an inevitable property of next-token prediction rather than a bug to be fully patched. The remediation is grounding in trusted sources, retrieval, and human review, not prompt-level accusations or threats.
+> **Mix-up: Hallucination vs. lying vs. being wrong.** Non-technical users often say "the model lied to me," which anthropomorphizes the system and invites the wrong remediation. A hallucination is fluent and plausible output unsupported by training data or external evidence. The model is not concealing a true answer it knows. It is producing the statistically likely continuation of the prompt without any internal mechanism for verifying truth. Recent academic work formalizes this as an inherent property of next-token prediction rather than a bug to be fully patched. The remediation is grounding in trusted sources, retrieval, and human review, not prompt-level accusations or threats.
 >
 > **Sources:**
 > - ["What are AI hallucinations?"](https://www.ibm.com/think/topics/hallucination) (IBM)
@@ -734,7 +734,7 @@ An architecture for optimizing LLM performance by connecting the model with exte
 
 Persistent storage features in consumer AI products that recall facts about the user across sessions. OpenAI's Memory FAQ documents that ChatGPT memory is an engineered retrieval layer outside the model: salient facts from prior chats are stored against the user's account and re-injected into the system prompt at the start of new sessions. Claude offers similar features.
 
-> **Mix-up: Memory vs. context vs. training data.** Users describe ChatGPT or Claude as "remembering" them and infer that the model is learning from their conversations. Three different time horizons are at play. Training data shapes the weights once and permanently. The context window holds information only for the current request. Memory features persist user-scoped facts across sessions without altering the underlying model. The weights of GPT-4o or Claude Sonnet do not change because you told ChatGPT you are vegetarian. Conflating these leads to bad governance decisions, such as assuming that turning off memory protects proprietary data from being absorbed into a future model release when the relevant control is actually the data-training opt-out.
+> **Mix-up: Memory vs. context vs. training data.** Users describe ChatGPT or Claude as "remembering" them and infer that the model is learning from their conversations. Three different time horizons are at play. Training data shapes the weights once and permanently. The context window holds information only for the current request. Memory features persist user-scoped facts across sessions without altering the underlying model. The weights of GPT-4o or Claude Sonnet do not change because you told ChatGPT you are vegetarian. Conflating these leads to bad governance decisions, such as assuming that turning off memory protects proprietary data from being absorbed into a future model release when the relevant control is the data-training opt-out.
 >
 > **Sources:**
 > - ["Memory FAQ"](https://help.openai.com/en/articles/8590148-memory-faq) (OpenAI)
@@ -763,7 +763,7 @@ An attack on the surrounding application, where untrusted content (a web page be
 
 A model's tendency to produce outputs that systematically favor or disfavor certain groups, outputs, or framings. NIST Special Publication 1270 distinguishes at least three technical meanings: systemic bias from historical inequities in training data, statistical and computational bias from non-representative sampling or algorithmic choices, and human cognitive bias introduced by developers and users.
 
-> **Mix-up: "The model is biased."** "Bias" in everyday speech means unfairness toward a group, but in ML it has at least three distinct technical meanings. A model can be statistically biased (poorly calibrated on a subgroup) without being unfair in the colloquial sense, and it can be socially biased even when its statistics look balanced. Treating "bias" as a single complaint produces single-point remediations like "add more data," when NIST recommends layered controls across pre-processing, in-processing, post-processing, and governance. Requiring teams to name which kind of bias they are mitigating raises the quality of the conversation immediately.
+> **Mix-up: "The model is biased."** "Bias" in everyday speech means unfairness toward a group, but in ML it has at least three distinct technical meanings. A model can be statistically biased (poorly calibrated on a subgroup) without being unfair in the colloquial sense, and it can be socially biased even when its statistics look balanced. Treating "bias" as a single complaint produces single-point remediations like "add more data," when NIST recommends layered controls across pre-processing, in-processing, post-processing, and governance. Requiring teams to name which kind of bias they are mitigating raises the quality of the conversation.
 >
 > **Sources:**
 > - ["Towards a Standard for Identifying and Managing Bias in Artificial Intelligence"](https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence) (NIST SP 1270)
@@ -772,7 +772,7 @@ A model's tendency to produce outputs that systematically favor or disfavor cert
 
 ### Mixture of Experts (MoE)
 
-An architectural pattern for neural networks that splits the computation of a layer or operation into multiple "expert" subnetworks. In an MoE-based LLM, each feed-forward sub-layer in the decoder-only transformer is replaced with an MoE layer containing several feed-forward networks. A routing mechanism dynamically selects specific experts for each input token, activating only a subset of the overall parameters. Mistral's Mixtral 8x7B has eight expert feed-forward sub-networks per MoE layer, with two routed to per token. Because attention and embedding layers are shared rather than duplicated across experts, the total parameter count is approximately 47 billion (not the 56 billion the "8x7B" name suggests), with roughly 13 billion active during inference. MoE delivers higher compute efficiency than dense LLMs at the same parameter count.
+An architectural pattern for neural networks that splits the computation of a layer or operation into multiple "expert" subnetworks. In an MoE-based LLM, each feed-forward sub-layer in the decoder-only transformer is replaced with an MoE layer containing several feed-forward networks. A routing mechanism dynamically selects specific experts for each input token, activating only a subset of the overall parameters. Mistral's Mixtral 8x7B has eight expert feed-forward sub-networks per MoE layer, with two routed to per token. Because attention and embedding layers are shared rather than duplicated across experts, the total parameter count is approximately 47 billion (not the 56 billion the "8x7B" name suggests), with roughly 13 billion active during inference. MoE achieves higher compute efficiency than dense LLMs at the same parameter count.
 
 **Sources:**
 - ["Applying Mixture of Experts in LLM Architectures"](https://developer.nvidia.com/blog/applying-mixture-of-experts-in-llm-architectures/) (NVIDIA)
@@ -801,18 +801,18 @@ A foundation model that combines language and vision (or other modalities) so it
 - ["What are Foundation Models"](https://www.iguazio.com/glossary/foundation-models/) (Iguazio)
 - ["Foundation Models vs. Large Language Models"](https://agility-at-scale.com/ai/architecture/foundation-models-and-large-language-models/) (Agility at Scale)
 
-> **Mix-up: Multimodal vs. multi-model.** These near-homophones get swapped in slide decks regularly. A multimodal model is a single model that natively ingests and produces multiple input or output types. A multi-model system is an architecture that orchestrates several different models, typically routing requests among them or chaining their outputs. GPT-4o is multimodal. An enterprise stack that uses Claude for drafting, a small fine-tuned model for classification, and an embedding model for retrieval is multi-model. Confusing the two leads to procurement errors, since "we need multimodal" is solved by a single vendor while "we need multi-model" is an integration and routing problem.
+> **Mix-up: Multimodal vs. multi-model.** These near-homophones get swapped in slide decks regularly. A multimodal model is a single model that natively ingests and produces multiple input or output types. A multi-model system is an architecture that orchestrates several different models, typically routing requests among them or chaining their outputs. GPT-4o is multimodal. An enterprise stack that uses Claude for drafting, a small fine-tuned model for classification, and an embedding model for retrieval is multi-model. Confusing the two produces procurement errors, since "we need multimodal" is solved by a single vendor while "we need multi-model" is an integration and routing problem.
 
 ### Diffusion Model
 
-A class of generative AI that creates new images, videos, or audio by starting with random noise and progressively removing it through learned denoising steps. Diffusion models work in two phases: forward diffusion (gradually adding noise to training data) and reverse diffusion (learning to remove that noise). They power Stable Diffusion, DALL-E 2/3, Midjourney, Imagen, and Sora.
+A class of generative AI that creates new images, videos, or audio by starting with random noise and progressively removing it through learned denoising steps. Diffusion models work in two phases: forward diffusion (adding noise to training data) and reverse diffusion (learning to remove that noise). They power Stable Diffusion, DALL-E 2/3, Midjourney, Imagen, and Sora.
 
 **Sources:**
 - ["What are Diffusion Models?"](https://www.articsledge.com/post/diffusion-models) (Articsledge)
 
 ### Generative Adversarial Network (GAN)
 
-A generative model introduced by Ian Goodfellow in 2014 in which two networks compete: one generates synthetic samples while the other distinguishes generated samples from real ones. Through adversarial training, the generator learns to produce realistic outputs. GANs often struggle with "mode collapse," a limitation diffusion models avoid through gradual data smoothing.
+A generative model introduced by Ian Goodfellow in 2014 in which two networks compete: one generates synthetic samples while the other distinguishes generated samples from real ones. Through adversarial training, the generator learns to produce realistic outputs. GANs often suffer "mode collapse," a limitation diffusion models avoid through gradual data smoothing.
 
 **Sources:**
 - ["GANs vs. Diffusion Models"](https://www.sapien.io/blog/gans-vs-diffusion-models-a-comparative-analysis) (Sapien)
@@ -821,7 +821,7 @@ A generative model introduced by Ian Goodfellow in 2014 in which two networks co
 
 ### Low-Rank Adaptation (LoRA)
 
-A parameter-efficient fine-tuning method that freezes the pre-trained model's weights and injects small trainable low-rank matrices into the layers, reducing the number of trainable parameters by orders of magnitude. LoRA typically adds less than 1% of the model's parameters as adapters while preserving most of the fine-tuning quality.
+A parameter-efficient fine-tuning method that freezes the pre-trained model's weights and injects small trainable low-rank matrices into the layers, reducing trainable parameters by orders of magnitude. LoRA typically adds less than 1% of the model's parameters as adapters while preserving most of the fine-tuning quality.
 
 **Sources:**
 - [Sulbha Jain](https://sulbhajain.medium.com/efficient-llm-fine-tuning-with-lora-0f650497da8c) (Medium)
@@ -851,7 +851,7 @@ The process of reducing the precision or bit-width of the numerical values used 
 
 ### Knowledge Distillation
 
-A model compression technique where knowledge from a large, complex "teacher" model is transferred to a smaller "student" model that learns to approximate the teacher's behavior with fewer computational resources. The student model learns from the "soft" probability distributions of the teacher, which contain richer information than simple correct/incorrect labels. DeepSeek-R1's distillation produced 1.5B, 7B, 8B, 14B, 32B, and 70B variants that transferred reasoning ability to smaller models.
+A model compression technique where knowledge from a large "teacher" model is transferred to a smaller "student" model that learns to approximate the teacher's behavior with fewer computational resources. The student model learns from the "soft" probability distributions of the teacher, which carry more information than simple correct/incorrect labels. DeepSeek-R1's distillation produced 1.5B, 7B, 8B, 14B, 32B, and 70B variants that transferred reasoning ability to smaller models.
 
 **Sources:**
 - ["What is LLM Distillation vs Quantization"](https://www.exxactcorp.com/blog/deep-learning/what-is-llm-distillation-vs-quantization) (Exxact)
@@ -868,20 +868,20 @@ A model compression technique that reduces size or complexity by removing unnece
 
 ### AI Agent
 
-A system or program capable of autonomously performing tasks on behalf of a user or another system by designing its workflow and using available tools. AI agents combine LLMs for reasoning and decision-making with tools for real-world interaction, and can complete multi-step tasks with limited human involvement.
+A system or program that autonomously performs tasks on behalf of a user or another system by designing its workflow and using available tools. AI agents combine LLMs for reasoning and decision-making with tools for real-world interaction, and can complete multi-step tasks with limited human involvement.
 
 **Sources:**
 - ["What are Agentic Workflows?"](https://www.ibm.com/think/topics/agentic-workflows) (IBM)
 - ["What Are Agentic Workflows?"](https://www.weaviate.io/blog/what-are-agentic-workflows) (Weaviate)
 
-> **Mix-up: Agent vs. chatbot vs. assistant vs. copilot.** These terms have drifted under marketing pressure, but the engineering distinctions still matter for risk. A chatbot is conversation-first and reactive, answering questions inside its own window. A copilot, in the sense Microsoft and GitHub popularized, is embedded inside an existing application and makes contextual suggestions the human accepts, edits, or rejects. An assistant is the broadest term, typically denoting a general-purpose conversational helper. An agent is the category with real autonomy: it plans multi-step workflows, calls tools and APIs, and takes actions in external systems with limited human approval per step. The risk profile rises across that progression, because an agent can move money, send email, and modify records, while a chatbot can only generate text. OWASP's 2025 LLM Top 10 added new categories specifically because agentic systems expand the attack surface.
+> **Mix-up: Agent vs. chatbot vs. assistant vs. copilot.** These terms have drifted under marketing pressure, but the engineering distinctions still matter for risk. A chatbot is conversation-first and reactive, answering questions inside its own window. A copilot, in the sense Microsoft and GitHub popularized, is embedded inside an existing application and makes contextual suggestions the human accepts, edits, or rejects. An assistant is the broadest term, denoting a general-purpose conversational helper. An agent is the category with real autonomy: it plans multi-step workflows, calls tools and APIs, and takes actions in external systems with limited human approval per step. The risk profile rises across that progression, because an agent can move money, send email, and modify records, while a chatbot can only generate text. OWASP's 2025 LLM Top 10 added new categories because agentic systems expand the attack surface.
 >
 > **Sources:**
 > - OWASP 2025 LLM Top 10
 
 ### Agentic Workflow
 
-A series of connected steps dynamically executed by an agent (or series of agents) to achieve a specific task or goal. Four design patterns commonly seen are reflection (the LLM examines its own work), tool use (the LLM uses tools for information gathering or action), planning (the LLM creates and executes a multi-step plan), and multi-agent collaboration.
+A series of connected steps dynamically executed by an agent (or series of agents) to achieve a specific task or goal. Common design patterns include reflection (the LLM examines its own work), tool use (the LLM uses tools for information gathering or action), planning (the LLM creates and executes a multi-step plan), and multi-agent collaboration.
 
 **Sources:**
 - ["What Are Agentic Workflows?"](https://www.weaviate.io/blog/what-are-agentic-workflows) (Weaviate)
@@ -889,7 +889,7 @@ A series of connected steps dynamically executed by an agent (or series of agent
 
 ### Tool Use / Function Calling
 
-A feature that allows LLMs to call external program functions or tools to interact with external systems, retrieve new data, or execute tasks. The model is given a list of available functions described with schemas, and when relevant, it outputs a structured request to invoke one with appropriate arguments. Function calling is what makes agentic AI applications possible.
+A feature that allows LLMs to call external program functions or tools to interact with external systems, retrieve new data, or execute tasks. The model is given a list of available functions described with schemas, and when relevant, it outputs a structured request to invoke one with appropriate arguments. Function calling is what makes agentic AI applications work.
 
 **Sources:**
 - ["Function calling and tool use"](https://docs.modular.com/max/serve/function-calling/) (Modular Docs)
@@ -904,7 +904,7 @@ An open standard developed by Anthropic and released in November 2024 that provi
 
 ### Memory (Agent Context)
 
-In agentic systems, memory refers to the ability of agents to retain context, learn from past actions, and adapt over time, combining short-term context with long-term memory that persists across steps and sessions. Short-term memory uses in-context learning while long-term memory typically uses external vector stores with fast retrieval.
+In agentic systems, memory refers to the ability of agents to retain context, learn from past actions, and adapt over time, combining short-term context with long-term memory that persists across steps and sessions. Short-term memory uses in-context learning, while long-term memory typically uses external vector stores with fast retrieval.
 
 **Sources:**
 - ["What Are Agentic Workflows?"](https://www.weaviate.io/blog/what-are-agentic-workflows) (Weaviate)
@@ -920,7 +920,7 @@ Empirical relationships showing that model performance improves in predictable p
 
 ### Emergent Abilities
 
-Capabilities that appear suddenly and unpredictably as models scale, where tasks impossible at smaller parameter counts become achievable past a certain threshold. Three-digit addition is a commonly cited example, where LLMs could not perform reliably until reaching a certain scale, at which point performance jumped sharply. Some researchers dispute that LLMs exhibit truly sudden changes, arguing that emergent abilities can appear only under specific metrics.
+Capabilities that appear suddenly and unpredictably as models scale, where tasks impossible at smaller parameter counts become achievable past a certain threshold. Three-digit addition is one example, where LLMs could not perform reliably until reaching a certain scale, at which point performance jumped sharply. Some researchers dispute that LLMs exhibit truly sudden changes, arguing that emergent abilities can appear only under specific metrics.
 
 **Sources:**
 - ["Week 7: Scaling Laws and Emergent Abilities"](https://medium.com/@kimminwoo190/large-language-models-exhibit-predictable-performance-improvements-as-they-scale-yet-they-also-2c7987990678) (Medium)
@@ -935,7 +935,7 @@ A loosely defined term for AI with flexible, general intelligence comparable to 
 
 > **Discussion: AI 2027 and the AGI timeline as a planning input.** The question of when AGI arrives is no longer abstract. The CEOs of OpenAI, Google DeepMind, and Anthropic have all publicly predicted that AGI will arrive within the next five years, and Sam Altman has said OpenAI is targeting "superintelligence in the true sense of the word." In April 2025, former OpenAI researcher Daniel Kokotajlo and collaborators published *AI 2027*, a detailed scenario forecast describing one plausible path from current models through autonomous AI systems capable of recursive self-improvement. The report presents two endings: a "race" scenario in which competitive pressure between US labs and between the US and China leads to catastrophic loss of human control, and a "slowdown" scenario in which coordinated action averts disaster. It was read by over a million people in its first weeks, including U.S. Vice President JD Vance, and has been adapted into tabletop wargames used by policymakers. Kokotajlo has since revised his personal median forecast to around 2030, with significant uncertainty, while the team's model-driven median has shifted back about 1.5 years from the original 2027 superhuman-coder target (notably informed by a METR study suggesting AI coding assistants may slow experienced programmers despite the programmers' subjective impressions of being sped up), and the team's planned follow-up, *AI 2030*, will use somewhat longer timelines while retaining the core dynamic that competitive pressure systematically erodes safety margins.
 >
-> Whether or not any specific timeline holds, companies are making capital allocation decisions as if transformative AI is imminent. Combined 2026 capital expenditure from Microsoft, Alphabet, Amazon, Meta, and Oracle is projected at $660 to $725 billion, nearly double 2025 levels, with the majority directed at AI compute and data centers. Meta CEO Mark Zuckerberg framed the decision explicitly as a wager on AGI, telling analysts that aggressive front-loading prepares the company "for the most optimistic case" and that the downside is simply slowing builds later. UBS projects global AI capex of $1.3 trillion by 2030. The three leading labs have also published voluntary risk-mitigation frameworks tied to capability thresholds, which reflect internal acknowledgment that dangerously capable systems require operational controls today rather than at some future date. Anthropic's Responsible Scaling Policy (now v3.0, February 2026) defines AI Safety Levels modeled on US biosafety standards and was triggered to ASL-3 in May 2025 over chemical and biological misuse risks. OpenAI's Preparedness Framework (updated April 2025) tracks frontier capabilities by risk tier, and Google DeepMind operates a Frontier Safety Framework with an internal AGI Safety Council.
+> Whether or not any specific timeline holds, companies are making capital allocation decisions as if transformative AI is imminent. Combined 2026 capital expenditure from Microsoft, Alphabet, Amazon, Meta, and Oracle is projected at $660 to $725 billion, nearly double 2025 levels, with the majority directed at AI compute and data centers. Meta CEO Mark Zuckerberg framed the decision as a wager on AGI, telling analysts that aggressive front-loading prepares the company "for the most optimistic case" and that the downside is slowing builds later. UBS projects global AI capex of $1.3 trillion by 2030. The three leading labs have also published voluntary risk-mitigation frameworks tied to capability thresholds, which reflect internal acknowledgment that dangerously capable systems require operational controls today rather than at some future date. Anthropic's Responsible Scaling Policy (now v3.0, February 2026) defines AI Safety Levels modeled on US biosafety standards and was triggered to ASL-3 in May 2025 over chemical and biological misuse risks. OpenAI's Preparedness Framework (updated April 2025) tracks frontier capabilities by risk tier, and Google DeepMind operates a Frontier Safety Framework with an internal AGI Safety Council.
 >
 > For a CAIO, the practical implication is that AGI timelines are an input to vendor selection, contract length, and workforce planning even for those skeptical of the most aggressive forecasts. The base rate of frontier capability surprises has been high (chain-of-thought reasoning, multimodal models, agentic tool use, and dedicated reasoning models all arrived faster than mainstream expectations), and the asymmetry of being underprepared versus over-prepared favors taking the question seriously. The broader societal implications (cognitive labor displacement, concentration of capability among a small number of labs, US-China security dynamics, and the unsolved alignment problem) are now active topics in regulatory bodies including the EU AI Act, California SB 53, and the UK AI Safety Institute, and they will continue to shape the contractual and compliance environment in which enterprise AI is deployed regardless of when (or whether) AGI in the strict sense actually arrives.
 >
@@ -961,7 +961,7 @@ A theoretical AI surpassing human intelligence broadly. AGI is a prerequisite fo
 
 ### GPU (Graphics Processing Unit)
 
-Specialized accelerators that have become the dominant hardware for training and inference of LLMs due to their architectural efficiency in memory bandwidth utilization and parallel computation. NVIDIA GPUs (notably the A100, H100, and B200) currently lead the market for AI workloads.
+Accelerators that have become the dominant hardware for training and inference of LLMs due to their efficiency in memory bandwidth utilization and parallel computation. NVIDIA GPUs (notably the A100, H100, and B200) currently lead the market for AI workloads.
 
 **Sources:**
 - [arXiv 2504.06319](https://arxiv.org/abs/2504.06319)
@@ -972,7 +972,7 @@ Google's custom-built accelerators designed specifically for machine learning wo
 
 ### Hyperscaler
 
-The global cloud providers (AWS, Microsoft Azure, and Google Cloud Platform) that deliver global scale and integrated services across compute, storage, and networking for a wide variety of workloads. Hyperscalers handle traditional infrastructure modernization but face challenges providing rapid, cost-effective access to GPU-dense AI clusters. They are sometimes described as "CPU clouds" because their architecture is designed around general-purpose compute.
+The global cloud providers (AWS, Microsoft Azure, and Google Cloud Platform) that deliver global scale and integrated services across compute, storage, and networking for many workloads. Hyperscalers handle traditional infrastructure modernization but face challenges providing rapid, cost-effective access to GPU-dense AI clusters. They are sometimes described as "CPU clouds" because their architecture is designed around general-purpose compute.
 
 **Sources:**
 - ["What Is Neocloud?"](https://www.cisco.com/site/us/en/learn/topics/computing/what-is-neocloud.html) (Cisco)
@@ -981,7 +981,7 @@ The global cloud providers (AWS, Microsoft Azure, and Google Cloud Platform) tha
 
 ### Neocloud
 
-A newer category of cloud providers that emerged in late 2024 and gained traction in 2025, purpose-built for AI-specific workloads with specialized GPU infrastructure at lower cost than hyperscalers. Neoclouds offer GPU-as-a-Service, optimized storage, data pipelines, and inference with transparent hourly pricing. Examples include CoreWeave, Crusoe, Lambda Labs, Nebius, Nscale, and Vultr. Uptime Institute analysis found that renting an NVIDIA H100 GPU via a hyperscaler could cost around $98 per hour versus $34 at a neocloud, a 66% saving.
+A newer category of cloud providers that emerged in late 2024 and gained traction in 2025, purpose-built for AI workloads with GPU infrastructure at lower cost than hyperscalers. Neoclouds offer GPU-as-a-Service, optimized storage, data pipelines, and inference with hourly pricing. Examples include CoreWeave, Crusoe, Lambda Labs, Nebius, Nscale, and Vultr. Uptime Institute analysis found that renting an NVIDIA H100 GPU via a hyperscaler could cost around $98 per hour versus $34 at a neocloud, a 66% saving.
 
 **Sources:**
 - ["What Is a Neocloud?"](https://blog.equinix.com/blog/2025/10/14/what-is-a-neocloud/) (Equinix)
@@ -1018,26 +1018,26 @@ The memory technology used on modern AI accelerators that determines how much mo
 
 ## Frameworks, Platforms, and Runtimes
 
-This section covers the open-source frameworks, cloud platforms, gateways, and runtimes an AI professional is expected to recognize by name. Most are interoperable and frequently appear together in production stacks.
+Open-source frameworks, cloud platforms, gateways, and runtimes an AI professional is expected to recognize by name. Most are interoperable and appear together in production stacks.
 
 ### Orchestration Frameworks
 
-**LangChain.** An open-source orchestration framework, available in Python and JavaScript, for building applications and agents powered by LLMs. It provides a standard interface for chat models, embeddings, vector stores, and tools, along with prebuilt agent architectures so developers can chain LLM calls, retrievers, and external systems without writing the integration code themselves. It is the most widely adopted general-purpose LLM application framework and is maintained by LangChain, Inc.
+**LangChain.** An open-source orchestration framework, available in Python and JavaScript, for building applications and agents powered by LLMs. It provides a standard interface for chat models, embeddings, vector stores, and tools, along with prebuilt agent architectures so developers can chain LLM calls, retrievers, and external systems without writing the integration code themselves. It is the most widely adopted general-purpose LLM application framework, maintained by LangChain, Inc.
 
 **Sources:**
 - ["What is LangChain?"](https://www.ibm.com/think/topics/langchain) (IBM)
 
-**LangGraph.** A lower-level agent orchestration framework and runtime from the LangChain team, designed for building stateful, long-running agents as explicit graphs of nodes and edges. It focuses on durable execution, streaming, persistence, human-in-the-loop checkpoints, and cyclical multi-agent control flow. Teams reach for LangGraph when they need fine-grained control over agent state and reliability beyond what a prebuilt ReAct loop provides.
+**LangGraph.** A lower-level agent orchestration framework and runtime from the LangChain team, designed for building stateful, long-running agents as explicit graphs of nodes and edges. It supports durable execution, streaming, persistence, human-in-the-loop checkpoints, and cyclical multi-agent control flow. Teams reach for LangGraph when they need fine-grained control over agent state and reliability beyond what a prebuilt ReAct loop provides.
 
 **Sources:**
 - ["LangGraph overview"](https://docs.langchain.com/oss/python/langgraph/overview) (LangChain docs)
 
-**LlamaIndex.** An open-source Python and TypeScript framework focused on connecting LLMs to private and enterprise data, with deep capabilities for retrieval-augmented generation and agentic document processing. It provides data connectors, parsers, indexes, retrievers, query engines, and workflows tuned for ingestion and search use cases. Relative to LangChain, LlamaIndex is more opinionated and specialized for data-grounded applications.
+**LlamaIndex.** An open-source Python and TypeScript framework focused on connecting LLMs to private and enterprise data, with broad capabilities for retrieval-augmented generation and agentic document processing. It provides data connectors, parsers, indexes, retrievers, query engines, and workflows tuned for ingestion and search use cases. Relative to LangChain, LlamaIndex is more opinionated and specialized for data-grounded applications.
 
 **Sources:**
 - ["LlamaIndex is more than a RAG framework"](https://developers.llamaindex.ai/python/framework/) (LlamaIndex)
 
-**Haystack.** An open-source Python framework from the German company deepset for building production-grade search, retrieval-augmented generation, and agent applications. It uses a pipeline and component model that composes retrievers, rankers, document stores, generators, and tools into customizable workflows. Haystack is most often chosen by teams whose primary requirement is high-quality retrieval over enterprise documents.
+**Haystack.** An open-source Python framework from the German company deepset for building search, retrieval-augmented generation, and agent applications. It uses a pipeline and component model that composes retrievers, rankers, document stores, generators, and tools into customizable workflows. Haystack is often chosen by teams whose primary requirement is retrieval over enterprise documents.
 
 **Sources:**
 - ["Haystack NLP"](https://docs.haystack.deepset.ai/) (deepset)
@@ -1057,7 +1057,7 @@ This section covers the open-source frameworks, cloud platforms, gateways, and r
 **Sources:**
 - [microsoft/autogen](https://github.com/microsoft/autogen) (GitHub)
 
-**Microsoft Agent Framework.** Microsoft's open-source SDK and runtime for building single and multi-agent systems across .NET and Python, released as version 1.0 GA on April 3, 2026. It unifies the foundations of Semantic Kernel with the multi-agent orchestration patterns of AutoGen into a single framework with stable APIs, long-term support, and native support for the Model Context Protocol (MCP) and Agent-to-Agent (A2A) protocol. Microsoft positions it as the successor path for new agent development in the .NET and Azure ecosystem.
+**Microsoft Agent Framework.** Microsoft's open-source SDK and runtime for building single and multi-agent systems across .NET and Python, released as version 1.0 GA on April 3, 2026. It unifies the foundations of Semantic Kernel with the multi-agent orchestration patterns of AutoGen into one framework with stable APIs, long-term support, and native support for the Model Context Protocol (MCP) and Agent-to-Agent (A2A) protocol. Microsoft positions it as the successor path for new agent development in the .NET and Azure ecosystem.
 
 **Sources:**
 - ["Microsoft Agent Framework Version 1.0"](https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/) (Microsoft DevBlogs)
@@ -1067,14 +1067,14 @@ This section covers the open-source frameworks, cloud platforms, gateways, and r
 **Sources:**
 - [CrewAI documentation](https://docs.crewai.com/en/quickstart)
 
-**Pydantic AI.** A type-safe Python agent framework built by the team behind Pydantic, the validation library that underpins the OpenAI, Anthropic, Google, and LangChain SDKs. It treats LLM interactions as structured, validated function calls where outputs conform to Pydantic models, with first-class support for dependency injection, tools, streaming, and multi-agent patterns.
+**Pydantic AI.** A type-safe Python agent framework built by the team behind Pydantic, the validation library that underpins the OpenAI, Anthropic, Google, and LangChain SDKs. It treats LLM interactions as structured, validated function calls where outputs conform to Pydantic models, with direct support for dependency injection, tools, streaming, and multi-agent patterns.
 
 **Sources:**
 - [Pydantic AI documentation](https://ai.pydantic.dev/)
 
 ### Cloud AI Platforms
 
-**Amazon Bedrock.** AWS's fully managed, serverless service for building generative AI applications on top of foundation models from providers including Anthropic, Meta, Mistral AI, Cohere, AI21, Stability AI, OpenAI, DeepSeek, and Amazon itself, all behind a single API. Bedrock adds enterprise capabilities such as model evaluation, fine-tuning, Knowledge Bases for RAG, Agents, Guardrails for content safety, and tight integration with the rest of AWS.
+**Amazon Bedrock.** AWS's fully managed, serverless service for building generative AI applications on top of foundation models from providers including Anthropic, Meta, Mistral AI, Cohere, AI21, Stability AI, OpenAI, DeepSeek, and Amazon itself, all behind a single API. Bedrock adds enterprise capabilities such as model evaluation, fine-tuning, Knowledge Bases for RAG, Agents, Guardrails for content safety, and integration with the rest of AWS.
 
 **Sources:**
 - [AWS Bedrock documentation](https://docs.aws.amazon.com/bedrock/)
@@ -1101,7 +1101,7 @@ This section covers the open-source frameworks, cloud platforms, gateways, and r
 **Sources:**
 - ["NIM Microservices"](https://docs.nvidia.com/nim/index.html) (NVIDIA)
 
-**IBM watsonx.** IBM's enterprise AI and data platform, introduced in 2023, consisting of watsonx.ai (a studio for foundation models including IBM's Granite family), watsonx.data (an open data lakehouse), and watsonx.governance (model risk and lifecycle governance). It is positioned for regulated industries that need to bring AI to private enterprise data with strong governance. Customer prompts and tuning data are not used to train IBM's base models.
+**IBM watsonx.** IBM's enterprise AI and data platform, introduced in 2023, consisting of watsonx.ai (a studio for foundation models including IBM's Granite family), watsonx.data (an open data lakehouse), and watsonx.governance (model risk and lifecycle governance). It is positioned for regulated industries that need to bring AI to private enterprise data with governance controls. Customer prompts and tuning data are not used to train IBM's base models.
 
 **Sources:**
 - ["watsonx"](https://www.ibm.com/docs/en/watsonx/w-and-w/2.1.0?topic=overview-watsonx) (IBM)
@@ -1111,29 +1111,29 @@ This section covers the open-source frameworks, cloud platforms, gateways, and r
 **Sources:**
 - ["Model Serving"](https://www.databricks.com/product/model-serving) (Databricks)
 
-**Snowflake Cortex.** A suite of AI features built natively into the Snowflake Data Cloud that lets analysts and developers invoke LLMs, search, and agentic workflows directly through SQL and Python on governed Snowflake data. AI SQL functions like AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT, AI_EMBED, and AI_SUMMARIZE_AGG provide access to models from Anthropic, Meta, Mistral, OpenAI, and DeepSeek. Models run inside the Snowflake security perimeter.
+**Snowflake Cortex.** A suite of AI features built into the Snowflake Data Cloud that lets analysts and developers invoke LLMs, search, and agentic workflows directly through SQL and Python on governed Snowflake data. AI SQL functions like AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT, AI_EMBED, and AI_SUMMARIZE_AGG provide access to models from Anthropic, Meta, Mistral, OpenAI, and DeepSeek. Models run inside the Snowflake security perimeter.
 
 **Sources:**
 - ["Cortex AISQL"](https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql) (Snowflake)
 
 ### Model Gateways and Routers
 
-**LiteLLM.** An open-source Python SDK and proxy server, maintained by BerriAI, that exposes more than 100 LLM provider APIs behind a single OpenAI-compatible interface. Deployed as a self-hosted gateway, it adds centralized authentication with virtual API keys, per-team budgets and rate limits, cost tracking, logging, guardrails, load balancing, and automatic fallbacks.
+**LiteLLM.** An open-source Python SDK and proxy server, maintained by BerriAI, that exposes more than 100 LLM provider APIs behind one OpenAI-compatible interface. Deployed as a self-hosted gateway, it adds centralized authentication with virtual API keys, per-team budgets and rate limits, cost tracking, logging, guardrails, load balancing, and automatic fallbacks.
 
 **Sources:**
 - [LiteLLM documentation](https://docs.litellm.ai/)
 
-**OpenRouter.** A hosted model marketplace and routing service that provides a single OpenAI-compatible API for accessing hundreds of frontier and open models from OpenAI, Anthropic, Google, Meta, Mistral, and many others, with a unified billing relationship. Developers use it to experiment across models, hedge against provider outages, and avoid signing individual contracts with each model vendor.
+**OpenRouter.** A hosted model marketplace and routing service that provides one OpenAI-compatible API for accessing hundreds of frontier and open models from OpenAI, Anthropic, Google, Meta, Mistral, and others, with a unified billing relationship. Developers use it to experiment across models, hedge against provider outages, and avoid signing individual contracts with each model vendor.
 
 **Sources:**
 - [OpenRouter documentation](https://openrouter.ai/docs)
 
-**Portkey.** A commercial AI gateway and control plane for production LLM applications that adds observability, reliability, governance, and prompt management in front of model providers. It provides unified routing across more than 200 models, semantic caching, automatic retries and fallbacks, load balancing, virtual keys, budget controls, guardrails, and tracing.
+**Portkey.** A commercial AI gateway and control plane for production LLM applications that adds observability, reliability, governance, and prompt management in front of model providers. It provides routing across more than 200 models, semantic caching, automatic retries and fallbacks, load balancing, virtual keys, budget controls, guardrails, and tracing.
 
 **Sources:**
 - [Portkey documentation](https://portkey.ai/docs)
 
-**Helicone.** An open-source LLM observability and gateway platform that captures requests, responses, costs, latency, and traces for production AI applications through either a one-line proxy or asynchronous logging. It provides dashboards, prompt management, evaluation, caching, rate limiting, and user-level analytics across providers.
+**Helicone.** An open-source LLM observability and gateway platform that captures requests, responses, costs, latency, and traces for production AI applications through either a one-line proxy or asynchronous logging. It offers dashboards, prompt management, evaluation, caching, rate limiting, and user-level analytics across providers.
 
 **Sources:**
 - [Helicone documentation](https://docs.helicone.ai/)
@@ -1155,19 +1155,19 @@ This section covers the open-source frameworks, cloud platforms, gateways, and r
 **Sources:**
 - ["Weave"](https://docs.wandb.ai/weave) (W&B)
 
-**Braintrust.** A commercial evaluation and observability platform purpose-built for shipping reliable LLM applications, with a focus on offline evaluations, datasets, and continuous improvement.
+**Braintrust.** A commercial evaluation and observability platform for shipping reliable LLM applications, with a focus on offline evaluations, datasets, and continuous improvement.
 
 **Sources:**
 - [Braintrust documentation](https://www.braintrust.dev/docs)
 
 ### Inference Serving and Runtime
 
-**vLLM.** An open-source, high-throughput inference and serving engine for LLMs, originally developed at UC Berkeley, that introduced the PagedAttention algorithm for efficient GPU memory management. It supports continuous batching, tensor and pipeline parallelism, quantization, speculative decoding, and an OpenAI-compatible API, and has become a de facto standard runtime for self-hosting open-weight models.
+**vLLM.** An open-source, high-throughput inference and serving engine for LLMs, originally developed at UC Berkeley, that introduced the PagedAttention algorithm for GPU memory management. It supports continuous batching, tensor and pipeline parallelism, quantization, speculative decoding, and an OpenAI-compatible API, and has become a de facto standard runtime for self-hosting open-weight models.
 
 **Sources:**
 - [vLLM documentation](https://docs.vllm.ai/en/latest/)
 
-**TensorRT-LLM.** NVIDIA's open-source library that compiles and optimizes LLMs for low-latency, high-throughput inference on NVIDIA GPUs using kernel fusion, FP8 and INT4 quantization, in-flight batching, and tensor parallelism. It is the highest-performance path for serving LLMs on NVIDIA hardware.
+**TensorRT-LLM.** NVIDIA's open-source library that compiles and optimizes LLMs for low-latency, high-throughput inference on NVIDIA GPUs using kernel fusion, FP8 and INT4 quantization, in-flight batching, and tensor parallelism.
 
 **Sources:**
 - [NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) (GitHub)
@@ -1177,19 +1177,19 @@ This section covers the open-source frameworks, cloud platforms, gateways, and r
 **Sources:**
 - [Ollama.com](https://ollama.com/)
 
-**Hugging Face Text Generation Inference (TGI).** Hugging Face's open-source, production-grade serving runtime for LLMs. It supports continuous batching, tensor parallelism, quantization, streaming, and structured output, and powers the Hugging Face Inference Endpoints product.
+**Hugging Face Text Generation Inference (TGI).** Hugging Face's open-source serving runtime for LLMs. It supports continuous batching, tensor parallelism, quantization, streaming, and structured output, and powers the Hugging Face Inference Endpoints product.
 
 **Sources:**
 - ["Text Generation Inference"](https://huggingface.co/docs/text-generation-inference/index) (Hugging Face)
 
-**NVIDIA Triton Inference Server.** NVIDIA's open-source, general-purpose inference server for deploying ML and deep learning models from any major framework, including TensorRT, TensorRT-LLM, PyTorch, TensorFlow, ONNX, and Python backends. It is the standard serving layer underneath many NVIDIA-based inference stacks.
+**NVIDIA Triton Inference Server.** NVIDIA's open-source, general-purpose inference server for deploying ML and deep learning models from any major framework, including TensorRT, TensorRT-LLM, PyTorch, TensorFlow, ONNX, and Python backends. It is the serving layer underneath many NVIDIA-based inference stacks.
 
 **Sources:**
 - ["Triton Inference Server"](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html) (NVIDIA Developer)
 
 ### Developer Platforms and Model Hosts
 
-**Hugging Face.** The central community platform and company for open machine learning, best known for the Hugging Face Hub, which hosts more than a million open models, hundreds of thousands of datasets, and interactive Spaces demos. It maintains foundational open-source libraries such as Transformers, Diffusers, Datasets, Accelerate, and TGI.
+**Hugging Face.** The central community platform and company for open machine learning, best known for the Hugging Face Hub, which hosts more than a million open models, hundreds of thousands of datasets, and interactive Spaces demos. It maintains core open-source libraries such as Transformers, Diffusers, Datasets, Accelerate, and TGI.
 
 **Sources:**
 - [Hugging Face Hub documentation](https://huggingface.co/docs/hub/index)
@@ -1201,7 +1201,7 @@ This section covers the open-source frameworks, cloud platforms, gateways, and r
 **Sources:**
 - [Replicate documentation](https://replicate.com/docs)
 
-**Together AI.** A commercial inference, fine-tuning, and training platform that provides OpenAI-compatible APIs for hundreds of open-weight models including Llama, DeepSeek, Qwen, and Mistral. It positions itself as a cost-efficient alternative to closed-model APIs for teams standardizing on open models.
+**Together AI.** A commercial inference, fine-tuning, and training platform that provides OpenAI-compatible APIs for hundreds of open-weight models including Llama, DeepSeek, Qwen, and Mistral. It is positioned as a cost-efficient alternative to closed-model APIs for teams standardizing on open models.
 
 **Sources:**
 - [Together AI documentation](https://docs.together.ai/intro)
@@ -1211,11 +1211,11 @@ This section covers the open-source frameworks, cloud platforms, gateways, and r
 **Sources:**
 - [Fireworks AI documentation](https://docs.fireworks.ai/)
 
-**Groq.** A hardware and cloud inference company that designs the Language Processing Unit, a custom deterministic accelerator optimized for sequential token generation, and operates GroqCloud, which serves popular open-weight models at very high tokens-per-second. Groq is known for very low inference latency on models such as Llama, Qwen, and DeepSeek. It is unrelated to xAI's Grok chatbot despite the similar name.
+**Groq.** A hardware and cloud inference company that designs the Language Processing Unit, a custom deterministic accelerator optimized for sequential token generation, and operates GroqCloud, which serves popular open-weight models at high tokens-per-second. Groq is known for low inference latency on models such as Llama, Qwen, and DeepSeek. It is unrelated to xAI's Grok chatbot despite the similar name.
 
 **Sources:**
 - ["About Us"](https://groq.com/) (Groq)
 
 ## A Note on Sources
 
-Citations point to authoritative or widely-cited industry references: model providers and labs (Anthropic, NVIDIA, IBM, Google Cloud, AWS, Microsoft, OpenAI), academic papers (arXiv preprints), reference encyclopedias (Wikipedia), regulatory and standards bodies (NIST, OWASP, Open Source Initiative), and recognized technical publications (Hugging Face blog, NVIDIA Developer Blog, IBM Think, AWS What-Is series). For frontier or contested topics (test-time compute, neoclouds, MCP, emergent abilities, open-source AI definition), multiple sources are cited to triangulate.
+Citations point to industry references: model providers and labs (Anthropic, NVIDIA, IBM, Google Cloud, AWS, Microsoft, OpenAI), academic papers (arXiv preprints), reference encyclopedias (Wikipedia), regulatory and standards bodies (NIST, OWASP, Open Source Initiative), and technical publications (Hugging Face blog, NVIDIA Developer Blog, IBM Think, AWS What-Is series). For frontier or contested topics (test-time compute, neoclouds, MCP, emergent abilities, open-source AI definition), multiple sources are cited to triangulate.

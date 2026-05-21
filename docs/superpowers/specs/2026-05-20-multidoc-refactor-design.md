@@ -175,9 +175,15 @@ One phase per session. Each phase ends with the worktree in a coherent, committa
 - Add `<!-- index: Term -->` markers to every entry in `companies.md`.
 - Add `<!-- index: Term -->` markers under every H3 in `glossary.md`.
 - Create `whoswho.md` as an empty scaffold (preamble + three empty section headers).
-- Update `README.md` to list and link all four content docs.
+- **Update `README.md`.** Replace the single `glossary.md` link with a "Documents" section linking all four content docs (`glossary.md`, `companies.md`, `whoswho.md`, plus a placeholder note for `cheatsheet.md` and `index.md` which arrive in later phases). Keep Attribution and License blocks unchanged.
 
-Exit criteria: `glossary.md` no longer contains the companies section; `companies.md` exists with all markers; `glossary.md` has markers under every H3; `whoswho.md` exists as scaffold; `README.md` updated.
+Exit criteria checklist:
+- [ ] `glossary.md` no longer contains the AI Companies and Products section
+- [ ] `companies.md` exists with the section content and `<!-- index: ... -->` marker on every entry
+- [ ] `glossary.md` has an `<!-- index: ... -->` marker under every H3 entry
+- [ ] `whoswho.md` exists as a scaffold (preamble + three section headers, zero entries)
+- [ ] `README.md` Documents section links `glossary.md`, `companies.md`, `whoswho.md`
+- [ ] No dead links in `README.md` (cheatsheet/index referenced only as "coming in later phases", not linked)
 
 ### Phase 2 — Populate whoswho.md
 

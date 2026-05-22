@@ -18,7 +18,7 @@ A foundation model is a machine learning or deep learning model trained on large
 - ["What are foundation models?"](https://cloud.google.com/discover/what-are-foundation-models) (Google Cloud)
 - ["Foundation model: Training data deep dive"](https://toloka.ai/blog/the-power-of-foundation-models/) (Toloka)
 
-> **Mix-up: Generative AI vs. AI vs. ML vs. Deep Learning.** "Our AI strategy" almost always means "our generative AI strategy," which erases decades of unrelated capability. The accurate hierarchy is nested: AI is the broadest field, machine learning is the subset that learns from data, deep learning is the subset of ML that uses multilayer neural networks, and generative AI is the subset of deep learning whose models produce novel content. Collapsing the hierarchy causes organizations to stop investing in traditional ML for forecasting, fraud detection, and recommendation, where most measurable ROI still lives.
+> **Mix-up: Generative AI vs. AI vs. ML vs. Deep Learning** "Our AI strategy" almost always means "our generative AI strategy," which erases decades of unrelated capability. The accurate hierarchy is nested: AI is the broadest field, machine learning is the subset that learns from data, deep learning is the subset of ML that uses multilayer neural networks, and generative AI is the subset of deep learning whose models produce novel content. Collapsing the hierarchy causes organizations to stop investing in traditional ML for forecasting, fraud detection, and recommendation, where most measurable ROI still lives.
 >
 > **Sources:**
 > - ["What's the difference between AI, ML, and Deep Learning?"](https://blogs.nvidia.com/blog/whats-difference-artificial-intelligence-machine-learning-deep-learning-ai/) (NVIDIA)
@@ -31,12 +31,12 @@ A subset of foundation models trained on large-scale text corpora and optimized 
 **Sources:**
 - ["Foundation Model vs LLM"](https://labelyourdata.com/articles/foundation-model-vs-llm) (Label Your Data)
 
-> **Mix-up: AI vs. AGI vs. LLM vs. ChatGPT vs. GPT.** These five terms sit at different levels of abstraction but collapse into one word in most boardroom conversations. AI is the field, AGI is a hypothetical human-level general system, an LLM is one class of deep-learning model, GPT is OpenAI's proprietary Generative Pre-trained Transformer family, and ChatGPT is the consumer product wrapping a GPT model in a UI, system prompt, memory, and moderation stack. TechTarget's analogy: GPT is the engine, ChatGPT is the car, OpenAI is the manufacturer, AGI is a destination none of them has reached.
+> **Mix-up: AI vs. AGI vs. LLM vs. ChatGPT vs. GPT** These five terms sit at different levels of abstraction but collapse into one word in most boardroom conversations. AI is the field, AGI is a hypothetical human-level general system, an LLM is one class of deep-learning model, GPT is OpenAI's proprietary Generative Pre-trained Transformer family, and ChatGPT is the consumer product wrapping a GPT model in a UI, system prompt, memory, and moderation stack. TechTarget's analogy: GPT is the engine, ChatGPT is the car, OpenAI is the manufacturer, AGI is a destination none of them has reached.
 >
 > **Sources:**
 > - ["ChatGPT vs. GPT"](https://www.techtarget.com/searchenterpriseai/feature/ChatGPT-vs-GPT-How-are-they-different) (TechTarget)
 
-> **Mix-up: "GPT" as a generic term.** "GPT" has drifted into shorthand for any LLM, the way "Kleenex" became generic for tissue. Strictly, GPT refers only to OpenAI's model family. Claude, Gemini, Llama, Mistral, and DeepSeek are not GPTs. The slippage creates contractual ambiguity, since "no GPT in our pipeline" might mean "no OpenAI" to one party and "no large language model at all" to a lawyer reading the same clause.
+> **Mix-up: "GPT" as a generic term** "GPT" has drifted into shorthand for any LLM, the way "Kleenex" became generic for tissue. Strictly, GPT refers only to OpenAI's model family. Claude, Gemini, Llama, Mistral, and DeepSeek are not GPTs. The slippage creates contractual ambiguity, since "no GPT in our pipeline" might mean "no OpenAI" to one party and "no large language model at all" to a lawyer reading the same clause.
 
 ### Transformer
 <!-- index: Transformer -->
@@ -75,7 +75,7 @@ The unit of text that an LLM processes, which can be a whole word, a subword, a 
 - ["Understanding tokens"](https://learn.microsoft.com/en-us/dotnet/ai/conceptual/understanding-tokens) (Microsoft Learn)
 - ["LLM context windows"](https://redis.io/blog/llm-context-windows/) (Redis)
 
-> **Mix-up: Tokens vs. words.** Vendors price and rate-limit in tokens, and users routinely assume a token is a word. Modern LLMs use subword tokenization, so a token can be a whole common word, a fragment of an uncommon word, a single character, a punctuation mark, or whitespace. The rule of thumb of 0.75 words per token holds for English but breaks down badly for code, rare names, and non-English text, where the same content can cost two to three times as much in tokens as the English equivalent.
+> **Mix-up: Tokens vs. words** Vendors price and rate-limit in tokens, and users routinely assume a token is a word. Modern LLMs use subword tokenization, so a token can be a whole common word, a fragment of an uncommon word, a single character, a punctuation mark, or whitespace. The rule of thumb of 0.75 words per token holds for English but breaks down badly for code, rare names, and non-English text, where the same content can cost two to three times as much in tokens as the English equivalent.
 >
 > **Sources:**
 > - ["Understanding tokens"](https://learn.microsoft.com/en-us/dotnet/ai/conceptual/understanding-tokens) (Microsoft Learn)
@@ -99,7 +99,7 @@ The maximum amount of text in tokens that a model can consider at one time when 
 - ["LLM context windows"](https://redis.io/blog/llm-context-windows/) (Redis)
 - ["Lost in the Middle: How Language Models Use Long Contexts"](https://arxiv.org/abs/2307.03172) (Liu et al., 2023)
 
-> **Mix-up: Parameters vs. tokens vs. context window.** All three are big numbers attached to LLMs, and they get reported interchangeably in press releases. Parameters are the learned weights fixed after training. Tokens are discrete units of text flowing through the model at inference. The context window is the maximum number of tokens (input plus output) the model can consider in a single request. A 7-billion-parameter model can have a 1-million-token context window, and a 400-billion-parameter model can have a 32K context window. The numbers are not comparable, and confusing them produces nonsense procurement criteria like "we need a bigger model" when the actual constraint is context length.
+> **Mix-up: Parameters vs. tokens vs. context window** All three are big numbers attached to LLMs, and they get reported interchangeably in press releases. Parameters are the learned weights fixed after training. Tokens are discrete units of text flowing through the model at inference. The context window is the maximum number of tokens (input plus output) the model can consider in a single request. A 7-billion-parameter model can have a 1-million-token context window, and a 400-billion-parameter model can have a 32K context window. The numbers are not comparable, and confusing them produces nonsense procurement criteria like "we need a bigger model" when the actual constraint is context length.
 
 ### Parameters
 <!-- index: Parameters -->
@@ -131,7 +131,7 @@ The process of further training a pre-trained model on a smaller, domain-specifi
 > **Sources:**
 > - ["What is parameter-efficient fine-tuning?"](https://www.ibm.com/think/topics/parameter-efficient-fine-tuning) (IBM)
 
-> **Mix-up: Fine-tuning vs. RAG vs. prompt engineering.** These three are often treated as competing answers to the same question, when they are complementary techniques addressing different problems. Prompt engineering shapes the input without touching the model or its data store, and is the fastest and cheapest lever. RAG inserts task-relevant documents into the prompt at inference time, addressing knowledge that is too current, too proprietary, or too voluminous for the weights. Fine-tuning updates the weights themselves on a curated dataset, which is the right tool for locking in a style or format that prompting cannot reliably enforce. A common executive mistake is demanding fine-tuning when the actual problem is a missing knowledge base (which calls for RAG) or an underspecified instruction (which calls for better prompting).
+> **Mix-up: Fine-tuning vs. RAG vs. prompt engineering** These three are often treated as competing answers to the same question, when they are complementary techniques addressing different problems. Prompt engineering shapes the input without touching the model or its data store, and is the fastest and cheapest lever. RAG inserts task-relevant documents into the prompt at inference time, addressing knowledge that is too current, too proprietary, or too voluminous for the weights. Fine-tuning updates the weights themselves on a curated dataset, which is the right tool for locking in a style or format that prompting cannot reliably enforce. A common executive mistake is demanding fine-tuning when the actual problem is a missing knowledge base (which calls for RAG) or an underspecified instruction (which calls for better prompting).
 >
 > **Sources:**
 > - ["What is parameter-efficient fine-tuning?"](https://www.ibm.com/think/topics/parameter-efficient-fine-tuning) (IBM)
@@ -148,7 +148,7 @@ Numerical representations of data, such as text, images, or audio, in which sema
 - ["Efficient Estimation of Word Representations in Vector Space"](https://arxiv.org/abs/1301.3781) (Mikolov et al., 2013 – Word2Vec)
 - ["GloVe: Global Vectors for Word Representation"](https://nlp.stanford.edu/projects/glove/) (Pennington, Socher & Manning, 2014)
 
-> **Mix-up: Embedding vs. encoding vs. vector.** A vector is the generic mathematical object, an ordered list of numbers. An encoding is any deterministic mapping from data into a structured representation, including simple schemes like one-hot or ASCII. An embedding is a specific kind of learned vector representation, typically dense and low-dimensional, where geometric proximity reflects semantic similarity. All embeddings are vectors and a form of encoding, but not all vectors or encodings are embeddings. The distinction matters when an architecture document says "we will encode the documents" (ambiguous) versus "we will embed the documents into a vector store" (a specific semantic retrieval design).
+> **Mix-up: Embedding vs. encoding vs. vector** A vector is the generic mathematical object, an ordered list of numbers. An encoding is any deterministic mapping from data into a structured representation, including simple schemes like one-hot or ASCII. An embedding is a specific kind of learned vector representation, typically dense and low-dimensional, where geometric proximity reflects semantic similarity. All embeddings are vectors and a form of encoding, but not all vectors or encodings are embeddings. The distinction matters when an architecture document says "we will encode the documents" (ambiguous) versus "we will embed the documents into a vector store" (a specific semantic retrieval design).
 >
 > **Sources:**
 > - ["How are embeddings different from one-hot encoding?"](https://milvus.io/ai-quick-reference/how-are-embeddings-different-from-onehot-encoding) (Milvus)
@@ -240,13 +240,13 @@ A distributed training paradigm in which many clients (phones, hospitals, banks)
 - ["Communication-Efficient Learning of Deep Networks from Decentralized Data"](https://arxiv.org/abs/1602.05629) (McMahan et al., arXiv)
 - ["What is federated learning?"](https://www.ibm.com/think/topics/federated-learning) (IBM Think)
 
-> **Mix-up: Supervised vs. unsupervised vs. self-supervised.** Self-supervised learning is a form of unsupervised learning, since no human annotator writes a label, and older textbooks lump them together. The field now treats self-supervised as a distinct third category because the training signal is predictive – the model is asked to predict a held-out part of the input from the rest – rather than merely structure-revealing in the way clustering or PCA are. Conflating the three obscures why LLM pre-training works: the model is not "finding hidden structure" in text, it is solving billions of self-generated supervised prediction problems whose answers happen to be free.
+> **Mix-up: Supervised vs. unsupervised vs. self-supervised** Self-supervised learning is a form of unsupervised learning, since no human annotator writes a label, and older textbooks lump them together. The field now treats self-supervised as a distinct third category because the training signal is predictive – the model is asked to predict a held-out part of the input from the rest – rather than merely structure-revealing in the way clustering or PCA are. Conflating the three obscures why LLM pre-training works: the model is not "finding hidden structure" in text, it is solving billions of self-generated supervised prediction problems whose answers happen to be free.
 >
 > **Sources:**
 > - ["Self-supervised learning: The dark matter of intelligence"](https://ai.meta.com/blog/self-supervised-learning-the-dark-matter-of-intelligence/) (Meta AI)
 > - ["What is self-supervised learning?"](https://www.ibm.com/think/topics/self-supervised-learning) (IBM Think)
 
-> **Mix-up: Transfer learning vs. fine-tuning vs. pre-training.** These three overlap but are not synonyms, and using them interchangeably hides important engineering decisions. Transfer learning is the general principle of reusing a model across tasks. Pre-training is the upstream phase that produces the reusable model, typically on a large generic corpus with self-supervised objectives. Fine-tuning is one downstream adaptation step, and even "fine-tuning" hides a family of options: full-parameter SFT, LoRA and other parameter-efficient methods, frozen-feature extraction, and continued pre-training on in-domain data. "We used transfer learning" by itself tells you nothing about which of those choices was made, how much compute it took, or what the resulting model can be expected to do.
+> **Mix-up: Transfer learning vs. fine-tuning vs. pre-training** These three overlap but are not synonyms, and using them interchangeably hides important engineering decisions. Transfer learning is the general principle of reusing a model across tasks. Pre-training is the upstream phase that produces the reusable model, typically on a large generic corpus with self-supervised objectives. Fine-tuning is one downstream adaptation step, and even "fine-tuning" hides a family of options: full-parameter SFT, LoRA and other parameter-efficient methods, frozen-feature extraction, and continued pre-training on in-domain data. "We used transfer learning" by itself tells you nothing about which of those choices was made, how much compute it took, or what the resulting model can be expected to do.
 >
 > **Sources:**
 > - ["What is transfer learning?"](https://www.ibm.com/think/topics/transfer-learning) (IBM Think)
@@ -363,7 +363,7 @@ A residual connection adds a layer's input directly to its output – y = f(x) +
 - ["Deep Residual Learning for Image Recognition"](https://arxiv.org/abs/1512.03385) (arXiv, He et al. 2015)
 - ["Residual neural network"](https://en.wikipedia.org/wiki/Residual_neural_network) (Wikipedia)
 
-> **Mix-up: Neural network vs. deep learning vs. machine learning.** These are nested, not synonymous. Machine learning is the broad field of models that learn from data and includes tree ensembles (XGBoost, random forests), kernel methods (SVMs), and probabilistic graphical models alongside neural networks. A neural network is one model class within ML. Deep learning is the subset of neural networks with many hidden layers. Linear regression is machine learning but not a neural network. A two-layer MLP is a neural network but rarely called deep learning. When a business stakeholder says "we need ML for this," they usually mean supervised learning on tabular data, where gradient boosting almost always outperforms a neural network and trains in minutes on a laptop. Reaching for deep learning by default for problems that fit in a spreadsheet is a common and expensive mistake in applied ML.
+> **Mix-up: Neural network vs. deep learning vs. machine learning** These are nested, not synonymous. Machine learning is the broad field of models that learn from data and includes tree ensembles (XGBoost, random forests), kernel methods (SVMs), and probabilistic graphical models alongside neural networks. A neural network is one model class within ML. Deep learning is the subset of neural networks with many hidden layers. Linear regression is machine learning but not a neural network. A two-layer MLP is a neural network but rarely called deep learning. When a business stakeholder says "we need ML for this," they usually mean supervised learning on tabular data, where gradient boosting almost always outperforms a neural network and trains in minutes on a laptop. Reaching for deep learning by default for problems that fit in a spreadsheet is a common and expensive mistake in applied ML.
 >
 > **Sources:**
 > - ["What's the difference between AI, ML, and Deep Learning?"](https://blogs.nvidia.com/blog/whats-difference-artificial-intelligence-machine-learning-deep-learning-ai/) (NVIDIA)
@@ -436,13 +436,13 @@ A regularization technique that halts training once validation loss stops improv
 - ["Early stopping"](https://en.wikipedia.org/wiki/Early_stopping) (Wikipedia)
 - ["EarlyStopping callback"](https://keras.io/api/callbacks/early_stopping/) (Keras)
 
-> **Mix-up: Parameter vs. hyperparameter.** Parameters are the weights the optimizer learns during training and that constitute the trained model artifact. Hyperparameters are the dials a human or tuning algorithm sets before training and refines against the validation set. In LLM contexts, "a 70B-parameter model" refers to learned weights stored on disk after training, while "we tuned the learning rate and batch size" refers to hyperparameters that shaped how those weights were produced. This is a distinct confusion from the earlier Parameters mix-up about tokens and context window – here the issue is conflating what the optimizer produces with what the optimizer is told to do.
+> **Mix-up: Parameter vs. hyperparameter** Parameters are the weights the optimizer learns during training and that constitute the trained model artifact. Hyperparameters are the dials a human or tuning algorithm sets before training and refines against the validation set. In LLM contexts, "a 70B-parameter model" refers to learned weights stored on disk after training, while "we tuned the learning rate and batch size" refers to hyperparameters that shaped how those weights were produced. This is a distinct confusion from the earlier Parameters mix-up about tokens and context window – here the issue is conflating what the optimizer produces with what the optimizer is told to do.
 >
 > **Sources:**
 > - ["Hyperparameter (machine learning)"](https://en.wikipedia.org/wiki/Hyperparameter_(machine_learning)) (Wikipedia)
 > - ["What is hyperparameter tuning?"](https://www.ibm.com/think/topics/hyperparameter-tuning) (IBM Think)
 
-> **Mix-up: Validation set vs. test set.** Validation is for tuning, test is for the final report. The moment you look at test-set numbers and use what you saw to change anything – model architecture, hyperparameter, feature, prompt, decoding strategy – the test set has become another validation set, and any subsequently reported numbers are no longer an honest estimate of generalization. A large fraction of published benchmark results suffer from this through repeated leaderboard submissions and informal "let me just check one more thing" iterations. Dwork et al.'s 2015 Science paper "The Reusable Holdout" formalized the problem and proposed differentially private mechanisms that allow a holdout set to be queried many times without the usual statistical decay, the closest thing to a principled remedy.
+> **Mix-up: Validation set vs. test set** Validation is for tuning, test is for the final report. The moment you look at test-set numbers and use what you saw to change anything – model architecture, hyperparameter, feature, prompt, decoding strategy – the test set has become another validation set, and any subsequently reported numbers are no longer an honest estimate of generalization. A large fraction of published benchmark results suffer from this through repeated leaderboard submissions and informal "let me just check one more thing" iterations. Dwork et al.'s 2015 Science paper "The Reusable Holdout" formalized the problem and proposed differentially private mechanisms that allow a holdout set to be queried many times without the usual statistical decay, the closest thing to a principled remedy.
 >
 > **Sources:**
 > - ["The reusable holdout: Preserving validity in adaptive data analysis"](https://www.science.org/doi/10.1126/science.aaa9375) (Dwork et al., Science 2015)
@@ -497,7 +497,7 @@ The first widely-adopted attention mechanism in deep learning, introduced by Bah
 - ["Neural Machine Translation by Jointly Learning to Align and Translate"](https://arxiv.org/abs/1409.0473) (Bahdanau, Cho & Bengio, 2014 – arXiv:1409.0473)
 - ["Attention (machine learning)"](https://en.wikipedia.org/wiki/Attention_(machine_learning)) (Wikipedia)
 
-> **Mix-up: RNN vs. transformer.** Both process sequences but consume them in different ways, and the distinction explains most of the modern scaling story. RNNs read tokens one at a time, with step t+1 depending on the hidden state from step t – computation is sequential and resists GPU parallelism, which is why RNN training never scaled past a few hundred million parameters in practice. Transformers process all tokens in a sequence simultaneously at training time via self-attention, which is why they scale to hundreds of billions of parameters on current hardware. The catch is that transformer decoding at inference time is still sequential token-by-token (modulo speculative decoding), since each generated token feeds into the next step's attention – this is why the KV cache exists. See the KV Cache entry for how that incremental decoding is made efficient.
+> **Mix-up: RNN vs. transformer** Both process sequences but consume them in different ways, and the distinction explains most of the modern scaling story. RNNs read tokens one at a time, with step t+1 depending on the hidden state from step t – computation is sequential and resists GPU parallelism, which is why RNN training never scaled past a few hundred million parameters in practice. Transformers process all tokens in a sequence simultaneously at training time via self-attention, which is why they scale to hundreds of billions of parameters on current hardware. The catch is that transformer decoding at inference time is still sequential token-by-token (modulo speculative decoding), since each generated token feeds into the next step's attention – this is why the KV cache exists. See the KV Cache entry for how that incremental decoding is made efficient.
 >
 > **Sources:**
 > - ["Attention Is All You Need"](https://arxiv.org/abs/1706.03762) (Vaswani et al., 2017 – arXiv:1706.03762)
@@ -571,7 +571,7 @@ A structured input designed to instruct, direct, or constrain an LLM's response.
 **Sources:**
 - ["Prompt Engineering for LLMs"](https://www.gravitee.io/blog/prompt-engineering-for-llms) (Gravitee)
 
-> **Mix-up: Prompt vs. query vs. question vs. input.** In casual usage these are synonyms, but in technical and contractual contexts they are not. A prompt is the full structured input to the model, typically combining a system message, developer instructions, retrieved context, few-shot examples, conversation history, and the user's latest turn. A query is the narrower retrieval-side concept, the string used to search a vector store or search index. A question is one kind of user message inside a prompt. An input is the most generic term. Prompt engineering, query rewriting for RAG, and user-message validation are three different engineering disciplines, and conflating them produces job descriptions and SOWs that no one can deliver against.
+> **Mix-up: Prompt vs. query vs. question vs. input** In casual usage these are synonyms, but in technical and contractual contexts they are not. A prompt is the full structured input to the model, typically combining a system message, developer instructions, retrieved context, few-shot examples, conversation history, and the user's latest turn. A query is the narrower retrieval-side concept, the string used to search a vector store or search index. A question is one kind of user message inside a prompt. An input is the most generic term. Prompt engineering, query rewriting for RAG, and user-message validation are three different engineering disciplines, and conflating them produces job descriptions and SOWs that no one can deliver against.
 
 ### Prompt Engineering
 <!-- index: Prompt Engineering -->
@@ -638,7 +638,7 @@ A prompt engineering technique that instructs LLMs to show their reasoning by ge
 - ["What Is Chain-of-Thought Prompting?"](https://aws.amazon.com/what-is/chain-of-thought-prompting/) (AWS)
 - ["Chain-of-Thought Prompting"](https://learnprompting.org/docs/intermediate/chain_of_thought) (LearnPrompting)
 
-> **Mix-up: Reasoning vs. thinking vs. chain of thought.** With the rise of o-series and Claude extended-thinking models, executives now ask whether the model "really thinks." Chain of thought is a technique that induces intermediate tokens before the final answer. Reasoning models are trained to use long chains of thought by default. Anthropic's research, "Reasoning models don't always say what they think," shows that the visible chain of thought is not a faithful transcript of the model's internal computation. The model sometimes reaches an answer one way and produces a plausible-looking derivation after the fact. Audit teams treat visible reasoning traces as evidence of how a decision was reached, when the trace is itself a generated artifact that may omit the actual cause of the output.
+> **Mix-up: Reasoning vs. thinking vs. chain of thought** With the rise of o-series and Claude extended-thinking models, executives now ask whether the model "really thinks." Chain of thought is a technique that induces intermediate tokens before the final answer. Reasoning models are trained to use long chains of thought by default. Anthropic's research, "Reasoning models don't always say what they think," shows that the visible chain of thought is not a faithful transcript of the model's internal computation. The model sometimes reaches an answer one way and produces a plausible-looking derivation after the fact. Audit teams treat visible reasoning traces as evidence of how a decision was reached, when the trace is itself a generated artifact that may omit the actual cause of the output.
 
 ### Temperature
 <!-- index: Temperature -->
@@ -649,7 +649,7 @@ A parameter for adjusting the output of LLMs that controls the randomness of gen
 - ["What is LLM Temperature?"](https://www.ibm.com/think/topics/llm-temperature) (IBM)
 - ["LLM Temperature, Top-P, and Top-K Explained"](https://machinelearningplus.com/gen-ai/llm-temperature-top-p-top-k-explained/) (Machine Learning Plus)
 
-> **Mix-up: Temperature equals creativity.** "Turn up the temperature to make it more creative" is common shorthand and misleading. Temperature controls randomness, not creativity. At high values it produces output that is more varied but also more incoherent and more prone to factual errors, because low-probability tokens include both inventive continuations and outright nonsense. Teams that crank temperature up for marketing copy and then complain about hallucinations are using the wrong dial. A more reliable path to varied output is better prompting and example diversity at a moderate temperature.
+> **Mix-up: Temperature equals creativity** "Turn up the temperature to make it more creative" is common shorthand and misleading. Temperature controls randomness, not creativity. At high values it produces output that is more varied but also more incoherent and more prone to factual errors, because low-probability tokens include both inventive continuations and outright nonsense. Teams that crank temperature up for marketing copy and then complain about hallucinations are using the wrong dial. A more reliable path to varied output is better prompting and example diversity at a moderate temperature.
 >
 > **Sources:**
 > - ["What is LLM Temperature?"](https://www.ibm.com/think/topics/llm-temperature) (IBM)
@@ -678,7 +678,7 @@ The process of running a trained model to generate outputs. Inference is distinc
 **Sources:**
 - ["Accelerating LLM Inference Throughput via Asynchronous KV Cache Prefetching"](https://arxiv.org/abs/2504.06319) (arXiv)
 
-> **Mix-up: Inference vs. training compute.** When boards discuss "AI compute," they picture the headline-grabbing training runs that cost hundreds of millions of dollars. Training is a one-time or infrequent capital event, while inference is a continuous operating expense that scales with usage and, at production volume, dominates total spend. Industry estimates put steady-state inference at roughly 80% of enterprise AI infrastructure cost. The two phases have different hardware profiles, with training bottlenecked by floating-point throughput and inter-GPU bandwidth, and inference bottlenecked by memory bandwidth and latency-sensitive scheduling. Treating "GPU spend" as one undifferentiated line item obscures the fact that the levers (quantization, distillation, caching, batching, routing to smaller models) are inference-side.
+> **Mix-up: Inference vs. training compute** When boards discuss "AI compute," they picture the headline-grabbing training runs that cost hundreds of millions of dollars. Training is a one-time or infrequent capital event, while inference is a continuous operating expense that scales with usage and, at production volume, dominates total spend. Industry estimates put steady-state inference at roughly 80% of enterprise AI infrastructure cost. The two phases have different hardware profiles, with training bottlenecked by floating-point throughput and inter-GPU bandwidth, and inference bottlenecked by memory bandwidth and latency-sensitive scheduling. Treating "GPU spend" as one undifferentiated line item obscures the fact that the levers (quantization, distillation, caching, batching, routing to smaller models) are inference-side.
 >
 > **Sources:**
 > - ["Optimizing Inference Costs"](https://www.mirantis.com/blog/inference-costs/) (Mirantis)
@@ -783,7 +783,7 @@ When AI models generate text that appears credible and authoritative but is not 
 **Sources:**
 - ["Understanding LLM hallucinations"](https://www.glean.com/perspectives/when-llms-hallucinate-in-enterprise-contexts-and-how-contextual-grounding) (Glean)
 
-> **Mix-up: Hallucination vs. lying vs. being wrong.** Non-technical users often say "the model lied to me," which anthropomorphizes the system and invites the wrong remediation. A hallucination is fluent and plausible output unsupported by training data or external evidence. The model is not concealing a true answer it knows. It is producing the statistically likely continuation of the prompt without any internal mechanism for verifying truth. Recent academic work formalizes this as an inherent property of next-token prediction rather than a bug to be fully patched. The remediation is grounding in trusted sources, retrieval, and human review, not prompt-level accusations or threats.
+> **Mix-up: Hallucination vs. lying vs. being wrong** Non-technical users often say "the model lied to me," which anthropomorphizes the system and invites the wrong remediation. A hallucination is fluent and plausible output unsupported by training data or external evidence. The model is not concealing a true answer it knows. It is producing the statistically likely continuation of the prompt without any internal mechanism for verifying truth. Recent academic work formalizes this as an inherent property of next-token prediction rather than a bug to be fully patched. The remediation is grounding in trusted sources, retrieval, and human review, not prompt-level accusations or threats.
 >
 > **Sources:**
 > - ["What are AI hallucinations?"](https://www.ibm.com/think/topics/hallucination) (IBM)
@@ -811,7 +811,7 @@ An architecture for optimizing LLM performance by connecting the model with exte
 
 Persistent storage features in consumer AI products that recall facts about the user across sessions. OpenAI's Memory FAQ documents that ChatGPT memory is an engineered retrieval layer outside the model: salient facts from prior chats are stored against the user's account and re-injected into the system prompt at the start of new sessions. Claude offers similar features.
 
-> **Mix-up: Memory vs. context vs. training data.** Users describe ChatGPT or Claude as "remembering" them and infer that the model is learning from their conversations. Three different time horizons are at play. Training data shapes the weights once and permanently. The context window holds information only for the current request. Memory features persist user-scoped facts across sessions without altering the underlying model. The weights of GPT-4o or Claude Sonnet do not change because you told ChatGPT you are vegetarian. Conflating these leads to bad governance decisions, such as assuming that turning off memory protects proprietary data from being absorbed into a future model release when the relevant control is the data-training opt-out.
+> **Mix-up: Memory vs. context vs. training data** Users describe ChatGPT or Claude as "remembering" them and infer that the model is learning from their conversations. Three different time horizons are at play. Training data shapes the weights once and permanently. The context window holds information only for the current request. Memory features persist user-scoped facts across sessions without altering the underlying model. The weights of GPT-4o or Claude Sonnet do not change because you told ChatGPT you are vegetarian. Conflating these leads to bad governance decisions, such as assuming that turning off memory protects proprietary data from being absorbed into a future model release when the relevant control is the data-training opt-out.
 >
 > **Sources:**
 > - ["Memory FAQ"](https://help.openai.com/en/articles/8590148-memory-faq) (OpenAI)
@@ -834,7 +834,7 @@ A technique that circumvents an LLM's safety guardrails to elicit harmful inform
 
 An attack on the surrounding application, where untrusted content (a web page being summarized, a document being analyzed, an email being processed) carries instructions that the model follows as if they came from the developer, causing it to leak data, call tools, or override business logic. OWASP's 2025 LLM Top 10 lists prompt injection as LLM01, the top risk.
 
-> **Mix-up: Jailbreak vs. prompt injection.** These are often used interchangeably in press coverage, but the defenses are different. Jailbreak attacks the model's alignment, and defenses live in RLHF, content filters, and constitutional classifiers. Prompt injection attacks the application around the model, and defenses live in input validation, output handling, tool-call authorization, and instruction-hierarchy enforcement. A CAIO who treats them as the same category will under-invest in one or the other.
+> **Mix-up: Jailbreak vs. prompt injection** These are often used interchangeably in press coverage, but the defenses are different. Jailbreak attacks the model's alignment, and defenses live in RLHF, content filters, and constitutional classifiers. Prompt injection attacks the application around the model, and defenses live in input validation, output handling, tool-call authorization, and instruction-hierarchy enforcement. A CAIO who treats them as the same category will under-invest in one or the other.
 >
 > **Sources:**
 > - [OWASP GenAI Top 10, 2025](https://genai.owasp.org/)
@@ -886,7 +886,7 @@ A foundation model that combines language and vision (or other modalities) so it
 - ["What are Foundation Models"](https://www.iguazio.com/glossary/foundation-models/) (Iguazio)
 - ["Foundation Models vs. Large Language Models"](https://agility-at-scale.com/ai/architecture/foundation-models-and-large-language-models/) (Agility at Scale)
 
-> **Mix-up: Multimodal vs. multi-model.** These near-homophones get swapped in slide decks regularly. A multimodal model is a single model that natively ingests and produces multiple input or output types. A multi-model system is an architecture that orchestrates several different models, typically routing requests among them or chaining their outputs. GPT-4o is multimodal. An enterprise stack that uses Claude for drafting, a small fine-tuned model for classification, and an embedding model for retrieval is multi-model. Confusing the two produces procurement errors, since "we need multimodal" is solved by a single vendor while "we need multi-model" is an integration and routing problem.
+> **Mix-up: Multimodal vs. multi-model** These near-homophones get swapped in slide decks regularly. A multimodal model is a single model that natively ingests and produces multiple input or output types. A multi-model system is an architecture that orchestrates several different models, typically routing requests among them or chaining their outputs. GPT-4o is multimodal. An enterprise stack that uses Claude for drafting, a small fine-tuned model for classification, and an embedding model for retrieval is multi-model. Confusing the two produces procurement errors, since "we need multimodal" is solved by a single vendor while "we need multi-model" is an integration and routing problem.
 
 ### Diffusion Model
 <!-- index: Diffusion Model -->
@@ -968,7 +968,7 @@ A system or program that autonomously performs tasks on behalf of a user or anot
 - ["What are Agentic Workflows?"](https://www.ibm.com/think/topics/agentic-workflows) (IBM)
 - ["What Are Agentic Workflows?"](https://www.weaviate.io/blog/what-are-agentic-workflows) (Weaviate)
 
-> **Mix-up: Agent vs. chatbot vs. assistant vs. copilot.** These terms have drifted under marketing pressure, but the engineering distinctions still matter for risk. A chatbot is conversation-first and reactive, answering questions inside its own window. A copilot, in the sense Microsoft and GitHub popularized, is embedded inside an existing application and makes contextual suggestions the human accepts, edits, or rejects. An assistant is the broadest term, denoting a general-purpose conversational helper. An agent is the category with real autonomy: it plans multi-step workflows, calls tools and APIs, and takes actions in external systems with limited human approval per step. The risk profile rises across that progression, because an agent can move money, send email, and modify records, while a chatbot can only generate text. OWASP's 2025 LLM Top 10 added new categories because agentic systems expand the attack surface.
+> **Mix-up: Agent vs. chatbot vs. assistant vs. copilot** These terms have drifted under marketing pressure, but the engineering distinctions still matter for risk. A chatbot is conversation-first and reactive, answering questions inside its own window. A copilot, in the sense Microsoft and GitHub popularized, is embedded inside an existing application and makes contextual suggestions the human accepts, edits, or rejects. An assistant is the broadest term, denoting a general-purpose conversational helper. An agent is the category with real autonomy: it plans multi-step workflows, calls tools and APIs, and takes actions in external systems with limited human approval per step. The risk profile rises across that progression, because an agent can move money, send email, and modify records, while a chatbot can only generate text. OWASP's 2025 LLM Top 10 added new categories because agentic systems expand the attack surface.
 >
 > **Sources:**
 > - OWASP 2025 LLM Top 10
@@ -1034,7 +1034,7 @@ A loosely defined term for AI with flexible, general intelligence comparable to 
 **Sources:**
 - ["What is Artificial General Intelligence?"](https://www.ibm.com/think/topics/artificial-general-intelligence) (IBM)
 
-> **Discussion: AI 2027 and the AGI timeline as a planning input.** The question of when AGI arrives is no longer abstract. The CEOs of OpenAI, Google DeepMind, and Anthropic have all publicly predicted that AGI will arrive within the next five years, and Sam Altman has said OpenAI is targeting "superintelligence in the true sense of the word." In April 2025, former OpenAI researcher Daniel Kokotajlo and collaborators published *AI 2027*, a detailed scenario forecast describing one plausible path from current models through autonomous AI systems capable of recursive self-improvement. The report presents two endings: a "race" scenario in which competitive pressure between US labs and between the US and China leads to catastrophic loss of human control, and a "slowdown" scenario in which coordinated action averts disaster. It was read by over a million people in its first weeks, including U.S. Vice President JD Vance, and has been adapted into tabletop wargames used by policymakers. Kokotajlo has since revised his personal median forecast to around 2030, with significant uncertainty, while the team's model-driven median has shifted back about 1.5 years from the original 2027 superhuman-coder target (notably informed by a METR study suggesting AI coding assistants may slow experienced programmers despite the programmers' subjective impressions of being sped up), and the team's planned follow-up, *AI 2030*, will use somewhat longer timelines while retaining the core dynamic that competitive pressure systematically erodes safety margins.
+> **Discussion: AI 2027 and the AGI timeline as a planning input** The question of when AGI arrives is no longer abstract. The CEOs of OpenAI, Google DeepMind, and Anthropic have all publicly predicted that AGI will arrive within the next five years, and Sam Altman has said OpenAI is targeting "superintelligence in the true sense of the word." In April 2025, former OpenAI researcher Daniel Kokotajlo and collaborators published *AI 2027*, a detailed scenario forecast describing one plausible path from current models through autonomous AI systems capable of recursive self-improvement. The report presents two endings: a "race" scenario in which competitive pressure between US labs and between the US and China leads to catastrophic loss of human control, and a "slowdown" scenario in which coordinated action averts disaster. It was read by over a million people in its first weeks, including U.S. Vice President JD Vance, and has been adapted into tabletop wargames used by policymakers. Kokotajlo has since revised his personal median forecast to around 2030, with significant uncertainty, while the team's model-driven median has shifted back about 1.5 years from the original 2027 superhuman-coder target (notably informed by a METR study suggesting AI coding assistants may slow experienced programmers despite the programmers' subjective impressions of being sped up), and the team's planned follow-up, *AI 2030*, will use somewhat longer timelines while retaining the core dynamic that competitive pressure systematically erodes safety margins.
 >
 > Whether or not any specific timeline holds, companies are making capital allocation decisions as if transformative AI is imminent. Combined 2026 capital expenditure from Microsoft, Alphabet, Amazon, Meta, and Oracle is projected at $660 to $725 billion, nearly double 2025 levels, with the majority directed at AI compute and data centers. Meta CEO Mark Zuckerberg framed the decision as a wager on AGI, telling analysts that aggressive front-loading prepares the company "for the most optimistic case" and that the downside is slowing builds later. UBS projects global AI capex of $1.3 trillion by 2030. The three leading labs have also published voluntary risk-mitigation frameworks tied to capability thresholds, which reflect internal acknowledgment that dangerously capable systems require operational controls today rather than at some future date. Anthropic's Responsible Scaling Policy (now v3.0, February 2026) defines AI Safety Levels modeled on US biosafety standards and was triggered to ASL-3 in May 2025 over chemical and biological misuse risks. OpenAI's Preparedness Framework (updated April 2025) tracks frontier capabilities by risk tier, and Google DeepMind operates a Frontier Safety Framework with an internal AGI Safety Council.
 >
@@ -1132,196 +1132,196 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 
 ### Orchestration Frameworks
 
-**LangChain.** An open-source orchestration framework, available in Python and JavaScript, for building applications and agents powered by LLMs. It provides a standard interface for chat models, embeddings, vector stores, and tools, along with prebuilt agent architectures so developers can chain LLM calls, retrievers, and external systems without writing the integration code themselves. It is the most widely adopted general-purpose LLM application framework, maintained by LangChain, Inc. <!-- index: LangChain -->
+**LangChain** An open-source orchestration framework, available in Python and JavaScript, for building applications and agents powered by LLMs. It provides a standard interface for chat models, embeddings, vector stores, and tools, along with prebuilt agent architectures so developers can chain LLM calls, retrievers, and external systems without writing the integration code themselves. It is the most widely adopted general-purpose LLM application framework, maintained by LangChain, Inc <!-- index: LangChain -->
 
 **Sources:**
 - ["What is LangChain?"](https://www.ibm.com/think/topics/langchain) (IBM)
 
-**LangGraph.** A lower-level agent orchestration framework and runtime from the LangChain team, designed for building stateful, long-running agents as explicit graphs of nodes and edges. It supports durable execution, streaming, persistence, human-in-the-loop checkpoints, and cyclical multi-agent control flow. Teams reach for LangGraph when they need fine-grained control over agent state and reliability beyond what a prebuilt ReAct loop provides. <!-- index: LangGraph -->
+**LangGraph** A lower-level agent orchestration framework and runtime from the LangChain team, designed for building stateful, long-running agents as explicit graphs of nodes and edges. It supports durable execution, streaming, persistence, human-in-the-loop checkpoints, and cyclical multi-agent control flow. Teams reach for LangGraph when they need fine-grained control over agent state and reliability beyond what a prebuilt ReAct loop provides <!-- index: LangGraph -->
 
 **Sources:**
 - ["LangGraph overview"](https://docs.langchain.com/oss/python/langgraph/overview) (LangChain docs)
 
-**LlamaIndex.** An open-source Python and TypeScript framework focused on connecting LLMs to private and enterprise data, with broad capabilities for retrieval-augmented generation and agentic document processing. It provides data connectors, parsers, indexes, retrievers, query engines, and workflows tuned for ingestion and search use cases. Relative to LangChain, LlamaIndex is more opinionated and specialized for data-grounded applications. <!-- index: LlamaIndex -->
+**LlamaIndex** An open-source Python and TypeScript framework focused on connecting LLMs to private and enterprise data, with broad capabilities for retrieval-augmented generation and agentic document processing. It provides data connectors, parsers, indexes, retrievers, query engines, and workflows tuned for ingestion and search use cases. Relative to LangChain, LlamaIndex is more opinionated and specialized for data-grounded applications <!-- index: LlamaIndex -->
 
 **Sources:**
 - ["LlamaIndex is more than a RAG framework"](https://developers.llamaindex.ai/python/framework/) (LlamaIndex)
 
-**Haystack.** An open-source Python framework from the German company deepset for building search, retrieval-augmented generation, and agent applications. It uses a pipeline and component model that composes retrievers, rankers, document stores, generators, and tools into customizable workflows. Haystack is often chosen by teams whose primary requirement is retrieval over enterprise documents. <!-- index: Haystack -->
+**Haystack** An open-source Python framework from the German company deepset for building search, retrieval-augmented generation, and agent applications. It uses a pipeline and component model that composes retrievers, rankers, document stores, generators, and tools into customizable workflows. Haystack is often chosen by teams whose primary requirement is retrieval over enterprise documents <!-- index: Haystack -->
 
 **Sources:**
 - ["Haystack NLP"](https://docs.haystack.deepset.ai/) (deepset)
 
-**Semantic Kernel.** Microsoft's open-source SDK for integrating LLMs into applications written in C#, Python, or Java. It is a middleware that orchestrates prompts, plugins, memory, planners, and agents, and it interoperates with OpenAI, Azure OpenAI, Hugging Face, and other model providers. Semantic Kernel remains active in its GitHub repository, but with the April 2026 GA of Microsoft Agent Framework, Microsoft positions Agent Framework as the recommended path for new agent development in the .NET and Azure ecosystem. <!-- index: Semantic Kernel -->
+**Semantic Kernel** Microsoft's open-source SDK for integrating LLMs into applications written in C#, Python, or Java. It is a middleware that orchestrates prompts, plugins, memory, planners, and agents, and it interoperates with OpenAI, Azure OpenAI, Hugging Face, and other model providers. Semantic Kernel remains active in its GitHub repository, but with the April 2026 GA of Microsoft Agent Framework, Microsoft positions Agent Framework as the recommended path for new agent development in the .NET and Azure ecosystem <!-- index: Semantic Kernel -->
 
 **Sources:**
 - ["Semantic Kernel overview"](https://learn.microsoft.com/en-us/semantic-kernel/overview/) (Microsoft Learn)
 
-**DSPy.** An open-source framework from the Stanford NLP group for programming language models rather than hand-crafting prompts. Developers define inputs, outputs, and metrics declaratively using "signatures" and "modules," and a DSPy "optimizer" then compiles the program by automatically tuning instructions, few-shot examples, and prompt structures against the chosen metric. <!-- index: DSPy -->
+**DSPy** An open-source framework from the Stanford NLP group for programming language models rather than hand-crafting prompts. Developers define inputs, outputs, and metrics declaratively using "signatures" and "modules," and a DSPy "optimizer" then compiles the program by automatically tuning instructions, few-shot examples, and prompt structures against the chosen metric <!-- index: DSPy -->
 
 **Sources:**
 - [DSPy documentation](https://dspy.ai/)
 
-**AutoGen.** An open-source multi-agent framework originally developed by Microsoft Research that introduced patterns such as conversable agents, GroupChat, and event-driven agent runtimes. As of 2026 the project is in maintenance mode (bug fixes and critical security patches only), with its capabilities consolidated into Microsoft Agent Framework for production workloads. <!-- index: AutoGen -->
+**AutoGen** An open-source multi-agent framework originally developed by Microsoft Research that introduced patterns such as conversable agents, GroupChat, and event-driven agent runtimes. As of 2026 the project is in maintenance mode (bug fixes and critical security patches only), with its capabilities consolidated into Microsoft Agent Framework for production workloads <!-- index: AutoGen -->
 
 **Sources:**
 - [microsoft/autogen](https://github.com/microsoft/autogen) (GitHub)
 
-**Microsoft Agent Framework.** Microsoft's open-source SDK and runtime for building single and multi-agent systems across .NET and Python, released as version 1.0 GA on April 3, 2026. It unifies the foundations of Semantic Kernel with the multi-agent orchestration patterns of AutoGen into one framework with stable APIs, long-term support, and native support for the Model Context Protocol (MCP) and Agent-to-Agent (A2A) protocol. Microsoft positions it as the successor path for new agent development in the .NET and Azure ecosystem. <!-- index: Microsoft Agent Framework -->
+**Microsoft Agent Framework** Microsoft's open-source SDK and runtime for building single and multi-agent systems across .NET and Python, released as version 1.0 GA on April 3, 2026. It unifies the foundations of Semantic Kernel with the multi-agent orchestration patterns of AutoGen into one framework with stable APIs, long-term support, and native support for the Model Context Protocol (MCP) and Agent-to-Agent (A2A) protocol. Microsoft positions it as the successor path for new agent development in the .NET and Azure ecosystem <!-- index: Microsoft Agent Framework -->
 
 **Sources:**
 - ["Microsoft Agent Framework Version 1.0"](https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/) (Microsoft DevBlogs)
 
-**CrewAI.** An open-source Python framework for orchestrating role-playing, autonomous AI agents that collaborate as a "crew" to complete tasks. Developers define agents with specific roles, goals, and tools, then assemble them into crews that execute work through sequential, hierarchical, or event-driven flows. <!-- index: CrewAI -->
+**CrewAI** An open-source Python framework for orchestrating role-playing, autonomous AI agents that collaborate as a "crew" to complete tasks. Developers define agents with specific roles, goals, and tools, then assemble them into crews that execute work through sequential, hierarchical, or event-driven flows <!-- index: CrewAI -->
 
 **Sources:**
 - [CrewAI documentation](https://docs.crewai.com/en/quickstart)
 
-**Pydantic AI.** A type-safe Python agent framework built by the team behind Pydantic, the validation library that underpins the OpenAI, Anthropic, Google, and LangChain SDKs. It treats LLM interactions as structured, validated function calls where outputs conform to Pydantic models, with direct support for dependency injection, tools, streaming, and multi-agent patterns. <!-- index: Pydantic AI -->
+**Pydantic AI** A type-safe Python agent framework built by the team behind Pydantic, the validation library that underpins the OpenAI, Anthropic, Google, and LangChain SDKs. It treats LLM interactions as structured, validated function calls where outputs conform to Pydantic models, with direct support for dependency injection, tools, streaming, and multi-agent patterns <!-- index: Pydantic AI -->
 
 **Sources:**
 - [Pydantic AI documentation](https://ai.pydantic.dev/)
 
 ### Cloud AI Platforms
 
-**Amazon Bedrock.** AWS's fully managed, serverless service for building generative AI applications on top of foundation models from providers including Anthropic, Meta, Mistral AI, Cohere, AI21, Stability AI, OpenAI, DeepSeek, and Amazon itself, all behind a single API. Bedrock adds enterprise capabilities such as model evaluation, fine-tuning, Knowledge Bases for RAG, Agents, Guardrails for content safety, and integration with the rest of AWS. <!-- index: Amazon Bedrock -->
+**Amazon Bedrock** AWS's fully managed, serverless service for building generative AI applications on top of foundation models from providers including Anthropic, Meta, Mistral AI, Cohere, AI21, Stability AI, OpenAI, DeepSeek, and Amazon itself, all behind a single API. Bedrock adds enterprise capabilities such as model evaluation, fine-tuning, Knowledge Bases for RAG, Agents, Guardrails for content safety, and integration with the rest of AWS <!-- index: Amazon Bedrock -->
 
 **Sources:**
 - [AWS Bedrock documentation](https://docs.aws.amazon.com/bedrock/)
 
-**Amazon SageMaker.** AWS's broader, longer-established machine learning platform covering the full lifecycle of training, tuning, deploying, and monitoring custom ML and deep learning models, including foundation models brought to the platform through JumpStart and SageMaker HyperPod. Unlike Bedrock, which exposes managed foundation models behind a unified API, SageMaker gives direct control over compute, containers, distributed training, and inference endpoints. Many enterprise stacks use both. <!-- index: Amazon SageMaker -->
+**Amazon SageMaker** AWS's broader, longer-established machine learning platform covering the full lifecycle of training, tuning, deploying, and monitoring custom ML and deep learning models, including foundation models brought to the platform through JumpStart and SageMaker HyperPod. Unlike Bedrock, which exposes managed foundation models behind a unified API, SageMaker gives direct control over compute, containers, distributed training, and inference endpoints. Many enterprise stacks use both <!-- index: Amazon SageMaker -->
 
 **Sources:**
 - ["Get started with NVIDIA NIM on Amazon SageMaker"](https://aws.amazon.com/blogs/machine-learning/get-started-with-nvidia-nim-inference-microservices-on-amazon-sagemaker/) (AWS blog)
 
-**Azure OpenAI Service and Azure AI Foundry.** Azure OpenAI Service provides enterprise-grade access to OpenAI's GPT, embedding, image, and multimodal models on Azure infrastructure. Azure AI Foundry (formerly Azure AI Studio) is the broader unified platform-as-a-service for building, customizing, deploying, governing, and monitoring AI agents and applications, exposing a multi-vendor model catalog. Azure OpenAI is the starting point for direct API access to OpenAI models, while Foundry is recommended for multi-model development. <!-- index: Azure OpenAI Service and Azure AI Foundry -->
+**Azure OpenAI Service and Azure AI Foundry** Azure OpenAI Service provides enterprise-grade access to OpenAI's GPT, embedding, image, and multimodal models on Azure infrastructure. Azure AI Foundry (formerly Azure AI Studio) is the broader unified platform-as-a-service for building, customizing, deploying, governing, and monitoring AI agents and applications, exposing a multi-vendor model catalog. Azure OpenAI is the starting point for direct API access to OpenAI models, while Foundry is recommended for multi-model development <!-- index: Azure OpenAI Service and Azure AI Foundry -->
 
 **Sources:**
 - ["Upgrade Azure OpenAI"](https://learn.microsoft.com/en-us/azure/foundry/how-to/upgrade-azure-openai) (Microsoft Learn)
 
-**Google Vertex AI.** Google Cloud's unified, fully managed platform for building, deploying, and scaling generative AI applications and traditional ML models. Through Vertex AI Model Garden, customers access over 200 models including Gemini, Imagen, Veo, Anthropic's Claude, and open-source models like Llama and Gemma, alongside MLOps tools. <!-- index: Google Vertex AI -->
+**Google Vertex AI** Google Cloud's unified, fully managed platform for building, deploying, and scaling generative AI applications and traditional ML models. Through Vertex AI Model Garden, customers access over 200 models including Gemini, Imagen, Veo, Anthropic's Claude, and open-source models like Llama and Gemma, alongside MLOps tools <!-- index: Google Vertex AI -->
 
 **Sources:**
 - ["Vertex AI"](https://docs.cloud.google.com/vertex-ai/docs) (Google Cloud)
 
-**Google AI Studio.** Google's free, browser-based workspace for prompting, prototyping, and obtaining API keys for the Gemini models through the Gemini Developer API. It is targeted at individual developers and rapid experimentation, with a lighter feature set than Vertex AI. A common pattern is to validate ideas in AI Studio and then migrate to Vertex AI for production. <!-- index: Google AI Studio -->
+**Google AI Studio** Google's free, browser-based workspace for prompting, prototyping, and obtaining API keys for the Gemini models through the Gemini Developer API. It is targeted at individual developers and rapid experimentation, with a lighter feature set than Vertex AI. A common pattern is to validate ideas in AI Studio and then migrate to Vertex AI for production <!-- index: Google AI Studio -->
 
-**NVIDIA NIM.** A set of prebuilt, containerized inference microservices, part of NVIDIA AI Enterprise, for deploying optimized AI models on NVIDIA GPU infrastructure. Each NIM bundles a foundation model with optimized inference engines such as TensorRT-LLM, vLLM, and SGLang, plus OpenAI-compatible APIs. <!-- index: NVIDIA NIM -->
+**NVIDIA NIM** A set of prebuilt, containerized inference microservices, part of NVIDIA AI Enterprise, for deploying optimized AI models on NVIDIA GPU infrastructure. Each NIM bundles a foundation model with optimized inference engines such as TensorRT-LLM, vLLM, and SGLang, plus OpenAI-compatible APIs <!-- index: NVIDIA NIM -->
 
 **Sources:**
 - ["NIM Microservices"](https://docs.nvidia.com/nim/index.html) (NVIDIA)
 
-**IBM watsonx.** IBM's enterprise AI and data platform, introduced in 2023, consisting of watsonx.ai (a studio for foundation models including IBM's Granite family), watsonx.data (an open data lakehouse), and watsonx.governance (model risk and lifecycle governance). It is positioned for regulated industries that need to bring AI to private enterprise data with governance controls. Customer prompts and tuning data are not used to train IBM's base models. <!-- index: IBM watsonx -->
+**IBM watsonx** IBM's enterprise AI and data platform, introduced in 2023, consisting of watsonx.ai (a studio for foundation models including IBM's Granite family), watsonx.data (an open data lakehouse), and watsonx.governance (model risk and lifecycle governance). It is positioned for regulated industries that need to bring AI to private enterprise data with governance controls. Customer prompts and tuning data are not used to train IBM's base models <!-- index: IBM watsonx -->
 
 **Sources:**
 - ["watsonx"](https://www.ibm.com/docs/en/watsonx/w-and-w/2.1.0?topic=overview-watsonx) (IBM)
 
-**Databricks Mosaic AI.** Databricks' suite for building, deploying, evaluating, and governing AI agent systems and ML models on the Databricks Data Intelligence Platform. Mosaic AI Model Serving provides a unified, OpenAI-compatible API for hosting Databricks-managed foundation models, fine-tuned variants, custom ML models, and external models from providers like OpenAI and Anthropic. <!-- index: Databricks Mosaic AI -->
+**Databricks Mosaic AI** Databricks' suite for building, deploying, evaluating, and governing AI agent systems and ML models on the Databricks Data Intelligence Platform. Mosaic AI Model Serving provides a unified, OpenAI-compatible API for hosting Databricks-managed foundation models, fine-tuned variants, custom ML models, and external models from providers like OpenAI and Anthropic <!-- index: Databricks Mosaic AI -->
 
 **Sources:**
 - ["Model Serving"](https://www.databricks.com/product/model-serving) (Databricks)
 
-**Snowflake Cortex.** A suite of AI features built into the Snowflake Data Cloud that lets analysts and developers invoke LLMs, search, and agentic workflows directly through SQL and Python on governed Snowflake data. AI SQL functions like AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT, AI_EMBED, and AI_SUMMARIZE_AGG provide access to models from Anthropic, Meta, Mistral, OpenAI, and DeepSeek. Models run inside the Snowflake security perimeter. <!-- index: Snowflake Cortex -->
+**Snowflake Cortex** A suite of AI features built into the Snowflake Data Cloud that lets analysts and developers invoke LLMs, search, and agentic workflows directly through SQL and Python on governed Snowflake data. AI SQL functions like AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT, AI_EMBED, and AI_SUMMARIZE_AGG provide access to models from Anthropic, Meta, Mistral, OpenAI, and DeepSeek. Models run inside the Snowflake security perimeter <!-- index: Snowflake Cortex -->
 
 **Sources:**
 - ["Cortex AISQL"](https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql) (Snowflake)
 
 ### Model Gateways and Routers
 
-**LiteLLM.** An open-source Python SDK and proxy server, maintained by BerriAI, that exposes more than 100 LLM provider APIs behind one OpenAI-compatible interface. Deployed as a self-hosted gateway, it adds centralized authentication with virtual API keys, per-team budgets and rate limits, cost tracking, logging, guardrails, load balancing, and automatic fallbacks. <!-- index: LiteLLM -->
+**LiteLLM** An open-source Python SDK and proxy server, maintained by BerriAI, that exposes more than 100 LLM provider APIs behind one OpenAI-compatible interface. Deployed as a self-hosted gateway, it adds centralized authentication with virtual API keys, per-team budgets and rate limits, cost tracking, logging, guardrails, load balancing, and automatic fallbacks <!-- index: LiteLLM -->
 
 **Sources:**
 - [LiteLLM documentation](https://docs.litellm.ai/)
 
-**OpenRouter.** A hosted model marketplace and routing service that provides one OpenAI-compatible API for accessing hundreds of frontier and open models from OpenAI, Anthropic, Google, Meta, Mistral, and others, with a unified billing relationship. Developers use it to experiment across models, hedge against provider outages, and avoid signing individual contracts with each model vendor. <!-- index: OpenRouter -->
+**OpenRouter** A hosted model marketplace and routing service that provides one OpenAI-compatible API for accessing hundreds of frontier and open models from OpenAI, Anthropic, Google, Meta, Mistral, and others, with a unified billing relationship. Developers use it to experiment across models, hedge against provider outages, and avoid signing individual contracts with each model vendor <!-- index: OpenRouter -->
 
 **Sources:**
 - [OpenRouter documentation](https://openrouter.ai/docs)
 
-**Portkey.** A commercial AI gateway and control plane for production LLM applications that adds observability, reliability, governance, and prompt management in front of model providers. It provides routing across more than 200 models, semantic caching, automatic retries and fallbacks, load balancing, virtual keys, budget controls, guardrails, and tracing. <!-- index: Portkey -->
+**Portkey** A commercial AI gateway and control plane for production LLM applications that adds observability, reliability, governance, and prompt management in front of model providers. It provides routing across more than 200 models, semantic caching, automatic retries and fallbacks, load balancing, virtual keys, budget controls, guardrails, and tracing <!-- index: Portkey -->
 
 **Sources:**
 - [Portkey documentation](https://portkey.ai/docs)
 
-**Helicone.** An open-source LLM observability and gateway platform that captures requests, responses, costs, latency, and traces for production AI applications through either a one-line proxy or asynchronous logging. It offers dashboards, prompt management, evaluation, caching, rate limiting, and user-level analytics across providers. <!-- index: Helicone -->
+**Helicone** An open-source LLM observability and gateway platform that captures requests, responses, costs, latency, and traces for production AI applications through either a one-line proxy or asynchronous logging. It offers dashboards, prompt management, evaluation, caching, rate limiting, and user-level analytics across providers <!-- index: Helicone -->
 
 **Sources:**
 - [Helicone documentation](https://docs.helicone.ai/)
 
 ### Observability and Evaluation
 
-**LangSmith.** The commercial observability, evaluation, and deployment platform from LangChain for AI agents and LLM applications. It captures traces of every model call, tool invocation, and agent step, supports offline and production evaluations with human and LLM-as-judge scoring, and manages prompts with version control. <!-- index: LangSmith -->
+**LangSmith** The commercial observability, evaluation, and deployment platform from LangChain for AI agents and LLM applications. It captures traces of every model call, tool invocation, and agent step, supports offline and production evaluations with human and LLM-as-judge scoring, and manages prompts with version control <!-- index: LangSmith -->
 
 **Sources:**
 - ["LangSmith"](https://docs.langchain.com/langsmith/home) (LangChain)
 
-**Arize Phoenix.** An open-source observability and evaluation library for LLM applications and agents, developed by Arize AI. It provides OpenTelemetry-based tracing, evaluation harnesses, prompt management, and a self-hosted UI for inspecting traces and diagnosing quality regressions. <!-- index: Arize Phoenix -->
+**Arize Phoenix** An open-source observability and evaluation library for LLM applications and agents, developed by Arize AI. It provides OpenTelemetry-based tracing, evaluation harnesses, prompt management, and a self-hosted UI for inspecting traces and diagnosing quality regressions <!-- index: Arize Phoenix -->
 
 **Sources:**
 - ["Phoenix documentation"](https://arize.com/docs/phoenix) (Arize)
 
-**Weights & Biases Weave.** The LLM-focused tracing and evaluation product from Weights & Biases. It captures structured traces of LLM and agent calls, supports systematic evaluations with custom scorers, and integrates with the broader W&B platform for experiment management. <!-- index: Weights & Biases Weave -->
+**Weights & Biases Weave** The LLM-focused tracing and evaluation product from Weights & Biases. It captures structured traces of LLM and agent calls, supports systematic evaluations with custom scorers, and integrates with the broader W&B platform for experiment management <!-- index: Weights & Biases Weave -->
 
 **Sources:**
 - ["Weave"](https://docs.wandb.ai/weave) (W&B)
 
-**Braintrust.** A commercial evaluation and observability platform for shipping reliable LLM applications, with a focus on offline evaluations, datasets, and continuous improvement. <!-- index: Braintrust -->
+**Braintrust** A commercial evaluation and observability platform for shipping reliable LLM applications, with a focus on offline evaluations, datasets, and continuous improvement <!-- index: Braintrust -->
 
 **Sources:**
 - [Braintrust documentation](https://www.braintrust.dev/docs)
 
 ### Inference Serving and Runtime
 
-**vLLM.** An open-source, high-throughput inference and serving engine for LLMs, originally developed at UC Berkeley, that introduced the PagedAttention algorithm for GPU memory management. It supports continuous batching, tensor and pipeline parallelism, quantization, speculative decoding, and an OpenAI-compatible API, and has become a de facto standard runtime for self-hosting open-weight models. <!-- index: vLLM -->
+**vLLM** An open-source, high-throughput inference and serving engine for LLMs, originally developed at UC Berkeley, that introduced the PagedAttention algorithm for GPU memory management. It supports continuous batching, tensor and pipeline parallelism, quantization, speculative decoding, and an OpenAI-compatible API, and has become a de facto standard runtime for self-hosting open-weight models <!-- index: vLLM -->
 
 **Sources:**
 - [vLLM documentation](https://docs.vllm.ai/en/latest/)
 
-**TensorRT-LLM.** NVIDIA's open-source library that compiles and optimizes LLMs for low-latency, high-throughput inference on NVIDIA GPUs using kernel fusion, FP8 and INT4 quantization, in-flight batching, and tensor parallelism. <!-- index: TensorRT-LLM -->
+**TensorRT-LLM** NVIDIA's open-source library that compiles and optimizes LLMs for low-latency, high-throughput inference on NVIDIA GPUs using kernel fusion, FP8 and INT4 quantization, in-flight batching, and tensor parallelism <!-- index: TensorRT-LLM -->
 
 **Sources:**
 - [NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) (GitHub)
 
-**Ollama.** An open-source tool for running open-weight language models locally on macOS, Linux, and Windows with a single command-line interface and an OpenAI-compatible local API. It packages models such as Llama, Mistral, Gemma, Qwen, and Phi as pull-able artifacts with defaults for quantization and GPU acceleration. <!-- index: Ollama -->
+**Ollama** An open-source tool for running open-weight language models locally on macOS, Linux, and Windows with a single command-line interface and an OpenAI-compatible local API. It packages models such as Llama, Mistral, Gemma, Qwen, and Phi as pull-able artifacts with defaults for quantization and GPU acceleration <!-- index: Ollama -->
 
 **Sources:**
 - [Ollama.com](https://ollama.com/)
 
-**Hugging Face Text Generation Inference (TGI).** Hugging Face's open-source serving runtime for LLMs. It supports continuous batching, tensor parallelism, quantization, streaming, and structured output, and powers the Hugging Face Inference Endpoints product. <!-- index: Hugging Face Text Generation Inference (TGI) -->
+**Hugging Face Text Generation Inference (TGI)** Hugging Face's open-source serving runtime for LLMs. It supports continuous batching, tensor parallelism, quantization, streaming, and structured output, and powers the Hugging Face Inference Endpoints product <!-- index: Hugging Face Text Generation Inference (TGI) -->
 
 **Sources:**
 - ["Text Generation Inference"](https://huggingface.co/docs/text-generation-inference/index) (Hugging Face)
 
-**NVIDIA Triton Inference Server.** NVIDIA's open-source, general-purpose inference server for deploying ML and deep learning models from any major framework, including TensorRT, TensorRT-LLM, PyTorch, TensorFlow, ONNX, and Python backends. It is the serving layer underneath many NVIDIA-based inference stacks. <!-- index: NVIDIA Triton Inference Server -->
+**NVIDIA Triton Inference Server** NVIDIA's open-source, general-purpose inference server for deploying ML and deep learning models from any major framework, including TensorRT, TensorRT-LLM, PyTorch, TensorFlow, ONNX, and Python backends. It is the serving layer underneath many NVIDIA-based inference stacks <!-- index: NVIDIA Triton Inference Server -->
 
 **Sources:**
 - ["Triton Inference Server"](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html) (NVIDIA Developer)
 
 ### Developer Platforms and Model Hosts
 
-**Hugging Face.** The central community platform and company for open machine learning, best known for the Hugging Face Hub, which hosts more than a million open models, hundreds of thousands of datasets, and interactive Spaces demos. It maintains core open-source libraries such as Transformers, Diffusers, Datasets, Accelerate, and TGI. <!-- index: Hugging Face -->
+**Hugging Face** The central community platform and company for open machine learning, best known for the Hugging Face Hub, which hosts more than a million open models, hundreds of thousands of datasets, and interactive Spaces demos. It maintains core open-source libraries such as Transformers, Diffusers, Datasets, Accelerate, and TGI <!-- index: Hugging Face -->
 
 **Sources:**
 - [Hugging Face Hub documentation](https://huggingface.co/docs/hub/index)
 
-> **Mix-up: Open source vs. open weights vs. open model.** Llama, DeepSeek, Qwen, and Mistral are routinely called "open source," but the Open Source Initiative's 2024 Open Source AI Definition (OSAID 1.0) is explicit that this label requires releasing the training code, sufficient information about the training data to enable a substantially equivalent reproduction, and the weights, all under terms allowing use, study, modification, and redistribution. By that standard, Meta's Llama is open-weights rather than open-source: the weights are downloadable under the Llama Community License (which imposes a 700-million-MAU threshold), and Meta has documented training token counts, data mix proportions, and filtering methods for Llama 3 and later in model cards and accompanying papers, but the underlying training data and full training pipeline have not been released. Allen Institute for AI's OLMo and Pythia come closer to the OSI bar by also releasing training data and code. The distinction governs reproducibility, audit, EU AI Act exemptions, and the practical question of whether you can defend a claim of independent verification.
+> **Mix-up: Open source vs. open weights vs. open model** Llama, DeepSeek, Qwen, and Mistral are routinely called "open source," but the Open Source Initiative's 2024 Open Source AI Definition (OSAID 1.0) is explicit that this label requires releasing the training code, sufficient information about the training data to enable a substantially equivalent reproduction, and the weights, all under terms allowing use, study, modification, and redistribution. By that standard, Meta's Llama is open-weights rather than open-source: the weights are downloadable under the Llama Community License (which imposes a 700-million-MAU threshold), and Meta has documented training token counts, data mix proportions, and filtering methods for Llama 3 and later in model cards and accompanying papers, but the underlying training data and full training pipeline have not been released. Allen Institute for AI's OLMo and Pythia come closer to the OSI bar by also releasing training data and code. The distinction governs reproducibility, audit, EU AI Act exemptions, and the practical question of whether you can defend a claim of independent verification.
 
-**Replicate.** A commercial cloud platform for running open-source and custom ML models through a simple HTTP API, with pay-per-second GPU pricing and no infrastructure to manage. It hosts thousands of community-contributed models and lets developers package their own models as containers using its open-source Cog tool. <!-- index: Replicate -->
+**Replicate** A commercial cloud platform for running open-source and custom ML models through a simple HTTP API, with pay-per-second GPU pricing and no infrastructure to manage. It hosts thousands of community-contributed models and lets developers package their own models as containers using its open-source Cog tool <!-- index: Replicate -->
 
 **Sources:**
 - [Replicate documentation](https://replicate.com/docs)
 
-**Together AI.** A commercial inference, fine-tuning, and training platform that provides OpenAI-compatible APIs for hundreds of open-weight models including Llama, DeepSeek, Qwen, and Mistral. It is positioned as a cost-efficient alternative to closed-model APIs for teams standardizing on open models. <!-- index: Together AI -->
+**Together AI** A commercial inference, fine-tuning, and training platform that provides OpenAI-compatible APIs for hundreds of open-weight models including Llama, DeepSeek, Qwen, and Mistral. It is positioned as a cost-efficient alternative to closed-model APIs for teams standardizing on open models <!-- index: Together AI -->
 
 **Sources:**
 - [Together AI documentation](https://docs.together.ai/intro)
 
-**Fireworks AI.** A commercial inference platform focused on low-latency, high-throughput serving of open-weight and fine-tuned models behind an OpenAI-compatible API. It offers serverless inference, on-demand and dedicated deployments, fine-tuning, and function calling. <!-- index: Fireworks AI -->
+**Fireworks AI** A commercial inference platform focused on low-latency, high-throughput serving of open-weight and fine-tuned models behind an OpenAI-compatible API. It offers serverless inference, on-demand and dedicated deployments, fine-tuning, and function calling <!-- index: Fireworks AI -->
 
 **Sources:**
 - [Fireworks AI documentation](https://docs.fireworks.ai/)
 
-**Groq.** A hardware and cloud inference company that designs the Language Processing Unit, a custom deterministic accelerator optimized for sequential token generation, and operates GroqCloud, which serves popular open-weight models at high tokens-per-second. Groq is known for low inference latency on models such as Llama, Qwen, and DeepSeek. It is unrelated to xAI's Grok chatbot despite the similar name. <!-- index: Groq -->
+**Groq** A hardware and cloud inference company that designs the Language Processing Unit, a custom deterministic accelerator optimized for sequential token generation, and operates GroqCloud, which serves popular open-weight models at high tokens-per-second. Groq is known for low inference latency on models such as Llama, Qwen, and DeepSeek. It is unrelated to xAI's Grok chatbot despite the similar name <!-- index: Groq -->
 
 **Sources:**
 - ["About Us"](https://groq.com/) (Groq)

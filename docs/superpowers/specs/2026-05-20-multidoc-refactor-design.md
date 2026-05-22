@@ -173,17 +173,9 @@ Outcome: `companies.md` extracted from `glossary.md`; 184 index markers added (1
 
 Scope expansion vs. original spec text: 37 Frameworks bold-inline entries in `glossary.md` were also marked (not just H3s), since they're index-worthy entries in the same shape as companies entries. Six cluster-organizer H3s in the Frameworks section were intentionally not marked.
 
-### Phase 2 — Populate whoswho.md
+### Phase 2 — Populate whoswho.md — **DONE (2026-05-21)**
 
-- Research and write ~20–40 entries.
-- Proposed section structure (final decision in the phase):
-  - Founders & lab leadership
-  - Notable researchers and engineers in current discourse
-  - Commentators and critics
-- Format: bold-inline entries with name, current/former affiliation, what they're known for, why their name gets dropped.
-- Add `<!-- index: Name -->` markers per entry.
-
-Exit criteria: `whoswho.md` populated with markers on every entry.
+Outcome: `whoswho.md` populated with 31 entries across the three proposed sections (Founders & Lab Leadership: 12; Notable Researchers and Engineers in Current Discourse: 11; Commentators and Critics: 8). Every entry carries a `<!-- index: Name -->` marker and follows the bold-inline format established in `companies.md`. Section structure used the proposed three-way split as-is; no swaps from the planned roster.
 
 ### Phase 3 — Build index generator + `index.md`
 

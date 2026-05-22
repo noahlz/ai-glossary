@@ -161,29 +161,17 @@ The generator warns (non-fatal) if:
 - **CI integration.** No automatic regen check; `npm run build-index` is run by hand and `index.md` committed alongside content changes.
 - **Content rewriting.** Existing glossary entries are not edited during the refactor except for mechanical moves and marker insertion.
 - **Multilingual sorting.** Alphabetization is English-locale only.
-- **Editorial pass on companies.md content.** The extracted text is the existing text; no rewrites in Phase 1.
+- **Editorial pass on companies.md content.** The extracted text is the existing text; no rewrites as part of the refactor.
 
 ## Phasing
 
 One phase per session. Each phase ends with the worktree in a coherent, committable state.
 
-### Phase 1 — Extract companies.md, tag with markers
+### Phase 1 — Extract companies.md, tag with markers — **DONE (2026-05-21)**
 
-- Cut "AI Companies and Products" section from `glossary.md` into new `companies.md`.
-- Move the "Gemini (model) vs. product vs. lab vs. parent" mix-up callout into `companies.md`.
-- Keep the existing bold-link entry format in `companies.md` (no H3-per-entry conversion).
-- Add `<!-- index: Term -->` markers to every entry in `companies.md`.
-- Add `<!-- index: Term -->` markers under every H3 in `glossary.md`.
-- Create `whoswho.md` as an empty scaffold (preamble + three empty section headers).
-- **Update `README.md`.** Replace the single `glossary.md` link with a "Documents" section linking all four content docs (`glossary.md`, `companies.md`, `whoswho.md`, plus a placeholder note for `cheatsheet.md` and `index.md` which arrive in later phases). Keep Attribution and License blocks unchanged.
+Outcome: `companies.md` extracted from `glossary.md`; 184 index markers added (147 in glossary.md across term H3s + Frameworks bold-inline entries; 37 in companies.md); `whoswho.md` scaffold created; README Documents section added.
 
-Exit criteria checklist:
-- [ ] `glossary.md` no longer contains the AI Companies and Products section
-- [ ] `companies.md` exists with the section content and `<!-- index: ... -->` marker on every entry
-- [ ] `glossary.md` has an `<!-- index: ... -->` marker under every H3 entry
-- [ ] `whoswho.md` exists as a scaffold (preamble + three section headers, zero entries)
-- [ ] `README.md` Documents section links `glossary.md`, `companies.md`, `whoswho.md`
-- [ ] No dead links in `README.md` (cheatsheet/index referenced only as "coming in later phases", not linked)
+Scope expansion vs. original spec text: 37 Frameworks bold-inline entries in `glossary.md` were also marked (not just H3s), since they're index-worthy entries in the same shape as companies entries. Six cluster-organizer H3s in the Frameworks section were intentionally not marked.
 
 ### Phase 2 — Populate whoswho.md
 

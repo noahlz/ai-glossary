@@ -2,7 +2,13 @@
 
 A working glossary of GenAI terminology, concepts, and jargon.
 
-[`glossary.md`](./glossary.md)
+## Documents
+
+- [`glossary.md`](./glossary.md) — Terms, jargon, and concepts.
+- [`companies.md`](./companies.md) — AI labs and the products they ship.
+- [`whoswho.md`](./whoswho.md) — AI-insider figures whose names get name-dropped in industry discussion.
+
+*Coming in later phases: `cheatsheet.md` (terse one-liners for the most-common terms) and `index.md` (auto-generated alphabetical cross-reference).*
 
 ## Attribution
 

@@ -1132,196 +1132,196 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 
 ### Orchestration Frameworks
 
-**LangChain.** An open-source orchestration framework, available in Python and JavaScript, for building applications and agents powered by LLMs. It provides a standard interface for chat models, embeddings, vector stores, and tools, along with prebuilt agent architectures so developers can chain LLM calls, retrievers, and external systems without writing the integration code themselves. It is the most widely adopted general-purpose LLM application framework, maintained by LangChain, Inc. <!-- index: LangChain -->
+**LangChain.** An open-source orchestration framework, available in Python and JavaScript, for building applications and agents powered by LLMs. It provides a standard interface for chat models, embeddings, vector stores, and tools, along with prebuilt agent architectures so developers can chain LLM calls, retrievers, and external systems without writing the integration code themselves. It is the most widely adopted general-purpose LLM application framework, maintained by LangChain, Inc <!-- index: LangChain -->
 
 **Sources:**
 - ["What is LangChain?"](https://www.ibm.com/think/topics/langchain) (IBM)
 
-**LangGraph.** A lower-level agent orchestration framework and runtime from the LangChain team, designed for building stateful, long-running agents as explicit graphs of nodes and edges. It supports durable execution, streaming, persistence, human-in-the-loop checkpoints, and cyclical multi-agent control flow. Teams reach for LangGraph when they need fine-grained control over agent state and reliability beyond what a prebuilt ReAct loop provides. <!-- index: LangGraph -->
+**LangGraph.** A lower-level agent orchestration framework and runtime from the LangChain team, designed for building stateful, long-running agents as explicit graphs of nodes and edges. It supports durable execution, streaming, persistence, human-in-the-loop checkpoints, and cyclical multi-agent control flow. Teams reach for LangGraph when they need fine-grained control over agent state and reliability beyond what a prebuilt ReAct loop provides <!-- index: LangGraph -->
 
 **Sources:**
 - ["LangGraph overview"](https://docs.langchain.com/oss/python/langgraph/overview) (LangChain docs)
 
-**LlamaIndex.** An open-source Python and TypeScript framework focused on connecting LLMs to private and enterprise data, with broad capabilities for retrieval-augmented generation and agentic document processing. It provides data connectors, parsers, indexes, retrievers, query engines, and workflows tuned for ingestion and search use cases. Relative to LangChain, LlamaIndex is more opinionated and specialized for data-grounded applications. <!-- index: LlamaIndex -->
+**LlamaIndex.** An open-source Python and TypeScript framework focused on connecting LLMs to private and enterprise data, with broad capabilities for retrieval-augmented generation and agentic document processing. It provides data connectors, parsers, indexes, retrievers, query engines, and workflows tuned for ingestion and search use cases. Relative to LangChain, LlamaIndex is more opinionated and specialized for data-grounded applications <!-- index: LlamaIndex -->
 
 **Sources:**
 - ["LlamaIndex is more than a RAG framework"](https://developers.llamaindex.ai/python/framework/) (LlamaIndex)
 
-**Haystack.** An open-source Python framework from the German company deepset for building search, retrieval-augmented generation, and agent applications. It uses a pipeline and component model that composes retrievers, rankers, document stores, generators, and tools into customizable workflows. Haystack is often chosen by teams whose primary requirement is retrieval over enterprise documents. <!-- index: Haystack -->
+**Haystack.** An open-source Python framework from the German company deepset for building search, retrieval-augmented generation, and agent applications. It uses a pipeline and component model that composes retrievers, rankers, document stores, generators, and tools into customizable workflows. Haystack is often chosen by teams whose primary requirement is retrieval over enterprise documents <!-- index: Haystack -->
 
 **Sources:**
 - ["Haystack NLP"](https://docs.haystack.deepset.ai/) (deepset)
 
-**Semantic Kernel.** Microsoft's open-source SDK for integrating LLMs into applications written in C#, Python, or Java. It is a middleware that orchestrates prompts, plugins, memory, planners, and agents, and it interoperates with OpenAI, Azure OpenAI, Hugging Face, and other model providers. Semantic Kernel remains active in its GitHub repository, but with the April 2026 GA of Microsoft Agent Framework, Microsoft positions Agent Framework as the recommended path for new agent development in the .NET and Azure ecosystem. <!-- index: Semantic Kernel -->
+**Semantic Kernel.** Microsoft's open-source SDK for integrating LLMs into applications written in C#, Python, or Java. It is a middleware that orchestrates prompts, plugins, memory, planners, and agents, and it interoperates with OpenAI, Azure OpenAI, Hugging Face, and other model providers. Semantic Kernel remains active in its GitHub repository, but with the April 2026 GA of Microsoft Agent Framework, Microsoft positions Agent Framework as the recommended path for new agent development in the .NET and Azure ecosystem <!-- index: Semantic Kernel -->
 
 **Sources:**
 - ["Semantic Kernel overview"](https://learn.microsoft.com/en-us/semantic-kernel/overview/) (Microsoft Learn)
 
-**DSPy.** An open-source framework from the Stanford NLP group for programming language models rather than hand-crafting prompts. Developers define inputs, outputs, and metrics declaratively using "signatures" and "modules," and a DSPy "optimizer" then compiles the program by automatically tuning instructions, few-shot examples, and prompt structures against the chosen metric. <!-- index: DSPy -->
+**DSPy.** An open-source framework from the Stanford NLP group for programming language models rather than hand-crafting prompts. Developers define inputs, outputs, and metrics declaratively using "signatures" and "modules," and a DSPy "optimizer" then compiles the program by automatically tuning instructions, few-shot examples, and prompt structures against the chosen metric <!-- index: DSPy -->
 
 **Sources:**
 - [DSPy documentation](https://dspy.ai/)
 
-**AutoGen.** An open-source multi-agent framework originally developed by Microsoft Research that introduced patterns such as conversable agents, GroupChat, and event-driven agent runtimes. As of 2026 the project is in maintenance mode (bug fixes and critical security patches only), with its capabilities consolidated into Microsoft Agent Framework for production workloads. <!-- index: AutoGen -->
+**AutoGen.** An open-source multi-agent framework originally developed by Microsoft Research that introduced patterns such as conversable agents, GroupChat, and event-driven agent runtimes. As of 2026 the project is in maintenance mode (bug fixes and critical security patches only), with its capabilities consolidated into Microsoft Agent Framework for production workloads <!-- index: AutoGen -->
 
 **Sources:**
 - [microsoft/autogen](https://github.com/microsoft/autogen) (GitHub)
 
-**Microsoft Agent Framework.** Microsoft's open-source SDK and runtime for building single and multi-agent systems across .NET and Python, released as version 1.0 GA on April 3, 2026. It unifies the foundations of Semantic Kernel with the multi-agent orchestration patterns of AutoGen into one framework with stable APIs, long-term support, and native support for the Model Context Protocol (MCP) and Agent-to-Agent (A2A) protocol. Microsoft positions it as the successor path for new agent development in the .NET and Azure ecosystem. <!-- index: Microsoft Agent Framework -->
+**Microsoft Agent Framework.** Microsoft's open-source SDK and runtime for building single and multi-agent systems across .NET and Python, released as version 1.0 GA on April 3, 2026. It unifies the foundations of Semantic Kernel with the multi-agent orchestration patterns of AutoGen into one framework with stable APIs, long-term support, and native support for the Model Context Protocol (MCP) and Agent-to-Agent (A2A) protocol. Microsoft positions it as the successor path for new agent development in the .NET and Azure ecosystem <!-- index: Microsoft Agent Framework -->
 
 **Sources:**
 - ["Microsoft Agent Framework Version 1.0"](https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/) (Microsoft DevBlogs)
 
-**CrewAI.** An open-source Python framework for orchestrating role-playing, autonomous AI agents that collaborate as a "crew" to complete tasks. Developers define agents with specific roles, goals, and tools, then assemble them into crews that execute work through sequential, hierarchical, or event-driven flows. <!-- index: CrewAI -->
+**CrewAI.** An open-source Python framework for orchestrating role-playing, autonomous AI agents that collaborate as a "crew" to complete tasks. Developers define agents with specific roles, goals, and tools, then assemble them into crews that execute work through sequential, hierarchical, or event-driven flows <!-- index: CrewAI -->
 
 **Sources:**
 - [CrewAI documentation](https://docs.crewai.com/en/quickstart)
 
-**Pydantic AI.** A type-safe Python agent framework built by the team behind Pydantic, the validation library that underpins the OpenAI, Anthropic, Google, and LangChain SDKs. It treats LLM interactions as structured, validated function calls where outputs conform to Pydantic models, with direct support for dependency injection, tools, streaming, and multi-agent patterns. <!-- index: Pydantic AI -->
+**Pydantic AI.** A type-safe Python agent framework built by the team behind Pydantic, the validation library that underpins the OpenAI, Anthropic, Google, and LangChain SDKs. It treats LLM interactions as structured, validated function calls where outputs conform to Pydantic models, with direct support for dependency injection, tools, streaming, and multi-agent patterns <!-- index: Pydantic AI -->
 
 **Sources:**
 - [Pydantic AI documentation](https://ai.pydantic.dev/)
 
 ### Cloud AI Platforms
 
-**Amazon Bedrock.** AWS's fully managed, serverless service for building generative AI applications on top of foundation models from providers including Anthropic, Meta, Mistral AI, Cohere, AI21, Stability AI, OpenAI, DeepSeek, and Amazon itself, all behind a single API. Bedrock adds enterprise capabilities such as model evaluation, fine-tuning, Knowledge Bases for RAG, Agents, Guardrails for content safety, and integration with the rest of AWS. <!-- index: Amazon Bedrock -->
+**Amazon Bedrock.** AWS's fully managed, serverless service for building generative AI applications on top of foundation models from providers including Anthropic, Meta, Mistral AI, Cohere, AI21, Stability AI, OpenAI, DeepSeek, and Amazon itself, all behind a single API. Bedrock adds enterprise capabilities such as model evaluation, fine-tuning, Knowledge Bases for RAG, Agents, Guardrails for content safety, and integration with the rest of AWS <!-- index: Amazon Bedrock -->
 
 **Sources:**
 - [AWS Bedrock documentation](https://docs.aws.amazon.com/bedrock/)
 
-**Amazon SageMaker.** AWS's broader, longer-established machine learning platform covering the full lifecycle of training, tuning, deploying, and monitoring custom ML and deep learning models, including foundation models brought to the platform through JumpStart and SageMaker HyperPod. Unlike Bedrock, which exposes managed foundation models behind a unified API, SageMaker gives direct control over compute, containers, distributed training, and inference endpoints. Many enterprise stacks use both. <!-- index: Amazon SageMaker -->
+**Amazon SageMaker.** AWS's broader, longer-established machine learning platform covering the full lifecycle of training, tuning, deploying, and monitoring custom ML and deep learning models, including foundation models brought to the platform through JumpStart and SageMaker HyperPod. Unlike Bedrock, which exposes managed foundation models behind a unified API, SageMaker gives direct control over compute, containers, distributed training, and inference endpoints. Many enterprise stacks use both <!-- index: Amazon SageMaker -->
 
 **Sources:**
 - ["Get started with NVIDIA NIM on Amazon SageMaker"](https://aws.amazon.com/blogs/machine-learning/get-started-with-nvidia-nim-inference-microservices-on-amazon-sagemaker/) (AWS blog)
 
-**Azure OpenAI Service and Azure AI Foundry.** Azure OpenAI Service provides enterprise-grade access to OpenAI's GPT, embedding, image, and multimodal models on Azure infrastructure. Azure AI Foundry (formerly Azure AI Studio) is the broader unified platform-as-a-service for building, customizing, deploying, governing, and monitoring AI agents and applications, exposing a multi-vendor model catalog. Azure OpenAI is the starting point for direct API access to OpenAI models, while Foundry is recommended for multi-model development. <!-- index: Azure OpenAI Service and Azure AI Foundry -->
+**Azure OpenAI Service and Azure AI Foundry.** Azure OpenAI Service provides enterprise-grade access to OpenAI's GPT, embedding, image, and multimodal models on Azure infrastructure. Azure AI Foundry (formerly Azure AI Studio) is the broader unified platform-as-a-service for building, customizing, deploying, governing, and monitoring AI agents and applications, exposing a multi-vendor model catalog. Azure OpenAI is the starting point for direct API access to OpenAI models, while Foundry is recommended for multi-model development <!-- index: Azure OpenAI Service and Azure AI Foundry -->
 
 **Sources:**
 - ["Upgrade Azure OpenAI"](https://learn.microsoft.com/en-us/azure/foundry/how-to/upgrade-azure-openai) (Microsoft Learn)
 
-**Google Vertex AI.** Google Cloud's unified, fully managed platform for building, deploying, and scaling generative AI applications and traditional ML models. Through Vertex AI Model Garden, customers access over 200 models including Gemini, Imagen, Veo, Anthropic's Claude, and open-source models like Llama and Gemma, alongside MLOps tools. <!-- index: Google Vertex AI -->
+**Google Vertex AI.** Google Cloud's unified, fully managed platform for building, deploying, and scaling generative AI applications and traditional ML models. Through Vertex AI Model Garden, customers access over 200 models including Gemini, Imagen, Veo, Anthropic's Claude, and open-source models like Llama and Gemma, alongside MLOps tools <!-- index: Google Vertex AI -->
 
 **Sources:**
 - ["Vertex AI"](https://docs.cloud.google.com/vertex-ai/docs) (Google Cloud)
 
-**Google AI Studio.** Google's free, browser-based workspace for prompting, prototyping, and obtaining API keys for the Gemini models through the Gemini Developer API. It is targeted at individual developers and rapid experimentation, with a lighter feature set than Vertex AI. A common pattern is to validate ideas in AI Studio and then migrate to Vertex AI for production. <!-- index: Google AI Studio -->
+**Google AI Studio.** Google's free, browser-based workspace for prompting, prototyping, and obtaining API keys for the Gemini models through the Gemini Developer API. It is targeted at individual developers and rapid experimentation, with a lighter feature set than Vertex AI. A common pattern is to validate ideas in AI Studio and then migrate to Vertex AI for production <!-- index: Google AI Studio -->
 
-**NVIDIA NIM.** A set of prebuilt, containerized inference microservices, part of NVIDIA AI Enterprise, for deploying optimized AI models on NVIDIA GPU infrastructure. Each NIM bundles a foundation model with optimized inference engines such as TensorRT-LLM, vLLM, and SGLang, plus OpenAI-compatible APIs. <!-- index: NVIDIA NIM -->
+**NVIDIA NIM.** A set of prebuilt, containerized inference microservices, part of NVIDIA AI Enterprise, for deploying optimized AI models on NVIDIA GPU infrastructure. Each NIM bundles a foundation model with optimized inference engines such as TensorRT-LLM, vLLM, and SGLang, plus OpenAI-compatible APIs <!-- index: NVIDIA NIM -->
 
 **Sources:**
 - ["NIM Microservices"](https://docs.nvidia.com/nim/index.html) (NVIDIA)
 
-**IBM watsonx.** IBM's enterprise AI and data platform, introduced in 2023, consisting of watsonx.ai (a studio for foundation models including IBM's Granite family), watsonx.data (an open data lakehouse), and watsonx.governance (model risk and lifecycle governance). It is positioned for regulated industries that need to bring AI to private enterprise data with governance controls. Customer prompts and tuning data are not used to train IBM's base models. <!-- index: IBM watsonx -->
+**IBM watsonx.** IBM's enterprise AI and data platform, introduced in 2023, consisting of watsonx.ai (a studio for foundation models including IBM's Granite family), watsonx.data (an open data lakehouse), and watsonx.governance (model risk and lifecycle governance). It is positioned for regulated industries that need to bring AI to private enterprise data with governance controls. Customer prompts and tuning data are not used to train IBM's base models <!-- index: IBM watsonx -->
 
 **Sources:**
 - ["watsonx"](https://www.ibm.com/docs/en/watsonx/w-and-w/2.1.0?topic=overview-watsonx) (IBM)
 
-**Databricks Mosaic AI.** Databricks' suite for building, deploying, evaluating, and governing AI agent systems and ML models on the Databricks Data Intelligence Platform. Mosaic AI Model Serving provides a unified, OpenAI-compatible API for hosting Databricks-managed foundation models, fine-tuned variants, custom ML models, and external models from providers like OpenAI and Anthropic. <!-- index: Databricks Mosaic AI -->
+**Databricks Mosaic AI.** Databricks' suite for building, deploying, evaluating, and governing AI agent systems and ML models on the Databricks Data Intelligence Platform. Mosaic AI Model Serving provides a unified, OpenAI-compatible API for hosting Databricks-managed foundation models, fine-tuned variants, custom ML models, and external models from providers like OpenAI and Anthropic <!-- index: Databricks Mosaic AI -->
 
 **Sources:**
 - ["Model Serving"](https://www.databricks.com/product/model-serving) (Databricks)
 
-**Snowflake Cortex.** A suite of AI features built into the Snowflake Data Cloud that lets analysts and developers invoke LLMs, search, and agentic workflows directly through SQL and Python on governed Snowflake data. AI SQL functions like AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT, AI_EMBED, and AI_SUMMARIZE_AGG provide access to models from Anthropic, Meta, Mistral, OpenAI, and DeepSeek. Models run inside the Snowflake security perimeter. <!-- index: Snowflake Cortex -->
+**Snowflake Cortex.** A suite of AI features built into the Snowflake Data Cloud that lets analysts and developers invoke LLMs, search, and agentic workflows directly through SQL and Python on governed Snowflake data. AI SQL functions like AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT, AI_EMBED, and AI_SUMMARIZE_AGG provide access to models from Anthropic, Meta, Mistral, OpenAI, and DeepSeek. Models run inside the Snowflake security perimeter <!-- index: Snowflake Cortex -->
 
 **Sources:**
 - ["Cortex AISQL"](https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql) (Snowflake)
 
 ### Model Gateways and Routers
 
-**LiteLLM.** An open-source Python SDK and proxy server, maintained by BerriAI, that exposes more than 100 LLM provider APIs behind one OpenAI-compatible interface. Deployed as a self-hosted gateway, it adds centralized authentication with virtual API keys, per-team budgets and rate limits, cost tracking, logging, guardrails, load balancing, and automatic fallbacks. <!-- index: LiteLLM -->
+**LiteLLM.** An open-source Python SDK and proxy server, maintained by BerriAI, that exposes more than 100 LLM provider APIs behind one OpenAI-compatible interface. Deployed as a self-hosted gateway, it adds centralized authentication with virtual API keys, per-team budgets and rate limits, cost tracking, logging, guardrails, load balancing, and automatic fallbacks <!-- index: LiteLLM -->
 
 **Sources:**
 - [LiteLLM documentation](https://docs.litellm.ai/)
 
-**OpenRouter.** A hosted model marketplace and routing service that provides one OpenAI-compatible API for accessing hundreds of frontier and open models from OpenAI, Anthropic, Google, Meta, Mistral, and others, with a unified billing relationship. Developers use it to experiment across models, hedge against provider outages, and avoid signing individual contracts with each model vendor. <!-- index: OpenRouter -->
+**OpenRouter.** A hosted model marketplace and routing service that provides one OpenAI-compatible API for accessing hundreds of frontier and open models from OpenAI, Anthropic, Google, Meta, Mistral, and others, with a unified billing relationship. Developers use it to experiment across models, hedge against provider outages, and avoid signing individual contracts with each model vendor <!-- index: OpenRouter -->
 
 **Sources:**
 - [OpenRouter documentation](https://openrouter.ai/docs)
 
-**Portkey.** A commercial AI gateway and control plane for production LLM applications that adds observability, reliability, governance, and prompt management in front of model providers. It provides routing across more than 200 models, semantic caching, automatic retries and fallbacks, load balancing, virtual keys, budget controls, guardrails, and tracing. <!-- index: Portkey -->
+**Portkey.** A commercial AI gateway and control plane for production LLM applications that adds observability, reliability, governance, and prompt management in front of model providers. It provides routing across more than 200 models, semantic caching, automatic retries and fallbacks, load balancing, virtual keys, budget controls, guardrails, and tracing <!-- index: Portkey -->
 
 **Sources:**
 - [Portkey documentation](https://portkey.ai/docs)
 
-**Helicone.** An open-source LLM observability and gateway platform that captures requests, responses, costs, latency, and traces for production AI applications through either a one-line proxy or asynchronous logging. It offers dashboards, prompt management, evaluation, caching, rate limiting, and user-level analytics across providers. <!-- index: Helicone -->
+**Helicone.** An open-source LLM observability and gateway platform that captures requests, responses, costs, latency, and traces for production AI applications through either a one-line proxy or asynchronous logging. It offers dashboards, prompt management, evaluation, caching, rate limiting, and user-level analytics across providers <!-- index: Helicone -->
 
 **Sources:**
 - [Helicone documentation](https://docs.helicone.ai/)
 
 ### Observability and Evaluation
 
-**LangSmith.** The commercial observability, evaluation, and deployment platform from LangChain for AI agents and LLM applications. It captures traces of every model call, tool invocation, and agent step, supports offline and production evaluations with human and LLM-as-judge scoring, and manages prompts with version control. <!-- index: LangSmith -->
+**LangSmith.** The commercial observability, evaluation, and deployment platform from LangChain for AI agents and LLM applications. It captures traces of every model call, tool invocation, and agent step, supports offline and production evaluations with human and LLM-as-judge scoring, and manages prompts with version control <!-- index: LangSmith -->
 
 **Sources:**
 - ["LangSmith"](https://docs.langchain.com/langsmith/home) (LangChain)
 
-**Arize Phoenix.** An open-source observability and evaluation library for LLM applications and agents, developed by Arize AI. It provides OpenTelemetry-based tracing, evaluation harnesses, prompt management, and a self-hosted UI for inspecting traces and diagnosing quality regressions. <!-- index: Arize Phoenix -->
+**Arize Phoenix.** An open-source observability and evaluation library for LLM applications and agents, developed by Arize AI. It provides OpenTelemetry-based tracing, evaluation harnesses, prompt management, and a self-hosted UI for inspecting traces and diagnosing quality regressions <!-- index: Arize Phoenix -->
 
 **Sources:**
 - ["Phoenix documentation"](https://arize.com/docs/phoenix) (Arize)
 
-**Weights & Biases Weave.** The LLM-focused tracing and evaluation product from Weights & Biases. It captures structured traces of LLM and agent calls, supports systematic evaluations with custom scorers, and integrates with the broader W&B platform for experiment management. <!-- index: Weights & Biases Weave -->
+**Weights & Biases Weave.** The LLM-focused tracing and evaluation product from Weights & Biases. It captures structured traces of LLM and agent calls, supports systematic evaluations with custom scorers, and integrates with the broader W&B platform for experiment management <!-- index: Weights & Biases Weave -->
 
 **Sources:**
 - ["Weave"](https://docs.wandb.ai/weave) (W&B)
 
-**Braintrust.** A commercial evaluation and observability platform for shipping reliable LLM applications, with a focus on offline evaluations, datasets, and continuous improvement. <!-- index: Braintrust -->
+**Braintrust.** A commercial evaluation and observability platform for shipping reliable LLM applications, with a focus on offline evaluations, datasets, and continuous improvement <!-- index: Braintrust -->
 
 **Sources:**
 - [Braintrust documentation](https://www.braintrust.dev/docs)
 
 ### Inference Serving and Runtime
 
-**vLLM.** An open-source, high-throughput inference and serving engine for LLMs, originally developed at UC Berkeley, that introduced the PagedAttention algorithm for GPU memory management. It supports continuous batching, tensor and pipeline parallelism, quantization, speculative decoding, and an OpenAI-compatible API, and has become a de facto standard runtime for self-hosting open-weight models. <!-- index: vLLM -->
+**vLLM.** An open-source, high-throughput inference and serving engine for LLMs, originally developed at UC Berkeley, that introduced the PagedAttention algorithm for GPU memory management. It supports continuous batching, tensor and pipeline parallelism, quantization, speculative decoding, and an OpenAI-compatible API, and has become a de facto standard runtime for self-hosting open-weight models <!-- index: vLLM -->
 
 **Sources:**
 - [vLLM documentation](https://docs.vllm.ai/en/latest/)
 
-**TensorRT-LLM.** NVIDIA's open-source library that compiles and optimizes LLMs for low-latency, high-throughput inference on NVIDIA GPUs using kernel fusion, FP8 and INT4 quantization, in-flight batching, and tensor parallelism. <!-- index: TensorRT-LLM -->
+**TensorRT-LLM.** NVIDIA's open-source library that compiles and optimizes LLMs for low-latency, high-throughput inference on NVIDIA GPUs using kernel fusion, FP8 and INT4 quantization, in-flight batching, and tensor parallelism <!-- index: TensorRT-LLM -->
 
 **Sources:**
 - [NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) (GitHub)
 
-**Ollama.** An open-source tool for running open-weight language models locally on macOS, Linux, and Windows with a single command-line interface and an OpenAI-compatible local API. It packages models such as Llama, Mistral, Gemma, Qwen, and Phi as pull-able artifacts with defaults for quantization and GPU acceleration. <!-- index: Ollama -->
+**Ollama.** An open-source tool for running open-weight language models locally on macOS, Linux, and Windows with a single command-line interface and an OpenAI-compatible local API. It packages models such as Llama, Mistral, Gemma, Qwen, and Phi as pull-able artifacts with defaults for quantization and GPU acceleration <!-- index: Ollama -->
 
 **Sources:**
 - [Ollama.com](https://ollama.com/)
 
-**Hugging Face Text Generation Inference (TGI).** Hugging Face's open-source serving runtime for LLMs. It supports continuous batching, tensor parallelism, quantization, streaming, and structured output, and powers the Hugging Face Inference Endpoints product. <!-- index: Hugging Face Text Generation Inference (TGI) -->
+**Hugging Face Text Generation Inference (TGI).** Hugging Face's open-source serving runtime for LLMs. It supports continuous batching, tensor parallelism, quantization, streaming, and structured output, and powers the Hugging Face Inference Endpoints product <!-- index: Hugging Face Text Generation Inference (TGI) -->
 
 **Sources:**
 - ["Text Generation Inference"](https://huggingface.co/docs/text-generation-inference/index) (Hugging Face)
 
-**NVIDIA Triton Inference Server.** NVIDIA's open-source, general-purpose inference server for deploying ML and deep learning models from any major framework, including TensorRT, TensorRT-LLM, PyTorch, TensorFlow, ONNX, and Python backends. It is the serving layer underneath many NVIDIA-based inference stacks. <!-- index: NVIDIA Triton Inference Server -->
+**NVIDIA Triton Inference Server.** NVIDIA's open-source, general-purpose inference server for deploying ML and deep learning models from any major framework, including TensorRT, TensorRT-LLM, PyTorch, TensorFlow, ONNX, and Python backends. It is the serving layer underneath many NVIDIA-based inference stacks <!-- index: NVIDIA Triton Inference Server -->
 
 **Sources:**
 - ["Triton Inference Server"](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html) (NVIDIA Developer)
 
 ### Developer Platforms and Model Hosts
 
-**Hugging Face.** The central community platform and company for open machine learning, best known for the Hugging Face Hub, which hosts more than a million open models, hundreds of thousands of datasets, and interactive Spaces demos. It maintains core open-source libraries such as Transformers, Diffusers, Datasets, Accelerate, and TGI. <!-- index: Hugging Face -->
+**Hugging Face.** The central community platform and company for open machine learning, best known for the Hugging Face Hub, which hosts more than a million open models, hundreds of thousands of datasets, and interactive Spaces demos. It maintains core open-source libraries such as Transformers, Diffusers, Datasets, Accelerate, and TGI <!-- index: Hugging Face -->
 
 **Sources:**
 - [Hugging Face Hub documentation](https://huggingface.co/docs/hub/index)
 
 > **Mix-up: Open source vs. open weights vs. open model.** Llama, DeepSeek, Qwen, and Mistral are routinely called "open source," but the Open Source Initiative's 2024 Open Source AI Definition (OSAID 1.0) is explicit that this label requires releasing the training code, sufficient information about the training data to enable a substantially equivalent reproduction, and the weights, all under terms allowing use, study, modification, and redistribution. By that standard, Meta's Llama is open-weights rather than open-source: the weights are downloadable under the Llama Community License (which imposes a 700-million-MAU threshold), and Meta has documented training token counts, data mix proportions, and filtering methods for Llama 3 and later in model cards and accompanying papers, but the underlying training data and full training pipeline have not been released. Allen Institute for AI's OLMo and Pythia come closer to the OSI bar by also releasing training data and code. The distinction governs reproducibility, audit, EU AI Act exemptions, and the practical question of whether you can defend a claim of independent verification.
 
-**Replicate.** A commercial cloud platform for running open-source and custom ML models through a simple HTTP API, with pay-per-second GPU pricing and no infrastructure to manage. It hosts thousands of community-contributed models and lets developers package their own models as containers using its open-source Cog tool. <!-- index: Replicate -->
+**Replicate.** A commercial cloud platform for running open-source and custom ML models through a simple HTTP API, with pay-per-second GPU pricing and no infrastructure to manage. It hosts thousands of community-contributed models and lets developers package their own models as containers using its open-source Cog tool <!-- index: Replicate -->
 
 **Sources:**
 - [Replicate documentation](https://replicate.com/docs)
 
-**Together AI.** A commercial inference, fine-tuning, and training platform that provides OpenAI-compatible APIs for hundreds of open-weight models including Llama, DeepSeek, Qwen, and Mistral. It is positioned as a cost-efficient alternative to closed-model APIs for teams standardizing on open models. <!-- index: Together AI -->
+**Together AI.** A commercial inference, fine-tuning, and training platform that provides OpenAI-compatible APIs for hundreds of open-weight models including Llama, DeepSeek, Qwen, and Mistral. It is positioned as a cost-efficient alternative to closed-model APIs for teams standardizing on open models <!-- index: Together AI -->
 
 **Sources:**
 - [Together AI documentation](https://docs.together.ai/intro)
 
-**Fireworks AI.** A commercial inference platform focused on low-latency, high-throughput serving of open-weight and fine-tuned models behind an OpenAI-compatible API. It offers serverless inference, on-demand and dedicated deployments, fine-tuning, and function calling. <!-- index: Fireworks AI -->
+**Fireworks AI.** A commercial inference platform focused on low-latency, high-throughput serving of open-weight and fine-tuned models behind an OpenAI-compatible API. It offers serverless inference, on-demand and dedicated deployments, fine-tuning, and function calling <!-- index: Fireworks AI -->
 
 **Sources:**
 - [Fireworks AI documentation](https://docs.fireworks.ai/)
 
-**Groq.** A hardware and cloud inference company that designs the Language Processing Unit, a custom deterministic accelerator optimized for sequential token generation, and operates GroqCloud, which serves popular open-weight models at high tokens-per-second. Groq is known for low inference latency on models such as Llama, Qwen, and DeepSeek. It is unrelated to xAI's Grok chatbot despite the similar name. <!-- index: Groq -->
+**Groq.** A hardware and cloud inference company that designs the Language Processing Unit, a custom deterministic accelerator optimized for sequential token generation, and operates GroqCloud, which serves popular open-weight models at high tokens-per-second. Groq is known for low inference latency on models such as Llama, Qwen, and DeepSeek. It is unrelated to xAI's Grok chatbot despite the similar name <!-- index: Groq -->
 
 **Sources:**
 - ["About Us"](https://groq.com/) (Groq)

@@ -13,6 +13,7 @@ A working glossary of GenAI terminology, concepts, and jargon.
 ## Attribution
 
 **Reseach and Synthesis:** [Claude](https://www.anthropic.com/claude) (Anthropic)
+
 **Prompting and HITL:** [@noahlz](https://github.com/noahlz)
 
 ## License
@@ -25,5 +26,3 @@ You are free to share and adapt this material provided that you:
 - **Attribute** — credit [@noahlz](https://github.com/noahlz) and link back to this repository
 - **NonCommercial** — do not use the material for commercial purposes
 - **ShareAlike** — distribute derivatives under the same CC BY-NC-SA 4.0 license
-
-

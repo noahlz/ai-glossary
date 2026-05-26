@@ -1,7 +1,9 @@
 # Multi-Document Glossary Refactor — Design
 
 **Date:** 2026-05-20
-**Status:** Approved for planning
+
+**Status:** Phases 1–3 implemented; Phases 4–5 pending
+
 **Author:** @noahlz (with Claude)
 
 ## Goal
@@ -76,7 +78,7 @@ Indexing is driven by HTML comment markers placed in the source docs, not by hea
 | Where | How |
 |-------|-----|
 | H3 entry (most of glossary.md) | Marker on the line immediately following `### Heading`. Descriptor auto-derived from first paragraph below the heading. |
-| Bold-inline entry (companies.md, possibly whoswho.md) | Marker at end of that entry's paragraph. Descriptor auto-derived from the rest-of-paragraph text after the bold link. |
+| Bold-inline entry (companies.md, whoswho.md, glossary.md Frameworks section) | Marker at end of that entry's paragraph. Descriptor auto-derived from the rest-of-paragraph text after the bold prefix (which may be a bold link `**[Name](url)**` as in companies/whoswho, or bold plain text `**Name**` as in some glossary Frameworks entries). |
 | Inline sub-concept reference (anywhere) | Marker inline at the mention. Descriptor MUST be supplied via `\| descriptor` form. |
 
 ### Examples
@@ -94,9 +96,10 @@ inputs at each position...
 Bold-inline entry:
 
 ```markdown
+
 **[OpenAI](https://openai.com/about/).** The most-recognized name in commercial
 AI, creator of the GPT family, the o-series of reasoning models, ChatGPT, Sora,
-and the relaunched Codex agentic coding product. <!-- index: OpenAI -->
+and the relaunched Codex agentic coding product <!-- index: OpenAI -->
 ```
 
 Inline sub-concept:
@@ -126,7 +129,7 @@ frequent character pairs into single tokens. -->, WordPiece, or SentencePiece...
 4. For each marker, captures:
    - **Term**: text before `|` in the marker payload.
    - **Descriptor**: per the source-of-truth table above.
-   - **Anchor**: nearest H3 heading above the marker → GitHub-style slug (lowercase, hyphens, strip punctuation).
+   - **Anchor**: nearest H2 or H3 heading above the marker → GitHub-style slug (lowercase, hyphens, strip punctuation). H1 (the file title) is not an anchor target.
    - **Source file**: which of the three docs the marker was in.
 5. Sorts case-insensitive by term.
 6. Emits `index.md` grouped by first letter (H2 sections).
@@ -135,7 +138,7 @@ frequent character pairs into single tokens. -->, WordPiece, or SentencePiece...
 
 Resolution: **inline sub-concept entries link to the parent H3** containing the marker. No injected `<a id>` tags. Trade-off: clicking an inline sub-concept's index entry lands at the parent term, not the exact mention. Accepted for v1 simplicity.
 
-For bold-inline entries in `companies.md` and `whoswho.md` (no H3 wrapping each entry), the file uses one H3 per cluster (e.g., `### Frontier Labs`, `### Consumer AI Products`, `### Enterprise / Developer AI Products` in companies; analogous clusters in whoswho). Bold-inline entries within those clusters link to the cluster H3 — same trade-off as inline sub-concepts. If precise anchors become important later, add explicit `<a id="...">` tags inline; out of scope for v1.
+For bold-inline entries in `companies.md` and `whoswho.md` (no H3 wrapping each entry), the file uses one H2 per cluster (e.g., `## Frontier Labs`, `## Consumer AI Products`, `## Enterprise / Developer AI Products` in companies; `## Founders & Lab Leadership`, `## Notable Researchers and Engineers in Current Discourse`, `## Commentators and Critics` in whoswho). Bold-inline entries within those clusters link to the cluster H2 — same trade-off as inline sub-concepts. The generator's "nearest H2 or H3 above the marker" rule covers both this case and Frameworks subsections in `glossary.md` (which use H3 cluster headings). If precise anchors become important later, add explicit `<a id="...">` tags inline; out of scope for v1.
 
 ### Tooling
 
@@ -177,16 +180,9 @@ Scope expansion vs. original spec text: 37 Frameworks bold-inline entries in `gl
 
 Outcome: `whoswho.md` populated with 31 entries across the three proposed sections (Founders & Lab Leadership: 12; Notable Researchers and Engineers in Current Discourse: 11; Commentators and Critics: 8). Every entry carries a `<!-- index: Name -->` marker and follows the bold-inline format established in `companies.md`. Section structure used the proposed three-way split as-is; no swaps from the planned roster.
 
-### Phase 3 — Build index generator + `index.md`
+### Phase 3 — Build index generator + `index.md` — **DONE (2026-05-26)**
 
-- Add `package.json` with dev dependencies.
-- Add `.gitignore` entry for `node_modules/`.
-- Implement `scripts/build-index.mjs`.
-- Add `npm run build-index` script.
-- Run the generator. Commit the output `index.md`.
-- Update `README.md` with a "Regenerating the index" section.
-
-Exit criteria: `npm run build-index` produces a valid `index.md` from the three content docs.
+Outcome: `scripts/build-index.mjs` (Node 22+ ESM, dependencies `unified`, `remark-parse`, `mdast-util-to-string`) produces `index.md` from 242 markers across the three content docs (163 in `glossary.md`, 48 in `companies.md`, 31 in `whoswho.md`). `npm run build-index` is the regen command. Output is 242 entries grouped into 26 letter sections (A–Z), with 2 duplicate-term warnings handled by appending `(filename)` to second-and-later occurrences (`Hugging Face`, `LangChain` — each appears once in `glossary.md` and once in `companies.md`). Slug rules match GitHub's anchor algorithm (no hyphen collapse). Test fixture and assertions live in `scripts/test-build-index.mjs` and `scripts/__fixtures__/`. README updated with the regen workflow.
 
 ### Phase 4 — Author cheatsheet.md
 

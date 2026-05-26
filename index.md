@@ -5,6 +5,7 @@ Alphabetical cross-reference of all indexed terms across `glossary.md`, `compani
 ## A
 
 - **Activation Function** — The activation function is the non-linearity applied to each unit's weighted sum. → [glossary.md](glossary.md#activation-function)
+- **Agentic RAG** — A pattern in which retrieval is driven by an agent loop rather than a single retrieve-then-generate pass. → [glossary.md](glossary.md#agentic-rag)
 - **Agentic Workflow** — A series of connected steps dynamically executed by an agent (or series of agents) to achieve a specific task or goal. → [glossary.md](glossary.md#agentic-workflow)
 - **AI Agent** — A system or program that autonomously performs tasks on behalf of a user or another system by designing its workflow and using available tools. → [glossary.md](glossary.md#ai-agent)
 - **AI Fabric (InfiniBand, RoCE, Ultra Ethernet)** — The east-west network connecting GPU nodes inside a training cluster. → [glossary.md](glossary.md#ai-fabric-infiniband-roce-ultra-ethernet)
@@ -35,16 +36,19 @@ Alphabetical cross-reference of all indexed terms across `glossary.md`, `compani
 - **Behind-the-Meter (BTM) Power** — On-site or co-located generation connected directly to a datacenter load without flowing through the public utility grid. → [glossary.md](glossary.md#behind-the-meter-btm-power)
 - **Bias** — A model's tendency to produce outputs that systematically favor or disfavor certain groups, outputs, or framings. → [glossary.md](glossary.md#bias)
 - **Bias-Variance Tradeoff** — A decomposition of expected generalization error into three additive components: bias from oversimplified modeling assumptions that prevent capturing the true signal, variance from sensitivity to fluc... → [glossary.md](glossary.md#bias-variance-tradeoff)
+- **BM25** — A classical lexical retrieval algorithm (Best Matching 25, Robertson and Spärck Jones, 1994) that scores documents by term frequency and inverse document frequency with length normalization. → [glossary.md](glossary.md#bm25)
 - **Bolt.new** — StackBlitz's browser-based AI app builder. → [companies.md](companies.md#enterprise--developer-ai-products)
 - **Boris Cherny** — Engineer at Anthropic and creator of Claude Code, Anthropic's terminal-native coding agent. → [whoswho.md](whoswho.md#notable-researchers-and-engineers-in-current-discourse)
 - **Braintrust** — A commercial evaluation and observability platform for shipping reliable LLM applications, with a focus on offline evaluations, datasets, and continuous improvement → [glossary.md](glossary.md#observability-and-evaluation)
 
 ## C
 
+- **Cache-Augmented Generation (CAG)** — An alternative to RAG in which a fixed knowledge corpus is preloaded into the model's context, often as a precomputed KV-cache state, so no retrieval step runs at query time. → [glossary.md](glossary.md#cache-augmented-generation-cag)
 - **Cerebras WSE (Wafer-Scale Engine)** — A processor that occupies an entire silicon wafer rather than a single die cut from it. → [glossary.md](glossary.md#cerebras-wse-wafer-scale-engine)
 - **Chain-of-Thought (CoT) Prompting** — A prompt engineering technique that instructs LLMs to show their reasoning by generating intermediate steps before delivering final answers. → [glossary.md](glossary.md#chain-of-thought-cot-prompting)
 - **Character.AI** — Consumer AI-companion product centered on user-created chat personas, one of the largest consumer AI apps by session length. → [companies.md](companies.md#consumer-ai-products)
 - **ChatGPT** — OpenAI's flagship consumer product, launched November 2022. → [companies.md](companies.md#consumer-ai-products)
+- **Chunking** — The preprocessing step in a RAG pipeline that splits source documents into smaller passages suitable for embedding and retrieval. → [glossary.md](glossary.md#chunking)
 - **Claude** — Anthropic's consumer and team product at claude.ai plus desktop and mobile apps. → [companies.md](companies.md#consumer-ai-products)
 - **Claude Code** — Anthropic's terminal-native coding agent and SDK, with IDE integrations for VS Code and JetBrains. → [companies.md](companies.md#enterprise--developer-ai-products)
 - **Clay** — AI-native GTM and sales-prospecting platform. → [companies.md](companies.md#enterprise--developer-ai-products)
@@ -130,6 +134,7 @@ Alphabetical cross-reference of all indexed terms across `glossary.md`, `compani
 - **Hugging Face** — The central community platform and company for open machine learning, best known for the Hugging Face Hub, which hosts more than a million open models, hundreds of thousands of datasets, and interacti... → [glossary.md](glossary.md#developer-platforms-and-model-hosts)
 - **Hugging Face (companies.md)** — The dominant open-source hub for AI models, datasets, and Spaces (hosted demos). → [companies.md](companies.md#enterprise--developer-ai-products)
 - **Hugging Face Text Generation Inference (TGI)** — Hugging Face's open-source serving runtime for LLMs. → [glossary.md](glossary.md#inference-serving-and-runtime)
+- **Hybrid Search** — A retrieval pattern that combines lexical search (typically BM25) and dense vector search, then fuses the two ranked lists, most often via Reciprocal Rank Fusion. → [glossary.md](glossary.md#hybrid-search)
 - **Hyperparameter** — A configuration value set before training begins, rather than learned by the optimizer during training. → [glossary.md](glossary.md#hyperparameter)
 - **Hyperscaler** — The global cloud providers (AWS, Microsoft Azure, and Google Cloud Platform) that deliver global scale and integrated services across compute, storage, and networking for many workloads. → [glossary.md](glossary.md#hyperscaler)
 - **Hyperscaler Custom Silicon** — In-house AI accelerators built by hyperscalers and large model labs to reduce dependence on NVIDIA's pricing, supply constraints, and product roadmap. → [glossary.md](glossary.md#hyperscaler-custom-silicon)
@@ -226,6 +231,7 @@ Alphabetical cross-reference of all indexed terms across `glossary.md`, `compani
 - **Pre-training** — The initial training phase where a foundation model processes large volumes of data to learn the structure and patterns that connect meaning across domains. → [glossary.md](glossary.md#pre-training)
 - **Principal Component Analysis (PCA)** — A linear dimensionality-reduction technique that finds the orthogonal axes along which the data has maximum variance and projects the data onto the top K of them, compressing many correlated features ... → [glossary.md](glossary.md#principal-component-analysis-pca)
 - **Prompt** — A structured input designed to instruct, direct, or constrain an LLM's response. → [glossary.md](glossary.md#prompt)
+- **Prompt Caching** — A production-API feature that caches transformer KV-cache state for a prompt prefix so that subsequent requests sharing that prefix skip the prefill computation and are billed at a steep discount. → [glossary.md](glossary.md#prompt-caching)
 - **Prompt Engineering** — The practice of designing and refining input instructions given to a generative AI model to produce more accurate, relevant, or useful outputs. → [glossary.md](glossary.md#prompt-engineering)
 - **Prompt Injection** — An attack on the surrounding application, where untrusted content (a web page being summarized, a document being analyzed, an email being processed) carries instructions that the model follows as if t... → [glossary.md](glossary.md#prompt-injection)
 - **Pruning** — A model compression technique that reduces size or complexity by removing unnecessary or redundant parameters. → [glossary.md](glossary.md#pruning)
@@ -248,6 +254,7 @@ Alphabetical cross-reference of all indexed terms across `glossary.md`, `compani
 - **Reinforcement Learning from Human Feedback (RLHF)** — A machine learning technique that uses human feedback to optimize models to align with human preferences. → [glossary.md](glossary.md#reinforcement-learning-from-human-feedback-rlhf)
 - **Replicate** — A commercial cloud platform for running open-source and custom ML models through a simple HTTP API, with pay-per-second GPU pricing and no infrastructure to manage. → [glossary.md](glossary.md#developer-platforms-and-model-hosts)
 - **Replit Agent** — Replit's in-browser autonomous coding agent. → [companies.md](companies.md#enterprise--developer-ai-products)
+- **Reranking** — A second-pass scoring step that re-orders a small candidate set returned by initial retrieval using a more expensive model, typically a cross-encoder that scores each (query, document) pair jointly ra... → [glossary.md](glossary.md#reranking)
 - **Residual Connection (Skip Connection)** — A residual connection adds a layer's input directly to its output – y = f(x) + x – so the layer only has to learn the difference from the identity rather than the full transformation. → [glossary.md](glossary.md#residual-connection-skip-connection)
 - **Retrieval-Augmented Generation (RAG)** — An architecture for optimizing LLM performance by connecting the model with external knowledge bases, allowing it to reference authoritative information outside its training data before generating a r... → [glossary.md](glossary.md#retrieval-augmented-generation-rag)
 - **Runway** — AI video generation pioneer, founded 2018. → [companies.md](companies.md#consumer-ai-products)

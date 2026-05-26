@@ -172,6 +172,42 @@ A search technique that uses the intent and contextual meaning behind a query ra
 - ["How do vector embeddings work in semantic search?"](https://milvus.io/ai-quick-reference/how-do-vector-embeddings-work-in-semantic-search) (Milvus)
 - ["Vector Databases and Embeddings"](https://medium.com/data-science-collective/vector-databases-and-embeddings-the-foundation-of-semantic-search-d7db677af9ae) (Medium)
 
+### BM25
+<!-- index: BM25 -->
+
+A classical lexical retrieval algorithm (Best Matching 25, Robertson and Spärck Jones, 1994) that scores documents by term frequency and inverse document frequency with length normalization. BM25 remains the keyword half of modern hybrid search pipelines because it handles rare terms, exact identifiers (product SKUs, error codes, names), and out-of-distribution vocabulary that dense embeddings miss.
+
+**Sources:**
+- ["Okapi BM25"](https://en.wikipedia.org/wiki/Okapi_BM25) (Wikipedia)
+- ["The BM25 Algorithm and its Variables"](https://www.elastic.co/blog/practical-bm25-part-2-the-bm25-algorithm-and-its-variables) (Elastic)
+
+### Chunking
+<!-- index: Chunking -->
+
+The preprocessing step in a RAG pipeline that splits source documents into smaller passages suitable for embedding and retrieval. Chunk size and overlap are the primary tuning knobs: chunks too small lose surrounding context, chunks too large dilute embedding precision and waste context-window tokens. Production systems typically use semantic or structure-aware splits that respect headers, tables, and code blocks with roughly 10–25% overlap, and may attach parent-document IDs so a small retrieved chunk can be expanded back to its surrounding section at generation time.
+
+**Sources:**
+- ["Chunking Strategies for LLM Applications"](https://www.pinecone.io/learn/chunking-strategies/) (Pinecone)
+- ["Building Production RAG: Architecture, Chunking, Evaluation & Monitoring"](https://blog.premai.io/building-production-rag-architecture-chunking-evaluation-monitoring-2026-guide/) (Prem AI)
+
+### Hybrid Search
+<!-- index: Hybrid Search -->
+
+A retrieval pattern that combines lexical search (typically BM25) and dense vector search, then fuses the two ranked lists, most often via Reciprocal Rank Fusion. Hybrid search outperforms either method alone because dense retrieval captures paraphrases and intent while lexical retrieval anchors exact terms, identifiers, and acronyms. It is the de facto default for production RAG and is supported natively by every major vector database.
+
+**Sources:**
+- ["Hybrid Search Explained"](https://weaviate.io/blog/hybrid-search-explained) (Weaviate)
+- ["Hybrid query scoring with Reciprocal Rank Fusion"](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) (Microsoft Learn)
+
+### Reranking
+<!-- index: Reranking -->
+
+A second-pass scoring step that re-orders a small candidate set returned by initial retrieval using a more expensive model, typically a cross-encoder that scores each (query, document) pair jointly rather than relying on pre-computed embeddings. Reranking is widely cited as the single highest-ROI addition to a baseline RAG pipeline, often improving precision by 10–30% at a cost of roughly 50–100 ms per query. It is run on a small top-N (e.g., 50–100) candidate set because applying a cross-encoder to the full index is prohibitively expensive.
+
+**Sources:**
+- ["Rerank"](https://docs.cohere.com/docs/rerank-overview) (Cohere)
+- ["Advanced RAG Techniques for High-Performance LLM Applications"](https://neo4j.com/blog/genai/advanced-rag-techniques/) (Neo4j)
+
 ## Learning Paradigms
 
 ### Reinforcement Learning (RL)
@@ -710,6 +746,15 @@ A memory structure in transformer inference that stores intermediate key and val
 **Sources:**
 - [arXiv 2504.06319](https://arxiv.org/abs/2504.06319)
 
+### Prompt Caching
+<!-- index: Prompt Caching -->
+
+A production-API feature that caches transformer KV-cache state for a prompt prefix so that subsequent requests sharing that prefix skip the prefill computation and are billed at a steep discount. Anthropic's Claude API marks cacheable blocks with `cache_control: { type: "ephemeral" }` and prices cache reads at roughly 10% of base input tokens, with a default 5-minute TTL and an optional 1-hour TTL at higher write cost. AWS Bedrock, OpenAI, and Google offer comparable features. Prompt caching is the mechanism that makes Cache-Augmented Generation, long system prompts, and few-shot prefixes economically viable at scale.
+
+**Sources:**
+- ["Prompt caching"](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) (Claude API Docs)
+- ["Prompt caching for faster model inference"](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html) (Amazon Bedrock)
+
 ### Latency
 <!-- index: Latency -->
 
@@ -805,6 +850,26 @@ An architecture for optimizing LLM performance by connecting the model with exte
 **Sources:**
 - ["What is RAG?"](https://www.ibm.com/think/topics/retrieval-augmented-generation) (IBM)
 - ["What is RAG?"](https://aws.amazon.com/what-is/retrieval-augmented-generation/) (AWS)
+
+### Cache-Augmented Generation (CAG)
+<!-- index: Cache-Augmented Generation (CAG) -->
+
+An alternative to RAG in which a fixed knowledge corpus is preloaded into the model's context, often as a precomputed KV-cache state, so no retrieval step runs at query time. The term was introduced by Chan, Chen, Cheng, and Huang in their 2024 paper "Don't Do RAG: When Cache-Augmented Generation Is All You Need for Knowledge Tasks." CAG trades RAG's dynamic retrieval pipeline (vector store, retriever, reranker) for a simpler architecture that exploits modern long-context windows and prompt-cache features in production LLM APIs. It works well when the knowledge base is small, static, and fits in context, and degrades when the corpus is large or updated frequently.
+
+**Sources:**
+- ["Don't Do RAG: When Cache-Augmented Generation Is All You Need for Knowledge Tasks"](https://arxiv.org/abs/2412.15605) (Chan et al., 2024)
+- ["Optimizing LLMs with cache augmented generation"](https://developer.ibm.com/articles/awb-llms-cache-augmented-generation/) (IBM)
+
+> **Mix-up: RAG vs. CAG vs. prompt caching** These three are often conflated in vendor blog posts but operate at different layers. RAG is an *application architecture* that fetches relevant documents per query from an external store. CAG is an *application architecture* that skips retrieval and preloads the whole corpus into the model's context. Prompt caching is a *platform feature* offered by LLM APIs that caches transformer KV state across requests so a repeated prompt prefix is not re-billed at full input cost. RAG and CAG are mutually exclusive design choices, while prompt caching is orthogonal and typically makes CAG economical in production. Treating them as a single decision produces bad procurement criteria like "do we use RAG or caching?" when the real questions are "is our corpus static and small enough to fit in context?" (RAG vs. CAG) and separately "are we paying full input price for repeated prefixes?" (whether to enable prompt caching).
+
+### Agentic RAG
+<!-- index: Agentic RAG -->
+
+A pattern in which retrieval is driven by an agent loop rather than a single retrieve-then-generate pass. The agent can reformulate the query, decompose multi-hop questions, issue follow-up retrievals based on intermediate results, call external tools, and decide when it has enough context to answer. Compared to classical RAG, agentic RAG handles ambiguous or multi-step queries better at the cost of higher latency and token spend, and it shifts evaluation focus from retrieval precision to whole-trajectory correctness.
+
+**Sources:**
+- ["What is Agentic RAG?"](https://weaviate.io/blog/what-is-agentic-rag) (Weaviate)
+- ["Advanced RAG Techniques for High-Performance LLM Applications"](https://neo4j.com/blog/genai/advanced-rag-techniques/) (Neo4j)
 
 ### Memory (Conversational)
 <!-- index: Memory (Conversational) -->

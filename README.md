@@ -7,8 +7,24 @@ A working glossary of GenAI terminology, concepts, and jargon.
 - [`glossary.md`](./glossary.md) — Terms, jargon, and concepts.
 - [`companies.md`](./companies.md) — AI labs and the products they ship.
 - [`whoswho.md`](./whoswho.md) — AI-insider figures whose names get name-dropped in industry discussion.
+- [`index.md`](./index.md) — Alphabetical cross-reference of every indexed term (auto-generated).
 
-*Coming in later phases: `cheatsheet.md` (terse one-liners for the most-common terms) and `index.md` (auto-generated alphabetical cross-reference).*
+*Coming in a later phase: `cheatsheet.md` (terse one-liners for the most-common terms).*
+
+## Regenerating the index
+
+`index.md` is generated from `<!-- index: ... -->` markers in `glossary.md`,
+`companies.md`, and `whoswho.md`. After editing any of those files,
+regenerate and commit:
+
+```
+npm install      # first time only
+npm run build-index
+```
+
+The generator (`scripts/build-index.mjs`) requires Node 22 or later. It
+warns on duplicate terms (the same term appearing in more than one file)
+and exits non-zero on malformed markers.
 
 ## Attribution
 

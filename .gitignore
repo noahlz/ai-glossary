@@ -3,3 +3,6 @@
 .claude/worktrees
 
 scratch/
+
+node_modules/
+index.md.tmp

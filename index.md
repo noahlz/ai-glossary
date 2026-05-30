@@ -43,6 +43,7 @@ Alphabetical cross-reference of all indexed terms across `glossary.md`, `compani
 
 ## C
 
+- **C2PA / Content Credentials** — An open standard from the Coalition for Content Provenance and Authenticity (C2PA), founded in 2021 by Adobe, Microsoft, Intel, Arm, BBC, and Truepic, for embedding a cryptographically signed manifest... → [glossary.md](glossary.md#c2pa--content-credentials)
 - **Cache-Augmented Generation (CAG)** — An alternative to RAG in which a fixed knowledge corpus is preloaded into the model's context, often as a precomputed KV-cache state, so no retrieval step runs at query time. → [glossary.md](glossary.md#cache-augmented-generation-cag)
 - **Cerebras WSE (Wafer-Scale Engine)** — A processor that occupies an entire silicon wafer rather than a single die cut from it. → [glossary.md](glossary.md#cerebras-wse-wafer-scale-engine)
 - **Chain-of-Thought (CoT) Prompting** — A prompt engineering technique that instructs LLMs to show their reasoning by generating intermediate steps before delivering final answers. → [glossary.md](glossary.md#chain-of-thought-cot-prompting)
@@ -64,7 +65,9 @@ Alphabetical cross-reference of all indexed terms across `glossary.md`, `compani
 
 - **Daniela Amodei** — Co-founder and president of Anthropic, running operations, policy, and go-to-market while her brother Dario serves as CEO. → [whoswho.md](whoswho.md#founders--lab-leadership)
 - **Dario Amodei** — Co-founder and CEO of Anthropic, previously VP of Research at OpenAI before leaving in 2021 to start Anthropic with his sister Daniela. → [whoswho.md](whoswho.md#founders--lab-leadership)
+- **Data Lineage** — The recorded flow of data through transformations across systems: which source tables fed which derived tables, which jobs ran them, which columns were dropped or renamed, and which downstream artifac... → [glossary.md](glossary.md#data-lineage)
 - **Databricks Mosaic AI** — Databricks' suite for building, deploying, evaluating, and governing AI agent systems and ML models on the Databricks Data Intelligence Platform. → [glossary.md](glossary.md#cloud-ai-platforms)
+- **Datasheet for Datasets** — A documentation template proposed by Gebru et al. → [glossary.md](glossary.md#datasheet-for-datasets)
 - **Decision Tree and Random Forest** — A decision tree recursively partitions the feature space by selecting, at each node, the feature and threshold that best separate the target variable according to a criterion such as Gini impurity or ... → [glossary.md](glossary.md#decision-tree-and-random-forest)
 - **Decoder-Only Architecture** — The architecture used by nearly all autoregressive LLMs, composed of transformer blocks containing masked self-attention and feed-forward sub-layers. → [glossary.md](glossary.md#decoder-only-architecture)
 - **Deep Learning** — Deep learning is the subset of machine learning that uses neural networks with many hidden layers, allowing the model to learn a hierarchy of features – edges to textures to object parts in vision, ch... → [glossary.md](glossary.md#deep-learning)
@@ -193,6 +196,7 @@ Alphabetical cross-reference of all indexed terms across `glossary.md`, `compani
 - **Mira Murati** — Founder of Thinking Machines Lab (launched February 2025) and former CTO of OpenAI, where she briefly served as interim CEO during the November 2023 board crisis. → [whoswho.md](whoswho.md#founders--lab-leadership)
 - **Mistral AI** — French AI lab founded 2023. → [companies.md](companies.md#frontier-labs)
 - **Mixture of Experts (MoE)** — An architectural pattern for neural networks that splits the computation of a layer or operation into multiple "expert" subnetworks. → [glossary.md](glossary.md#mixture-of-experts-moe)
+- **Model Card** — A short structured document, proposed by Mitchell et al. → [glossary.md](glossary.md#model-card)
 - **Model Context Protocol (MCP)** — An open standard developed by Anthropic and released in November 2024 that provides a universal method for connecting AI assistants to external data sources and systems. → [glossary.md](glossary.md#model-context-protocol-mcp)
 - **Multimodal Model** — A foundation model that combines language and vision (or other modalities) so it can process and connect multiple data types such as text, images, audio, and video. → [glossary.md](glossary.md#multimodal-model)
 - **Mustafa Suleyman** — CEO of Microsoft AI since March 2024, hired alongside most of the Inflection AI team in Microsoft's ~$650M licensing arrangement. → [whoswho.md](whoswho.md#founders--lab-leadership)
@@ -234,6 +238,7 @@ Alphabetical cross-reference of all indexed terms across `glossary.md`, `compani
 - **Prompt Caching** — A production-API feature that caches transformer KV-cache state for a prompt prefix so that subsequent requests sharing that prefix skip the prefill computation and are billed at a steep discount. → [glossary.md](glossary.md#prompt-caching)
 - **Prompt Engineering** — The practice of designing and refining input instructions given to a generative AI model to produce more accurate, relevant, or useful outputs. → [glossary.md](glossary.md#prompt-engineering)
 - **Prompt Injection** — An attack on the surrounding application, where untrusted content (a web page being summarized, a document being analyzed, an email being processed) carries instructions that the model follows as if t... → [glossary.md](glossary.md#prompt-injection)
+- **Provenance** — A claim about origin – who created a piece of data or content, when, with what tools, and through which subsequent transformations – that travels with the artifact so a downstream consumer can verify ... → [glossary.md](glossary.md#provenance)
 - **Pruning** — A model compression technique that reduces size or complexity by removing unnecessary or redundant parameters. → [glossary.md](glossary.md#pruning)
 - **PUE (Power Usage Effectiveness)** — Total facility power divided by IT load power – the industry's standard datacenter efficiency metric since The Green Grid formalized it in 2007 (later codified as ISO/IEC 30134-2). → [glossary.md](glossary.md#pue-power-usage-effectiveness)
 - **Pydantic AI** — A type-safe Python agent framework built by the team behind Pydantic, the validation library that underpins the OpenAI, Anthropic, Google, and LangChain SDKs. → [glossary.md](glossary.md#orchestration-frameworks)
@@ -281,6 +286,7 @@ Alphabetical cross-reference of all indexed terms across `glossary.md`, `compani
 - **Supervised Fine-Tuning (SFT)** — A training stage where the model is fine-tuned on a small dataset of high-quality human-written answers to align its outputs with those answers. → [glossary.md](glossary.md#supervised-fine-tuning-sft)
 - **Supervised Learning** — A learning paradigm in which a model is trained on labeled input-output pairs and learns to predict the output for new inputs. → [glossary.md](glossary.md#supervised-learning)
 - **Synthesia** — Enterprise AI avatar video platform, founded 2017. → [companies.md](companies.md#enterprise--developer-ai-products)
+- **SynthID** — Google DeepMind's production watermarking system, covering text (SynthID-Text), image (SynthID-Image, used in Imagen and applied to Gemini's image outputs), audio (SynthID-Audio in Lyria), and video (... → [glossary.md](glossary.md#synthid)
 - **System Prompt** — A category of instructions that frame the model's role and behavior (for example, "you are a helpful assistant"), distinct from the user's specific task input. → [glossary.md](glossary.md#system-prompt)
 
 ## T
@@ -314,6 +320,7 @@ Alphabetical cross-reference of all indexed terms across `glossary.md`, `compani
 
 ## W
 
+- **Watermarking** — Embedding a hidden, machine-detectable signal in an AI-generated output – pixel-level perturbations in an image, a phase shift in audio, or a biased token-sampling pattern in text – so that a verifier... → [glossary.md](glossary.md#watermarking)
 - **Weights & Biases Weave** — The LLM-focused tracing and evaluation product from Weights & Biases. → [glossary.md](glossary.md#observability-and-evaluation)
 
 ## X

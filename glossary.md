@@ -914,6 +914,82 @@ A model's tendency to produce outputs that systematically favor or disfavor cert
 > **Sources:**
 > - ["Towards a Standard for Identifying and Managing Bias in Artificial Intelligence"](https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence) (NIST SP 1270)
 
+### Provenance
+<!-- index: Provenance -->
+
+A claim about origin – who created a piece of data or content, when, with what tools, and through which subsequent transformations – that travels with the artifact so a downstream consumer can verify it without trusting the intermediate parties. In AI the term splits cleanly along two axes. Data provenance covers the training side: what corpus a model was trained on, whether the data was scraped or licensed, and whether consent or copyright constraints apply. Content provenance covers the output side: whether a given image, audio clip, video, or block of text was generated or edited by an AI system. Both have moved from research concerns to compliance ones with the EU AI Act's Article 50 transparency obligations becoming enforceable on 2 August 2026, which requires machine-readable disclosure of AI-generated content. The two production paths the regulation accepts are C2PA Content Credentials and Watermarking, both covered below.
+
+**Sources:**
+- ["PROV-Overview"](https://www.w3.org/TR/prov-overview/) (W3C, 2013)
+- ["Article 50: Transparency Obligations for Providers and Deployers of Certain AI Systems"](https://artificialintelligenceact.eu/article/50/) (EU Artificial Intelligence Act)
+- ["What Is Digital Provenance? Definition and Standards"](https://truescreen.io/articles/digital-provenance/) (Truescreen)
+
+> **Mix-up: Provenance vs. lineage** Provenance answers "where did this come from and can I trust it?" Lineage answers "how did it get here?" A model card listing the datasets used to train a model is provenance work. A diagram showing how a row in a feature store was joined, filtered, and aggregated from three upstream tables is lineage work. The two are routinely conflated because vendors selling "data observability" products bundle them, but the audit obligations differ. Regulators ask for provenance evidence (consent, licensing, origin), while reliability teams ask for lineage evidence (impact analysis, root cause).
+>
+> **Sources:**
+> - ["Data Lineage vs Data Provenance"](https://atlan.com/data-lineage-vs-data-provenance/) (Atlan)
+
+### Data Lineage
+<!-- index: Data Lineage -->
+
+The recorded flow of data through transformations across systems: which source tables fed which derived tables, which jobs ran them, which columns were dropped or renamed, and which downstream artifacts depend on the result. Lineage is a reliability and impact-analysis tool. When an upstream column changes type, lineage answers "what breaks." In ML pipelines lineage extends from raw ingest through feature engineering to the training run and the deployed model artifact, and standards like OpenLineage define a vendor-neutral event schema that tools such as Airflow, dbt, Spark, and Flink emit so a single graph can be assembled across a heterogeneous stack. Lineage is necessary but not sufficient for Provenance. It tells you the path data took, but not whether the original source was legitimate.
+
+**Sources:**
+- ["OpenLineage Specification"](https://openlineage.io/docs/spec/object-model) (OpenLineage / LF AI & Data)
+- ["What is Data Lineage?"](https://www.ibm.com/think/topics/data-lineage) (IBM)
+
+### C2PA / Content Credentials
+<!-- index: C2PA / Content Credentials -->
+
+An open standard from the Coalition for Content Provenance and Authenticity (C2PA), founded in 2021 by Adobe, Microsoft, Intel, Arm, BBC, and Truepic, for embedding a cryptographically signed manifest – called a Content Credential – into a media file. The manifest records the capture device or generating model, the tools used, whether the content was AI-generated, and every meaningful edit, with each assertion signed by the actor that made it. Verification is third-party: a viewer fetches the public key, validates the signature chain, and renders a tamper-evident history without trusting the platform serving the file. Adoption shifted from optional to expected over 2025–2026. Pixel 10 and Galaxy S25 ship C2PA signing in the camera app, LinkedIn and TikTok display a verification icon, and OpenAI attaches Content Credentials to supported generated media. C2PA is one of the two implementation paths the EU AI Act Article 50 machine-readable disclosure rule accepts, the other being Watermarking.
+
+**Sources:**
+- ["C2PA Technical Specifications"](https://c2pa.org/specifications/specifications/2.1/index.html) (C2PA)
+- ["Content Authenticity Initiative"](https://contentauthenticity.org/) (Adobe / CAI)
+- ["C2PA Adoption Status 2026"](https://www.eyesift.com/faq/c2pa-content-credentials-2026-cryptographic-provenance-adoption/) (Eyesift)
+
+> **Mix-up: Visible labels vs. watermarks vs. C2PA manifests** Press coverage uses "watermark" to mean all three, but they are different mechanisms with different failure modes. A visible label is a sticker rendered into the pixels or the UI ("Made with AI") and is trivially cropped or removed. A watermark is a statistical or perceptual perturbation embedded in the signal itself, surviving format conversions but degrading under heavy editing and rewriting. A C2PA manifest is signed metadata attached to the file, which survives intact until someone re-encodes without preserving it, at which point the signature is gone entirely – not weakened. The three sit at different points on the robustness-vs-verifiability curve, and a serious compliance posture uses more than one.
+>
+> **Sources:**
+> - ["Draft guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of the AI Act"](https://digital-strategy.ec.europa.eu/en/library/draft-guidelines-implementation-transparency-obligations-certain-ai-systems-under-article-50-ai-act) (European Commission)
+
+### Watermarking
+<!-- index: Watermarking -->
+
+Embedding a hidden, machine-detectable signal in an AI-generated output – pixel-level perturbations in an image, a phase shift in audio, or a biased token-sampling pattern in text – so that a verifier holding the right key can later test whether a given artifact came from a particular model, without the signal being visible to humans. For text the canonical approach is the green-list scheme of Kirchenbauer et al. (2023), where the model softly increases the probability of tokens in a pseudo-random "green" subset seeded from prior tokens, and the detector measures green-token overrepresentation against a null hypothesis. For images and audio the perturbations are usually in a learned latent space and tuned to survive common transformations. The two open questions are robustness (translation, paraphrase, heavy edits, and intentional adversarial scrubbing degrade detection) and key management (publishing the detector publicly is what makes the watermark useful for third-party verification, but also what makes it attackable). See the SynthID entry below for Google DeepMind's production implementation.
+
+**Sources:**
+- ["A Watermark for Large Language Models"](https://arxiv.org/abs/2301.10226) (Kirchenbauer et al., 2023)
+- ["Reducing Risks Posed by Synthetic Content"](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf) (NIST AI 100-4, 2024)
+
+### SynthID
+<!-- index: SynthID -->
+
+Google DeepMind's production watermarking system, covering text (SynthID-Text), image (SynthID-Image, used in Imagen and applied to Gemini's image outputs), audio (SynthID-Audio in Lyria), and video (SynthID-Video in Veo). For text it modifies the sampling distribution of a generating model so a downstream detector can score a passage as watermarked or not, with a published *Nature* paper reporting that watermarked Gemini responses were indistinguishable from unwatermarked ones across roughly 20 million user-rated conversations. SynthID-Text was open-sourced in October 2024 and the detector entered broader public verification in May 2026, the moment the system shifted from "Google claims" to "third parties can verify." Limitations carry over from the underlying Watermarking literature – paraphrase, translation, and short factual answers degrade detection – which is why Google pairs SynthID with C2PA Content Credentials on image and video outputs rather than relying on watermarking alone.
+
+**Sources:**
+- ["Scalable watermarking for identifying large language model outputs"](https://www.nature.com/articles/s41586-024-08025-4) (Dathathri et al., Nature, 2024)
+- ["SynthID"](https://deepmind.google/models/synthid/) (Google DeepMind)
+- ["Google DeepMind is making its AI text watermark open source"](https://www.technologyreview.com/2024/10/23/1106105/google-deepmind-is-making-its-ai-text-watermark-open-source/) (MIT Technology Review)
+
+### Model Card
+<!-- index: Model Card -->
+
+A short structured document, proposed by Mitchell et al. at the 2019 FAT* conference, that ships alongside a trained model and discloses its intended use, training data summary, evaluation results disaggregated across demographic and intersectional groups, known limitations, ethical considerations, and out-of-scope uses. The format was deliberately modeled on hardware datasheets, a one-stop reference for the engineer integrating the component. Adoption is now near-universal at the artifact level: every Hugging Face model has a `README.md` that doubles as a model card, frontier labs publish multi-page cards for each new release (Llama, Claude, Gemini, GPT-class models), and the EU AI Act treats model cards as part of the technical documentation that providers of general-purpose AI models must maintain. Quality varies widely. Many cards omit the disaggregated evaluation results that were the original point, so the existence of a card is weaker evidence of due diligence than its specific contents.
+
+**Sources:**
+- ["Model Cards for Model Reporting"](https://arxiv.org/abs/1810.03993) (Mitchell et al., FAT* 2019)
+- ["Model Cards"](https://huggingface.co/docs/hub/model-cards) (Hugging Face)
+
+### Datasheet for Datasets
+<!-- index: Datasheet for Datasets -->
+
+A documentation template proposed by Gebru et al. (CACM 2021), the dataset-side counterpart to a Model Card, that records why a dataset was created, how it was collected, who or what it represents, what preprocessing was applied, which uses it was designed to support, and which uses the creators consider inappropriate. The motivating observation was that ML datasets had been treated as commodity inputs while hardware components shipped with rigorous datasheets, and that this asymmetry was producing models trained on data the model builders did not understand. Adoption has been uneven. Hugging Face supports Dataset Cards modeled on the template, and the EU AI Act's general-purpose AI obligations require training-data summaries that draw on the same fields, but voluntary academic adoption remains lower than for Model Cards.
+
+**Sources:**
+- ["Datasheets for Datasets"](https://arxiv.org/abs/1803.09010) (Gebru et al., CACM 2021)
+- ["Dataset Cards"](https://huggingface.co/docs/hub/datasets-cards) (Hugging Face)
+
 ## Architecture Variants
 
 ### Mixture of Experts (MoE)

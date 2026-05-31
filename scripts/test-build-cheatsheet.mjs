@@ -1,8 +1,8 @@
 /**
- * test-build-index.mjs
+ * test-build-cheatsheet.mjs
  *
- * Fixture-driven tests for build-index.mjs using Node's built-in test runner.
- * Run with: node --test scripts/test-build-index.mjs
+ * Fixture-driven tests for build-cheatsheet.mjs using Node's built-in test runner.
+ * Run with: node --test scripts/test-build-cheatsheet.mjs
  */
 
 import { test } from 'node:test';
@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-import { slug, extractEntries } from './build-index.mjs';
+import { slug, extractEntries, sortEntries, renderCheatsheet } from './build-cheatsheet.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fixturePath = path.join(__dirname, '__fixtures__', 'sample-h3.md');
@@ -84,4 +84,39 @@ test('fixture entry 3: Frobnicate (explicit descriptor)', () => {
   assert.equal(e.term, 'Frobnicate');
   assert.equal(e.descriptor, 'A made-up term for testing.');
   assert.equal(e.anchor, 'inline-sub-concept-test');
+});
+
+// ---------------------------------------------------------------------------
+// renderCheatsheet() tests
+// ---------------------------------------------------------------------------
+
+test('renderCheatsheet: emits a flat table with header, no letter sections', () => {
+  const out = renderCheatsheet([
+    { term: 'Beta', descriptor: 'Second letter.', anchor: 'beta', file: 'glossary.md' },
+    { term: 'Alpha', descriptor: 'First letter.', anchor: 'alpha', file: 'glossary.md' },
+  ]);
+  assert.ok(out.startsWith('# Cheatsheet'), 'starts with H1');
+  assert.ok(out.includes('| Term | Definition |'), 'has table header row');
+  assert.ok(out.includes('|------|------------|'), 'has table separator row');
+  assert.ok(!/^## /m.test(out), 'has no letter-group H2 sections');
+  assert.ok(
+    out.includes('| [Beta](glossary.md#beta) | Second letter. |'),
+    'renders a linked term row'
+  );
+});
+
+test('renderCheatsheet: escapes pipes and newlines in cells', () => {
+  const out = renderCheatsheet([
+    { term: 'A|B', descriptor: 'one | two\nthree', anchor: 'ab', file: 'glossary.md' },
+  ]);
+  assert.ok(out.includes('| [A\\|B](glossary.md#ab) | one \\| two three |'), `got: ${out}`);
+});
+
+test('sortEntries: alphabetical, case-insensitive', () => {
+  const sorted = sortEntries([
+    { term: 'banana' },
+    { term: 'Apple' },
+    { term: 'cherry' },
+  ]);
+  assert.deepEqual(sorted.map((e) => e.term), ['Apple', 'banana', 'cherry']);
 });

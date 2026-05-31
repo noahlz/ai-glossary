@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/build-index.sh\""
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/build-cheatsheet.sh\""
           }
         ]
       }

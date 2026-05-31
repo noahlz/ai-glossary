@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build-index": "node scripts/build-index.mjs",
-    "test": "node --test scripts/test-build-index.mjs"
+    "build-cheatsheet": "node scripts/build-cheatsheet.mjs",
+    "test": "node --test scripts/test-build-cheatsheet.mjs"
   },
   "devDependencies": {
     "unified": "^11.0.5",

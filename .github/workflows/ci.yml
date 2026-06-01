@@ -22,7 +22,7 @@ jobs:
       - name: Run unit tests
         run: npm test
 
-      - name: Verify index.md is up-to-date
+      - name: Verify cheatsheet.md is up-to-date
         run: |
-          npm run build-index
-          git diff --exit-code index.md
+          npm run build-cheatsheet
+          git diff --exit-code cheatsheet.md

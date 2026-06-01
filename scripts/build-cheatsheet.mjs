@@ -28,6 +28,7 @@ import { toString } from 'mdast-util-to-string';
  * @typedef {Object} Entry
  * @property {string} term
  * @property {string} descriptor
+ * @property {string} raw - untruncated source text (compression-pass input)
  * @property {string} anchor
  * @property {string} file
  * @property {number} line
@@ -180,10 +181,12 @@ export function extractEntries(fileContents, fileName) {
 
         const anchor = slug(currentHeading.text);
         let descriptor;
+        let raw;
 
         if (explicitDescriptor !== null) {
           // Case 1: explicit descriptor in marker payload
           descriptor = explicitDescriptor;
+          raw = explicitDescriptor;
         } else if (parentNode && parentNode.type === 'paragraph' && isBoldPrefixParagraph(parentNode)) {
           // Case 3: inline html inside a bold-prefix paragraph
           // Strip the leading bold text from the paragraph's plain text.
@@ -194,13 +197,15 @@ export function extractEntries(fileContents, fileName) {
           if (rest.startsWith(boldText)) {
             rest = rest.slice(boldText.length).trim();
           }
+          raw = rest;
           descriptor = truncate(rest);
         } else if (parentNode && parentNode.type !== 'paragraph') {
           // Case 2: block-level html whose previous block sibling is an H3/H4
           if (siblings && isHeadingEntryBlock(node, siblings, idx)) {
             const nextSib = getNextBlockSibling(siblings, idx);
             if (nextSib) {
-              descriptor = truncate(toString(nextSib, { includeHtml: false }).trim());
+              raw = toString(nextSib, { includeHtml: false }).trim();
+              descriptor = truncate(raw);
             } else {
               throw new IndexMarkerError(
                 `Block-level marker "${term}" has no following paragraph at ${fileName}:${line}`
@@ -217,7 +222,7 @@ export function extractEntries(fileContents, fileName) {
           );
         }
 
-        entries.push({ term, descriptor, anchor, file: fileName, line });
+        entries.push({ term, descriptor, raw, anchor, file: fileName, line });
       }
     }
 
@@ -308,6 +313,7 @@ export function renderCheatsheet(entries) {
 const SOURCE_FILES = ['glossary.md', 'companies.md', 'whoswho.md'];
 
 async function main() {
+  const dump = process.argv.includes('--dump');
   const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const allEntries = [];
 
@@ -316,6 +322,16 @@ async function main() {
     const contents = readFileSync(filePath, 'utf8');
     const entries = extractEntries(contents, file);
     allEntries.push(...entries);
+  }
+
+  if (dump) {
+    // Emit untruncated source text per marker for the offline compression pass.
+    // Keyed by file+term and taken pre-dedup, so terms match the literal marker
+    // payloads that apply-definitions.mjs will rewrite.
+    process.stdout.write(
+      JSON.stringify(allEntries.map((e) => ({ file: e.file, term: e.term, raw: e.raw })))
+    );
+    return;
   }
 
   deduplicateTerms(allEntries);

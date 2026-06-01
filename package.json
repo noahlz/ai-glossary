@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build-cheatsheet": "node scripts/build-cheatsheet.mjs",
-    "test": "node --test scripts/test-build-cheatsheet.mjs"
+    "test": "node --test scripts/test-build-cheatsheet.mjs scripts/test-apply-definitions.mjs"
   },
   "devDependencies": {
     "unified": "^11.0.5",

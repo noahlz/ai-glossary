@@ -87,6 +87,29 @@ test('fixture entry 3: Frobnicate (explicit descriptor)', () => {
 });
 
 // ---------------------------------------------------------------------------
+// raw field (untruncated source) tests — input for the --dump compression pass
+// ---------------------------------------------------------------------------
+
+test('extractEntries: entry carries untruncated `raw` longer than its truncated descriptor', () => {
+  const entries = extractEntries(fixtureContents, fixtureName);
+  const e = entries[0]; // Sample Entry — long multi-sentence body
+  assert.ok(e.raw, 'entry has a raw field');
+  assert.ok(
+    e.raw.length > e.descriptor.length,
+    `expected raw (${e.raw.length}) longer than descriptor (${e.descriptor.length})`
+  );
+  // raw retains later-sentence text that the truncated descriptor drops
+  assert.ok(e.raw.includes('two sentences'), 'raw includes text beyond the first sentence');
+  assert.ok(!e.descriptor.includes('two sentences'), 'descriptor is the truncated first sentence only');
+});
+
+test('extractEntries: explicit-descriptor entry has raw equal to the explicit text', () => {
+  const entries = extractEntries(fixtureContents, fixtureName);
+  const e = entries[2]; // Frobnicate — explicit descriptor, nothing to truncate
+  assert.equal(e.raw, 'A made-up term for testing.');
+});
+
+// ---------------------------------------------------------------------------
 // renderCheatsheet() tests
 // ---------------------------------------------------------------------------
 

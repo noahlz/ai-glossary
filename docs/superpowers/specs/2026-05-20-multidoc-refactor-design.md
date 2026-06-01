@@ -2,7 +2,7 @@
 
 **Date:** 2026-05-20
 
-**Status:** Phases 1–3 implemented; Phase 4 redefined (the former auto-generated `index.md` is repurposed into `cheatsheet.md`); Phases 4–5 pending
+**Status:** Phases 1–4 implemented (the former auto-generated `index.md` is repurposed into `cheatsheet.md`); Phase 4b (haiku compression) + Phase 5 pending
 
 **Revision (2026-05-29):** The originally-planned hand-authored `cheatsheet.md` is dropped. The auto-generated index already carries term + definition + link, so it *is* the cheatsheet. The generator now emits a single `cheatsheet.md` — a flat alphabetical table — instead of `index.md`. Terse definitions are stored inline in the markers as `| descriptor` (haiku-compressed in a separate authoring pass); the build stays pure and deterministic.
 
@@ -118,9 +118,9 @@ frequent character pairs into single tokens. -->, WordPiece, or SentencePiece...
 | Bold-inline entry, no explicit descriptor | Rest-of-paragraph text after the bold link, in full |
 | Inline sub-concept, no explicit descriptor | **Error.** Tool exits with non-zero status. |
 
-## Index generator
+## Cheatsheet generator
 
-`scripts/build-index.mjs`:
+`scripts/build-cheatsheet.mjs`:
 
 1. Reads `glossary.md`, `companies.md`, `whoswho.md` from repo root.
 2. Parses each with `remark-parse` (unified pipeline).
@@ -131,7 +131,7 @@ frequent character pairs into single tokens. -->, WordPiece, or SentencePiece...
    - **Anchor**: nearest H2 or H3 heading above the marker → GitHub-style slug (lowercase, hyphens, strip punctuation). H1 (the file title) is not an anchor target.
    - **Source file**: which of the three docs the marker was in.
 5. Sorts case-insensitive by term.
-6. Emits `index.md` grouped by first letter (H2 sections).
+6. Emits `cheatsheet.md` as a single flat table (no letter grouping).
 
 ### Anchor strategy for inline sub-concepts
 
@@ -143,8 +143,8 @@ For bold-inline entries in `companies.md` and `whoswho.md` (no H3 wrapping each 
 
 - Node 22+ (LTS as of mid-2026)
 - Dev dependencies: `remark`, `remark-parse`, `unified`, `mdast-util-to-string`
-- `npm run build-index` runs the generator
-- Output written to `index.md` at repo root (overwrites)
+- `npm run build-cheatsheet` runs the generator
+- Output written to `cheatsheet.md` at repo root (overwrites)
 
 ### Validation
 
@@ -155,12 +155,12 @@ The generator validates and exits non-zero if:
 
 The generator warns (non-fatal) if:
 
-- A term appears more than once across the docs. First occurrence wins for the index entry; subsequent occurrences are listed under the same letter group with a parenthetical disambiguation (e.g., "Claude (model)" vs. "Claude (product)").
+- A term appears more than once across the docs. First occurrence wins for the cheatsheet entry; subsequent occurrences are listed in the table with a parenthetical disambiguation (e.g., "Claude (model)" vs. "Claude (product)").
 
 ## Out of scope
 
-- **Inline cross-links between docs.** The four content docs do not link to each other inline. `index.md` is the discovery layer. Keeps entries clean and minimizes refactor churn.
-- **CI integration.** No automatic regen check; `npm run build-index` is run by hand and `index.md` committed alongside content changes.
+- **Inline cross-links between docs.** The four content docs do not link to each other inline. `cheatsheet.md` is the discovery layer. Keeps entries clean and minimizes refactor churn.
+- **CI integration.** Originally out of scope; since added — CI runs `npm run build-cheatsheet` and fails if `cheatsheet.md` is stale. `cheatsheet.md` is committed alongside content changes (see Phase 5).
 - **Content rewriting.** Existing glossary entries are not edited during the refactor except for mechanical moves and marker insertion.
 - **Multilingual sorting.** Alphabetization is English-locale only.
 - **Editorial pass on companies.md content.** The extracted text is the existing text; no rewrites as part of the refactor.
@@ -183,24 +183,29 @@ Outcome: `whoswho.md` populated with 31 entries across the three proposed sectio
 
 Outcome: `scripts/build-index.mjs` (Node 22+ ESM, dependencies `unified`, `remark-parse`, `mdast-util-to-string`) produces `index.md` from 242 markers across the three content docs (163 in `glossary.md`, 48 in `companies.md`, 31 in `whoswho.md`). `npm run build-index` is the regen command. Output is 242 entries grouped into 26 letter sections (A–Z), with 2 duplicate-term warnings handled by appending `(filename)` to second-and-later occurrences (`Hugging Face`, `LangChain` — each appears once in `glossary.md` and once in `companies.md`). Slug rules match GitHub's anchor algorithm (no hyphen collapse). Test fixture and assertions live in `scripts/test-build-index.mjs` and `scripts/__fixtures__/`. README updated with the regen workflow.
 
-### Phase 4 — Author cheatsheet.md
+> **Note (2026-05-31):** this artifact was later renamed and reformatted — `build-index.mjs` → `build-cheatsheet.mjs`, `index.md` → `cheatsheet.md` (flat table), `test-build-index.mjs` → `test-build-cheatsheet.mjs`. See the 2026-05-29 revision at top and Phase 4 below.
 
-- Select ~50–100 most-commonly-encountered terms across `glossary.md`, `companies.md`, `whoswho.md`.
-- Write fresh terse one-liners (not derived).
-- Decide internal grouping (alphabetical vs. clustered by topic).
-- Update `README.md` to link `cheatsheet.md`.
+### Phase 4 — Repurpose index→cheatsheet — **DONE (2026-05-31)**
 
-Exit criteria: `cheatsheet.md` complete; `README.md` updated.
+Outcome: the generator was renamed `build-index.mjs` → `build-cheatsheet.mjs` and now emits `cheatsheet.md` as a single flat alphabetical table (linked term + terse definition) instead of letter-grouped `index.md`. A clean-truncation fallback (first sentence, word-safe cut, ellipsis) supplies a definition for any marker without an explicit `| descriptor`. Tests renamed to `test-build-cheatsheet.mjs` (12 passing). README and CI updated to the new artifact.
+
+### Phase 4b — Haiku compression pass
+
+- Add a `--dump` mode to the generator that emits the full (untruncated) source text per marker.
+- Author terse, reminder-style one-liners (haiku subagents, in-session) for all 256 markers and store them inline as `| descriptor` via `scripts/apply-definitions.mjs`.
+- Rebuild; verify no `…` truncations remain and the build is idempotent.
+
+Exit criteria: every marker carries a `| descriptor`; `cheatsheet.md` has no truncated rows.
 
 ### Phase 5 — Regen polish (optional)
 
 - `CONTRIBUTING.md` note about the regen workflow.
-- Consider a sentinel comment in `index.md` warning it's auto-generated.
-- Consider a basic CI check that runs `npm run build-index` and fails if `index.md` is stale (if CI exists or is introduced).
+- Consider a sentinel comment in `cheatsheet.md` warning it's auto-generated. (Done: the header line already says "do not edit by hand.")
+- CI check that runs `npm run build-cheatsheet` and fails if `cheatsheet.md` is stale. (Done — see `.github/workflows/ci.yml`.)
 
 ## Open questions deferred to implementation plans
 
 - Exact section structure for `whoswho.md` (decided in Phase 2 plan).
-- Exact grouping/structure for `cheatsheet.md` (decided in Phase 4 plan).
-- Whether to emit any frontmatter / sentinel at the top of `index.md` indicating it's auto-generated.
-- Whether `cheatsheet.md` itself gets index markers (probably not, but verifiable in Phase 4 once content exists).
+- Exact grouping/structure for `cheatsheet.md` — resolved: a single flat alphabetical table (no letter groups).
+- Whether to emit any frontmatter / sentinel at the top of `cheatsheet.md` indicating it's auto-generated — resolved: a one-line header note ("do not edit by hand"), no frontmatter.
+- Whether `cheatsheet.md` itself gets index markers — resolved: no. `cheatsheet.md` *is* the marker output; it carries no markers of its own.

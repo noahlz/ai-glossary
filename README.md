@@ -7,24 +7,27 @@ A working glossary of GenAI terminology, concepts, and jargon.
 - [`glossary.md`](./glossary.md) — Terms, jargon, and concepts.
 - [`companies.md`](./companies.md) — AI labs and the products they ship.
 - [`whoswho.md`](./whoswho.md) — AI-insider figures whose names get name-dropped in industry discussion.
-- [`index.md`](./index.md) — Alphabetical cross-reference of every indexed term (auto-generated).
+- [`cheatsheet.md`](./cheatsheet.md) — Terse alphabetical quick-reference of every term, each linking to its full definition (auto-generated).
 
-*Coming in a later phase: `cheatsheet.md` (terse one-liners for the most-common terms).*
+## Regenerating the cheatsheet
 
-## Regenerating the index
-
-`index.md` is generated from `<!-- index: ... -->` markers in `glossary.md`,
+`cheatsheet.md` is generated from `<!-- index: ... -->` markers in `glossary.md`,
 `companies.md`, and `whoswho.md`. After editing any of those files,
 regenerate and commit:
 
 ```
 npm install      # first time only
-npm run build-index
+npm run build-cheatsheet
 ```
 
-The generator (`scripts/build-index.mjs`) requires Node 22 or later. It
+The generator (`scripts/build-cheatsheet.mjs`) requires Node 22 or later. It
 warns on duplicate terms (the same term appearing in more than one file)
 and exits non-zero on malformed markers.
+
+Each cheatsheet definition is the marker's terse `| descriptor` text. A new
+term added without an explicit descriptor falls back to a truncated first
+sentence from the source entry — ask Claude to run a compression pass to give
+it a proper terse one-liner.
 
 ## Attribution
 

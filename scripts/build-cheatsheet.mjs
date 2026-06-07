@@ -1,8 +1,14 @@
 /**
- * build-index.mjs
+ * build-cheatsheet.mjs
  *
- * Generates index.md from <!-- index: ... --> markers in glossary.md,
- * companies.md, and whoswho.md. Run via: npm run build-index
+ * Generates cheatsheet.md from <!-- index: ... --> markers in glossary.md,
+ * companies.md, and whoswho.md. Run via: npm run build-cheatsheet
+ *
+ * Output is a flat alphabetical table (linked term + terse definition). The
+ * definition is the marker's explicit `| descriptor` when present, otherwise a
+ * clean-truncated fallback derived from the source entry. The build is pure and
+ * deterministic — no LLM at build time. Terse definitions are authored into the
+ * markers separately (see README).
  *
  * Export: extractEntries(fileContents, fileName) → Entry[]
  */
@@ -22,6 +28,7 @@ import { toString } from 'mdast-util-to-string';
  * @typedef {Object} Entry
  * @property {string} term
  * @property {string} descriptor
+ * @property {string} raw - untruncated source text (compression-pass input)
  * @property {string} anchor
  * @property {string} file
  * @property {number} line
@@ -54,22 +61,31 @@ export function slug(text) {
 // Truncation
 // ---------------------------------------------------------------------------
 
-function truncate(text) {
-  const first200 = text.slice(0, 200);
-  const dotIdx = first200.indexOf('. ');
-  if (dotIdx !== -1) {
-    return text.slice(0, dotIdx + 1);
+const TRUNCATE_CAP = 120;
+
+/**
+ * Fallback definition shortener (used only when a marker has no explicit
+ * `| descriptor`). Prefer the first sentence; if it still exceeds the cap, cut
+ * at the last whole word before the cap and append an ellipsis — never mid-word.
+ */
+export function truncate(text) {
+  const dotIdx = text.indexOf('. ');
+  const firstSentence = dotIdx !== -1 ? text.slice(0, dotIdx + 1) : text;
+  if (firstSentence.length <= TRUNCATE_CAP) {
+    return firstSentence;
   }
-  if (text.length > 200) {
-    return text.slice(0, 200) + '...';
-  }
-  return text;
+  const clipped = firstSentence.slice(0, TRUNCATE_CAP);
+  const lastSpace = clipped.lastIndexOf(' ');
+  const wordSafe = lastSpace > 0 ? clipped.slice(0, lastSpace) : clipped;
+  return wordSafe.replace(/[.,;:]$/, '') + '…';
 }
 
 // ---------------------------------------------------------------------------
 // Marker regex
 // ---------------------------------------------------------------------------
 
+// Block-anchored: matches only when the HTML comment is the entire trimmed line.
+// apply-definitions.mjs uses an unanchored form to match inline markers.
 const MARKER_RE = /^<!--\s*index:\s*(.+?)\s*-->$/;
 
 function parseMarkerPayload(raw, fileName, line) {
@@ -120,10 +136,7 @@ function isHeadingEntryBlock(node, siblings, idx) {
 }
 
 function getNextBlockSibling(siblings, idx) {
-  for (let i = idx + 1; i < siblings.length; i++) {
-    return siblings[i];
-  }
-  return null;
+  return siblings[idx + 1] ?? null;
 }
 
 // ---------------------------------------------------------------------------
@@ -167,10 +180,12 @@ export function extractEntries(fileContents, fileName) {
 
         const anchor = slug(currentHeading.text);
         let descriptor;
+        let raw;
 
         if (explicitDescriptor !== null) {
           // Case 1: explicit descriptor in marker payload
           descriptor = explicitDescriptor;
+          raw = explicitDescriptor;
         } else if (parentNode && parentNode.type === 'paragraph' && isBoldPrefixParagraph(parentNode)) {
           // Case 3: inline html inside a bold-prefix paragraph
           // Strip the leading bold text from the paragraph's plain text.
@@ -181,13 +196,15 @@ export function extractEntries(fileContents, fileName) {
           if (rest.startsWith(boldText)) {
             rest = rest.slice(boldText.length).trim();
           }
+          raw = rest;
           descriptor = truncate(rest);
         } else if (parentNode && parentNode.type !== 'paragraph') {
           // Case 2: block-level html whose previous block sibling is an H3/H4
           if (siblings && isHeadingEntryBlock(node, siblings, idx)) {
             const nextSib = getNextBlockSibling(siblings, idx);
             if (nextSib) {
-              descriptor = truncate(toString(nextSib, { includeHtml: false }).trim());
+              raw = toString(nextSib, { includeHtml: false }).trim();
+              descriptor = truncate(raw);
             } else {
               throw new IndexMarkerError(
                 `Block-level marker "${term}" has no following paragraph at ${fileName}:${line}`
@@ -204,7 +221,7 @@ export function extractEntries(fileContents, fileName) {
           );
         }
 
-        entries.push({ term, descriptor, anchor, file: fileName, line });
+        entries.push({ term, descriptor, raw, anchor, file: fileName, line });
       }
     }
 
@@ -220,24 +237,13 @@ export function extractEntries(fileContents, fileName) {
 }
 
 // ---------------------------------------------------------------------------
-// Sort and group
+// Sort
 // ---------------------------------------------------------------------------
 
-function groupEntries(entries) {
-  const sorted = [...entries].sort((a, b) =>
+export function sortEntries(entries) {
+  return [...entries].sort((a, b) =>
     a.term.localeCompare(b.term, 'en', { sensitivity: 'base' })
   );
-
-  const groups = new Map(); // key: '#' or uppercase letter A-Z
-
-  for (const entry of sorted) {
-    const firstChar = entry.term[0].toUpperCase();
-    const key = /^[A-Z]$/.test(firstChar) ? firstChar : '#';
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(entry);
-  }
-
-  return groups;
 }
 
 // ---------------------------------------------------------------------------
@@ -266,40 +272,35 @@ function deduplicateTerms(entries) {
     }
   }
 
-  return entries;
 }
 
 // ---------------------------------------------------------------------------
 // Render
 // ---------------------------------------------------------------------------
 
-function renderIndex(groups) {
+/** Escape characters that would break a Markdown table cell. */
+function escapeCell(text) {
+  return text.replace(/\r?\n/g, ' ').replace(/\|/g, '\\|').trim();
+}
+
+export function renderCheatsheet(entries) {
   const lines = [];
 
-  lines.push('# Index');
+  lines.push('# Cheatsheet');
   lines.push('');
   lines.push(
-    'Alphabetical cross-reference of all indexed terms across `glossary.md`, `companies.md`, and `whoswho.md`. Auto-generated by `scripts/build-index.mjs` — do not edit by hand. Run `npm run build-index` to regenerate.'
+    'Terse, alphabetical quick-reference of every indexed term across `glossary.md`, `companies.md`, and `whoswho.md`. Each term links to its full definition. Auto-generated by `scripts/build-cheatsheet.mjs` — do not edit by hand. Run `npm run build-cheatsheet` to regenerate.'
   );
   lines.push('');
+  lines.push('| Term | Definition |');
+  lines.push('|------|------------|');
 
-  // '#' first if present, then A-Z
-  const sortedKeys = [...groups.keys()].sort((a, b) => {
-    if (a === '#') return -1;
-    if (b === '#') return 1;
-    return a.localeCompare(b);
-  });
-
-  for (const key of sortedKeys) {
-    lines.push(`## ${key}`);
-    lines.push('');
-    for (const entry of groups.get(key)) {
-      const link = `[${entry.file}](${entry.file}#${entry.anchor})`;
-      lines.push(`- **${entry.term}** — ${entry.descriptor} → ${link}`);
-    }
-    lines.push('');
+  for (const entry of entries) {
+    const term = `[${escapeCell(entry.term)}](${entry.file}#${entry.anchor})`;
+    lines.push(`| ${term} | ${escapeCell(entry.descriptor)} |`);
   }
 
+  lines.push('');
   return lines.join('\n');
 }
 
@@ -310,6 +311,7 @@ function renderIndex(groups) {
 const SOURCE_FILES = ['glossary.md', 'companies.md', 'whoswho.md'];
 
 async function main() {
+  const dump = process.argv.includes('--dump');
   const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const allEntries = [];
 
@@ -320,16 +322,26 @@ async function main() {
     allEntries.push(...entries);
   }
 
-  deduplicateTerms(allEntries);
-  const groups = groupEntries(allEntries);
-  const output = renderIndex(groups);
+  if (dump) {
+    // Emit untruncated source text per marker for the offline compression pass.
+    // Keyed by file+term and taken pre-dedup, so terms match the literal marker
+    // payloads that apply-definitions.mjs will rewrite.
+    process.stdout.write(
+      JSON.stringify(allEntries.map((e) => ({ file: e.file, term: e.term, raw: e.raw })))
+    );
+    return;
+  }
 
-  const outPath = path.join(repoRoot, 'index.md');
+  deduplicateTerms(allEntries);
+  const sorted = sortEntries(allEntries);
+  const output = renderCheatsheet(sorted);
+
+  const outPath = path.join(repoRoot, 'cheatsheet.md');
   const tmpPath = outPath + '.tmp';
   writeFileSync(tmpPath, output, 'utf8');
   renameSync(tmpPath, outPath);
 
-  process.stdout.write(`index.md written: ${allEntries.length} entries\n`);
+  process.stdout.write(`cheatsheet.md written: ${allEntries.length} entries\n`);
 }
 
 // Run main only when executed directly

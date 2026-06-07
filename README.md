@@ -9,6 +9,8 @@ A working glossary of GenAI terminology, concepts, and jargon.
 - [`whoswho.md`](./whoswho.md) — AI-insider figures whose names get name-dropped in industry discussion.
 - [`cheatsheet.md`](./cheatsheet.md) — Terse alphabetical quick-reference of every term, each linking to its full definition (auto-generated).
 
+Editing the content files? See [CONTRIBUTING.md](./CONTRIBUTING.md) for index-marker and descriptor conventions.
+
 ## Regenerating the cheatsheet
 
 `cheatsheet.md` is generated from `<!-- index: ... -->` markers in `glossary.md`,

@@ -1,43 +1,31 @@
 # Contributing
 
-## Adding or editing terms
-
-Content lives in three files:
-
-- `glossary.md` — terms, jargon, and concepts
-- `companies.md` — AI labs and the products they ship
-- `whoswho.md` — AI-insider figures
-
-`cheatsheet.md` is **auto-generated** — do not edit it by hand.
-
 ## Index markers
 
-Every indexed term carries an HTML-comment marker:
+Mark every indexed term with an HTML-comment:
 
 ```markdown
 <!-- index: Term Name | terse one-line descriptor -->
 ```
 
-Placement:
+| Entry type | Marker placement |
+|---|---|
+| H3 | Line immediately after `### Heading` |
+| Bold-inline (companies, whoswho, glossary Frameworks) | End of the entry's paragraph |
+| Inline sub-concept | Inline at the mention; `\| descriptor` **required** — build fails without it |
 
-- **H3 entry:** marker on the line immediately after the `### Heading`.
-- **Bold-inline entry** (companies, whoswho, glossary Frameworks): marker at the end of the entry's paragraph.
-- **Inline sub-concept:** marker inline at the mention. The `| descriptor` is **required** here — the build fails without it.
-
-The descriptor is the terse text shown in `cheatsheet.md`. Keep it to a single reminder-style line. A marker without an explicit descriptor falls back to a truncated first sentence — ask Claude to run a compression pass to author a proper one-liner.
+The descriptor is the terse text shown in `cheatsheet.md` — a single reminder-style line. Without one, the build falls back to a truncated first sentence; run a compression pass to author a proper one-liner instead.
 
 ## Regenerating the cheatsheet
-
-After editing any content file, regenerate and commit `cheatsheet.md` alongside your changes:
 
 ```
 npm install            # first time only
 npm run build-cheatsheet
 ```
 
-The generator (`scripts/build-cheatsheet.mjs`) requires Node 22 or later. It warns on duplicate terms and exits non-zero on malformed markers. CI runs the same command and fails if the committed `cheatsheet.md` is stale, so always commit a freshly built copy.
+`scripts/build-cheatsheet.mjs` (Node 22+) warns on duplicate terms and exits non-zero on malformed markers. CI fails if the committed `cheatsheet.md` is stale — always commit a fresh build.
 
-To inspect the full source text behind each marker (useful when authoring descriptors):
+Inspect the full source text behind each marker (useful for authoring descriptors):
 
 ```
 node scripts/build-cheatsheet.mjs --dump

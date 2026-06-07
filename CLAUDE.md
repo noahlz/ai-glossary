@@ -26,10 +26,4 @@ npm install            # first time only
 npm run build-cheatsheet
 ```
 
-CI fails if the committed `cheatsheet.md` is stale — always commit a fresh build. Requires Node 22+.
-
-## Tests
-
-```
-npm test
-```
+CI fails if the committed `cheatsheet.md` is stale — always commit a fresh build.

@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-import { slug, extractEntries, sortEntries, renderCheatsheet } from './build-cheatsheet.mjs';
+import { slug, extractEntries, sortEntries, renderCheatsheet, truncate } from './build-cheatsheet.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fixturePath = path.join(__dirname, '__fixtures__', 'sample-h3.md');
@@ -142,4 +142,53 @@ test('sortEntries: alphabetical, case-insensitive', () => {
     { term: 'cherry' },
   ]);
   assert.deepEqual(sorted.map((e) => e.term), ['Apple', 'banana', 'cherry']);
+});
+
+// ---------------------------------------------------------------------------
+// truncate() unit tests
+// ---------------------------------------------------------------------------
+
+test('truncate: returns first sentence when short enough', () => {
+  const text = 'This is a short sentence. And here is another sentence.';
+  assert.equal(truncate(text), 'This is a short sentence.');
+});
+
+test('truncate: clips first sentence at word boundary when > 120 chars', () => {
+  // Build a first sentence that is > 120 chars so truncate must clip it.
+  const longFirst = 'A '.repeat(65).trimEnd() + '.'; // 131 chars, ends with "A."
+  const text = longFirst + ' Second sentence.';
+  const result = truncate(text);
+  assert.ok(result.length <= 120, `expected result length <= 120 but got ${result.length}`);
+  assert.ok(result.endsWith('…'), `expected result to end with ellipsis but got: "${result}"`);
+  assert.ok(!result.includes('.…'), 'trailing period should be stripped before ellipsis');
+});
+
+test('truncate: returns full text when no period and length <= 120', () => {
+  const text = 'No period here and the total text is short enough to return as-is';
+  assert.ok(text.length <= 120, 'precondition: text is within cap');
+  assert.equal(truncate(text), text);
+});
+
+test('truncate: clips at word boundary when no period and > 120', () => {
+  // 130-char string with no period.
+  const text = 'word '.repeat(26).trimEnd(); // "word word ... word" (130 chars)
+  assert.ok(text.length > 120, `precondition: text length is ${text.length}`);
+  assert.ok(!text.includes('.'), 'precondition: no period in text');
+  const result = truncate(text);
+  assert.ok(result.length <= 120, `expected result length <= 120 but got ${result.length}`);
+  assert.ok(result.endsWith('…'), `expected result to end with ellipsis but got: "${result}"`);
+  assert.ok(!/ $/.test(result.replace('…', '')), 'no trailing space before ellipsis');
+});
+
+// ---------------------------------------------------------------------------
+// raw field: bold-prefix paragraph (Case 3)
+// ---------------------------------------------------------------------------
+
+test('extractEntries: bold-prefix entry has raw equal to paragraph text with bold stripped', () => {
+  const entries = extractEntries(fixtureContents, fixtureName);
+  const e = entries[1]; // ExampleCorp
+  assert.equal(
+    e.raw,
+    'This is the rest-of-paragraph descriptor for ExampleCorp, a fictional company'
+  );
 });

@@ -27,10 +27,12 @@ function escapeRe(s) {
  * Inject `| def` into every bare `<!-- index: term -->` marker in `content`.
  * Mirrors build-cheatsheet.mjs's MARKER_RE shape, but matches anywhere (markers
  * may be inline) and only the pipe-less form so the rewrite is idempotent.
+ * Markers must be on a single line — the regex has no dotAll flag.
  *
  * @param {string} content
  * @param {{term: string, def: string}[]} defs
  * @returns {{content: string, rewritten: number, skipped: number, unmatched: string[]}}
+ *   rewritten counts marker occurrences replaced, not unique input terms.
  */
 export function applyToContent(content, defs) {
   let rewritten = 0;
@@ -48,7 +50,7 @@ export function applyToContent(content, defs) {
       continue;
     }
     // No bare marker — already piped (skip) or genuinely missing (error).
-    const pipedRe = new RegExp(`<!--\\s*index:\\s*${t}\\s*\\|`);
+    const pipedRe = new RegExp(`<!--\\s*index:\\s*${t}\\s*\\|.*?-->`);
     if (pipedRe.test(content)) {
       skipped += 1;
     } else {

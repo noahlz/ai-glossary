@@ -68,7 +68,7 @@ const TRUNCATE_CAP = 120;
  * `| descriptor`). Prefer the first sentence; if it still exceeds the cap, cut
  * at the last whole word before the cap and append an ellipsis — never mid-word.
  */
-function truncate(text) {
+export function truncate(text) {
   const dotIdx = text.indexOf('. ');
   const firstSentence = dotIdx !== -1 ? text.slice(0, dotIdx + 1) : text;
   if (firstSentence.length <= TRUNCATE_CAP) {
@@ -84,6 +84,8 @@ function truncate(text) {
 // Marker regex
 // ---------------------------------------------------------------------------
 
+// Block-anchored: matches only when the HTML comment is the entire trimmed line.
+// apply-definitions.mjs uses an unanchored form to match inline markers.
 const MARKER_RE = /^<!--\s*index:\s*(.+?)\s*-->$/;
 
 function parseMarkerPayload(raw, fileName, line) {
@@ -134,10 +136,7 @@ function isHeadingEntryBlock(node, siblings, idx) {
 }
 
 function getNextBlockSibling(siblings, idx) {
-  for (let i = idx + 1; i < siblings.length; i++) {
-    return siblings[i];
-  }
-  return null;
+  return siblings[idx + 1] ?? null;
 }
 
 // ---------------------------------------------------------------------------
@@ -273,7 +272,6 @@ function deduplicateTerms(entries) {
     }
   }
 
-  return entries;
 }
 
 // ---------------------------------------------------------------------------

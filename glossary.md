@@ -1578,6 +1578,11 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 **Sources:**
 - [Braintrust documentation](https://www.braintrust.dev/docs)
 
+**Artificial Analysis** An independent benchmarking site that compares models and API providers rather than instrumenting your own application. It publishes the Artificial Analysis Intelligence Index, which aggregates third-party evaluations (GPQA Diamond, Humanity's Last Exam, Terminal-Bench, SciCode, and others) into a single score, alongside measured output speed (tokens per second), latency, and price across providers, plus crowd-voted text-to-image and video arenas. Widely cited in industry discussion as a neutral reference for which model is strongest, fastest, or cheapest <!-- index: Artificial Analysis | Independent site benchmarking model intelligence, speed, and price across labs and API providers -->
+
+**Sources:**
+- [Artificial Analysis](https://artificialanalysis.ai/)
+
 ### Inference Serving and Runtime
 
 **vLLM** An open-source, high-throughput inference and serving engine for LLMs, originally developed at UC Berkeley, that introduced the PagedAttention algorithm for GPU memory management. It supports continuous batching, tensor and pipeline parallelism, quantization, speculative decoding, and an OpenAI-compatible API, and has become a de facto standard runtime for self-hosting open-weight models <!-- index: vLLM | Open-source inference engine with PagedAttention, continuous batching, quantization, and OpenAI-compatible API -->

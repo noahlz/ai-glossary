@@ -21,6 +21,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Anthropic](companies.md#frontier-labs) | AI safety lab behind Claude, Constitutional AI, and Model Context Protocol |
 | [Arize Phoenix](glossary.md#observability-and-evaluation) | Open-source LLM observability library with OpenTelemetry tracing, evaluation, prompt management, and self-hosted UI |
 | [Arthur Mensch](whoswho.md#founders--lab-leadership) | Mistral AI co-founder and CEO of Europe's most prominent frontier-AI company |
+| [Artificial Analysis](glossary.md#observability-and-evaluation) | Independent site benchmarking model intelligence, speed, and price across labs and API providers |
 | [Artificial General Intelligence (AGI)](glossary.md#artificial-general-intelligence-agi) | Flexible general intelligence at or beyond human capability – whether scaling alone achieves it is debated |
 | [Artificial Superintelligence (ASI)](glossary.md#artificial-superintelligence-asi) | Theoretical AI surpassing human intelligence broadly – requires AGI as a prerequisite |
 | [Attention Mechanism](glossary.md#attention-mechanism) | Computes a weighted combination of all inputs at each position, weighting relevant tokens higher |
@@ -125,11 +126,13 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [IBM watsonx](glossary.md#cloud-ai-platforms) | Enterprise AI: watsonx.ai (models), .data (governance), .governance (risk) – no customer data used in training |
 | [Ilya Sutskever](whoswho.md#founders--lab-leadership) | OpenAI co-founder and former Chief Scientist – now CEO of Safe Superintelligence (SSI) since July 2025 |
 | [In-context Learning (ICL)](glossary.md#in-context-learning-icl) | LLM ability to adapt from prompt context without weight updates – few-shot and zero-shot are both ICL |
+| [Inception](companies.md#frontier-labs) | Palo Alto lab building Mercury, the first commercial-scale diffusion LLMs (dLLMs) generating tokens in parallel |
 | [Inference](glossary.md#inference) | Running a trained model to generate outputs – LLM inference is autoregressive and memory-bound |
 | [Inflection AI](companies.md#enterprise--developer-ai-products) | Original maker of Pi assistant – Microsoft licensed tech for ~$650M and hired most of team (Mar 2024) |
 | [Jailbreak](glossary.md#jailbreak) | Crafted input that tricks an LLM into producing content it would otherwise refuse |
 | [Jared Kaplan](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Anthropic co-founder and Chief Science Officer – lead author of foundational Scaling Laws paper (2020) |
 | [Jeff Dean](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Google DeepMind Chief Scientist – co-authored MapReduce, BigTable, TensorFlow, and Pathways |
+| [Jim Fan](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | NVIDIA Distinguished Scientist co-leading the GEAR robotics lab and Project GR00T – "physical AGI" voice |
 | [John Schulman](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | OpenAI co-founder, now Chief Scientist at Thinking Machines Lab – co-invented PPO and architected RLHF for LLMs |
 | [K-Means Clustering](glossary.md#k-means-clustering) | Partitions data into K clusters by nearest-centroid assignment – sensitive to init, assumes spherical clusters |
 | [Knowledge Distillation](glossary.md#knowledge-distillation) | Large teacher trains a smaller student on soft probability distributions – carries more signal than hard labels |
@@ -234,6 +237,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Suno](companies.md#consumer-ai-products) | Generative music product launched 2023 – subject of RIAA copyright lawsuit active as of mid-2026 |
 | [Supervised Fine-Tuning (SFT)](glossary.md#supervised-fine-tuning-sft) | Fine-tunes a model on high-quality human-written examples – typically precedes RLHF in the training pipeline |
 | [Supervised Learning](glossary.md#supervised-learning) | Train on labeled input-output pairs for classification or regression – label cost is the bottleneck |
+| [Swyx](whoswho.md#commentators-and-critics) | Coined "AI Engineer" (2023); Latent Space podcast co-host and AI Engineer conference founder |
 | [Synthesia](companies.md#enterprise--developer-ai-products) | Enterprise AI avatar video platform generating videos from text using stock and custom avatars |
 | [SynthID](glossary.md#synthid) | Google DeepMind watermarking system for text, image, audio, and video – text detector public May 2026 |
 | [System Prompt](glossary.md#system-prompt) | Instructions framing model role and behavior, separate from user task input – e.g. "you are a helpful assistant" |

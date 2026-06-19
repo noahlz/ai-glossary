@@ -57,6 +57,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Daniela Amodei](whoswho.md#founders--lab-leadership) | Anthropic co-founder and president. Runs operations, policy, and go-to-market. |
 | [Dario Amodei](whoswho.md#founders--lab-leadership) | Anthropic co-founder and CEO, former OpenAI VP Research. Author of "Machines of Loving Grace." |
 | [Data Lineage](glossary.md#data-lineage) | Recorded flow through transformations: which tables/jobs fed downstream artifacts. Necessary but not sufficient for provenance. |
+| [Data Sovereignty](glossary.md#data-sovereignty) | Principle that data is subject to the laws of the jurisdiction where it is collected/stored. Drives cloud-region choice and in-region inference for AI; distinct from data residency and localization. |
 | [Databricks Mosaic AI](glossary.md#cloud-ai-platforms) | Databricks suite for building, deploying AI agents. Model Serving provides OpenAI-compatible API for internal and external models. |
 | [Datasheet for Datasets](glossary.md#datasheet-for-datasets) | Template documenting dataset creation, collection, representation, preprocessing, intended/inappropriate uses. Uneven adoption vs Model Cards. |
 | [Decision Tree and Random Forest](glossary.md#decision-tree-and-random-forest) | Decision tree recursively partitions feature space by information gain or Gini impurity; prone to overfit. Random Forest ensembles many trees on bootstrap samples, insensitive to feature scaling, baseline for tabular data. |

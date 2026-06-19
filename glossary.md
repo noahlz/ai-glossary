@@ -990,6 +990,17 @@ A documentation template proposed by Gebru et al. (CACM 2021), the dataset-side 
 - ["Datasheets for Datasets"](https://arxiv.org/abs/1803.09010) (Gebru et al., CACM 2021)
 - ["Dataset Cards"](https://huggingface.co/docs/hub/datasets-cards) (Hugging Face)
 
+### Data Sovereignty
+<!-- index: Data Sovereignty | Principle that data is subject to the laws of the jurisdiction where it is collected/stored. Drives cloud-region choice and in-region inference for AI; distinct from data residency and localization. -->
+
+The principle that data is subject to the laws and governance of the jurisdiction in which it is collected, stored, or processed. For AI this is a procurement and architecture constraint rather than an abstraction. A prompt sent to a hosted model, the retrieval corpus behind a RAG system, and any logged outputs all become data assets that may cross borders the moment inference runs in another region, so enterprises in regulated sectors increasingly require in-region inference endpoints, customer-managed encryption keys, and contractual commitments that data is neither trained on nor moved out of jurisdiction. The major cloud AI platforms now sell sovereign or in-region offerings in response (AWS European Sovereign Cloud, Azure and Google sovereign-cloud tiers), and European AI sovereignty is an explicit market position for labs such as Mistral AI. The driver is partly the EU's GDPR and partly the extraterritorial reach of the US CLOUD Act, which can compel US-headquartered providers to disclose data regardless of where it physically sits.
+
+**Sources:**
+- ["What is Data Sovereignty?"](https://www.ibm.com/think/topics/data-sovereignty) (IBM)
+- ["Digital sovereignty"](https://digital-strategy.ec.europa.eu/en/policies/edic) (European Commission)
+
+> **Mix-up: Data sovereignty vs. data residency vs. data localization** These travel together but are not synonyms. Residency is a statement of fact about where data physically sits ("our vectors live in eu-west-1"). Localization is a legal requirement that certain data stay in-country. Sovereignty is the broader question of whose laws govern the data wherever it sits, which is why choosing an EU region does not by itself defeat the US CLOUD Act if the provider is US-headquartered. A vendor answering a residency question ("we host in Frankfurt") has not answered the sovereignty question ("can a foreign government compel disclosure"). Pin down which of the three a compliance requirement actually demands before evaluating a deployment.
+
 ## Architecture Variants
 
 ### Mixture of Experts (MoE)

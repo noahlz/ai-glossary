@@ -719,6 +719,11 @@ The process of running a trained model to generate outputs. Inference is distinc
 > **Sources:**
 > - ["Optimizing Inference Costs"](https://www.mirantis.com/blog/inference-costs/) (Mirantis)
 
+### Autoregressive Generation
+<!-- index: Autoregressive Generation | Generates a sequence one token at a time, each conditioned on all prior tokens – the default for LLMs -->
+
+The standard LLM generation method: produce output one token at a time, left to right, each token conditioned on all before it. This sequential dependency makes decoding memory-bound and makes latency scale with output length – unlike diffusion language models (dLLMs), which refine all tokens in parallel.
+
 ### Test-Time Compute
 <!-- index: Test-Time Compute | Compute spent at inference – more reasoning time produces better answers, a new scaling axis -->
 
@@ -1041,12 +1046,20 @@ A foundation model that combines language and vision (or other modalities) so it
 > **Mix-up: Multimodal vs. multi-model** These near-homophones get swapped in slide decks regularly. A multimodal model is a single model that natively ingests and produces multiple input or output types. A multi-model system is an architecture that orchestrates several different models, typically routing requests among them or chaining their outputs. GPT-4o is multimodal. An enterprise stack that uses Claude for drafting, a small fine-tuned model for classification, and an embedding model for retrieval is multi-model. Confusing the two produces procurement errors, since "we need multimodal" is solved by a single vendor while "we need multi-model" is an integration and routing problem.
 
 ### Diffusion Model
-<!-- index: Diffusion Model | Generates content by progressively denoising random noise – powers Stable Diffusion, DALL-E, Midjourney, Sora -->
+<!-- index: Diffusion Model | Generates content by progressively denoising random noise – powers Stable Diffusion, DALL-E, Sora; text analog is the dLLM -->
 
-A class of generative AI that creates new images, videos, or audio by starting with random noise and progressively removing it through learned denoising steps. Diffusion models work in two phases: forward diffusion (adding noise to training data) and reverse diffusion (learning to remove that noise). They power Stable Diffusion, DALL-E 2/3, Midjourney, Imagen, and Sora.
+A class of generative AI that creates new images, videos, or audio by starting with random noise and progressively removing it through learned denoising steps. Diffusion models work in two phases: forward diffusion (adding noise to training data) and reverse diffusion (learning to remove that noise). They power Stable Diffusion, DALL-E 2/3, Midjourney, Imagen, and Sora. The same iterative-denoising idea has been adapted to text in diffusion language models (dLLMs), which operate on discrete tokens rather than continuous pixels – see the next entry.
 
 **Sources:**
 - ["What are Diffusion Models?"](https://www.articsledge.com/post/diffusion-models) (Articsledge)
+
+### Diffusion Language Model (dLLM)
+<!-- index: Diffusion Language Model (dLLM) | Applies diffusion to text – denoises masked tokens in parallel instead of decoding left-to-right -->
+
+A language model that generates text with a diffusion process instead of autoregressive, left-to-right decoding. Because text is discrete, it starts from a fully masked sequence and iteratively un-masks tokens in parallel across denoising steps, refining the whole output at once – the draw is speed, since parallel decoding can far outpace token-by-token generation. Examples include Inception's Mercury family and Google's Gemini Diffusion; unlike image/video diffusion, it denoises discrete tokens rather than continuous pixels.
+
+**Sources:**
+- ["Introducing Mercury"](https://www.inceptionlabs.ai/blog/introducing-mercury) (Inception)
 
 ### Generative Adversarial Network (GAN)
 <!-- index: Generative Adversarial Network (GAN) | Generator vs. discriminator training loop – suffers mode collapse where diffusion models do not -->
@@ -1578,7 +1591,7 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 **Sources:**
 - [Braintrust documentation](https://www.braintrust.dev/docs)
 
-**Artificial Analysis** An independent benchmarking site that compares models and API providers rather than instrumenting your own application. It publishes the Artificial Analysis Intelligence Index, which aggregates third-party evaluations (GPQA Diamond, Humanity's Last Exam, Terminal-Bench, SciCode, and others) into a single score, alongside measured output speed (tokens per second), latency, and price across providers, plus crowd-voted text-to-image and video arenas. Widely cited in industry discussion as a neutral reference for which model is strongest, fastest, or cheapest <!-- index: Artificial Analysis | Independent site benchmarking model intelligence, speed, and price across labs and API providers -->
+**Artificial Analysis** An independent site that benchmarks models and API providers – not your own app – on intelligence (its composite Intelligence Index), output speed, latency, and price, plus crowd-voted image and video arenas. Widely cited as a neutral reference for which model is strongest, fastest, or cheapest <!-- index: Artificial Analysis | Independent site benchmarking model intelligence, speed, and price across labs and API providers -->
 
 **Sources:**
 - [Artificial Analysis](https://artificialanalysis.ai/)

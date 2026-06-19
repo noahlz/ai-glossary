@@ -26,6 +26,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Artificial Superintelligence (ASI)](glossary.md#artificial-superintelligence-asi) | Theoretical AI surpassing human intelligence broadly – requires AGI as a prerequisite |
 | [Attention Mechanism](glossary.md#attention-mechanism) | Computes a weighted combination of all inputs at each position, weighting relevant tokens higher |
 | [AutoGen](glossary.md#orchestration-frameworks) | Microsoft Research multi-agent framework – in maintenance mode 2026, consolidated into Microsoft Agent Framework |
+| [Autoregressive Generation](glossary.md#autoregressive-generation) | Generates a sequence one token at a time, each conditioned on all prior tokens – the default for LLMs |
 | [AWS Trainium and Inferentia](glossary.md#aws-trainium-and-inferentia) | Amazon AI chips: Trainium2 for training, Inferentia2 for inference – Anthropic Project Rainier uses Trainium2 |
 | [Azure OpenAI Service and Azure AI Foundry](glossary.md#cloud-ai-platforms) | Azure OpenAI: enterprise access to OpenAI models; AI Foundry: multi-vendor platform for building AI agents |
 | [Backpropagation](glossary.md#backpropagation) | Computes gradients via chain rule from output to input – makes deep learning tractable |
@@ -68,7 +69,8 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [DeepSeek](companies.md#frontier-labs) | Chinese lab whose January 2025 R1 model matched o1 at a fraction of training cost – spun from a hedge fund |
 | [Demis Hassabis](whoswho.md#founders--lab-leadership) | Google DeepMind co-founder and CEO – 2024 Nobel Prize in Chemistry for AlphaFold |
 | [Devin](companies.md#enterprise--developer-ai-products) | Cognition Labs' autonomous coding agent announced March 2024 – first widely-marketed agentic coder |
-| [Diffusion Model](glossary.md#diffusion-model) | Generates content by progressively denoising random noise – powers Stable Diffusion, DALL-E, Midjourney, Sora |
+| [Diffusion Language Model (dLLM)](glossary.md#diffusion-language-model-dllm) | Applies diffusion to text – denoises masked tokens in parallel instead of decoding left-to-right |
+| [Diffusion Model](glossary.md#diffusion-model) | Generates content by progressively denoising random noise – powers Stable Diffusion, DALL-E, Sora; text analog is the dLLM |
 | [Direct Preference Optimization (DPO)](glossary.md#direct-preference-optimization-dpo) | Fine-tunes on human preference data without a separate reward model – simpler alternative to RLHF |
 | [Dropout](glossary.md#dropout) | Randomly zeros ~10–50% of activations during training to prevent overfitting – disabled at inference |
 | [DSPy](glossary.md#orchestration-frameworks) | Stanford declarative LM framework – auto-tunes prompts, instructions, and few-shot examples against task metrics |

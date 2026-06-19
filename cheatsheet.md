@@ -13,6 +13,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Alibaba (Qwen)](companies.md#frontier-labs) | Alibaba Cloud team releasing competitive open-weight LLMs and vision-language models under the Qwen brand |
 | [Alignment](glossary.md#alignment) | Research ensuring AI behavior matches human values – key methods include RLHF, Constitutional AI, and DPO |
 | [Amazon Bedrock](glossary.md#cloud-ai-platforms) | AWS managed GenAI service – unified API across 8+ model providers with fine-tuning, RAG, agents, and guardrails |
+| [Amazon Quick Suite](companies.md#enterprise--developer-ai-products) | AWS agentic AI workspace merging Amazon Q Business and QuickSight (Oct 2025) |
 | [Amazon SageMaker](glossary.md#cloud-ai-platforms) | AWS ML platform for training, tuning, and deploying custom models – JumpStart exposes foundation models |
 | [AMD Instinct MI300 Series](glossary.md#amd-instinct-mi300-series) | 3D chiplet design stacking compute dies on HBM – MI325X has 256 GB HBM3E, deployed at scale by Azure and Meta |
 | [Andrej Karpathy](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Founder of Eureka Labs; Tesla AI director, OpenAI founding member, and "Zero to Hero" educator |
@@ -157,6 +158,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Microsoft 365 Copilot](companies.md#enterprise--developer-ai-products) | Enterprise AI assistant in Word, Excel, Outlook, and Teams grounded in Microsoft Graph |
 | [Microsoft Agent Framework](glossary.md#orchestration-frameworks) | Microsoft open-source SDK for single/multi-agent systems (.NET/Python), GA April 2026 – unifies SK and AutoGen |
 | [Microsoft Copilot (consumer)](companies.md#consumer-ai-products) | Free chat assistant at copilot.microsoft.com powered by GPT models and Bing search |
+| [Microsoft Scout](companies.md#enterprise--developer-ai-products) | Microsoft's first always-on "Autopilot" agent (June 2026) – Frontier preview |
 | [Midjourney](companies.md#consumer-ai-products) | Independent AI image generation lab founded 2021 – dominant consumer brand through 2022–2024 |
 | [Mira Murati](whoswho.md#founders--lab-leadership) | Former OpenAI CTO and interim CEO (Nov 2023 crisis) – founded Thinking Machines Lab (Feb 2025) |
 | [Mistral AI](companies.md#frontier-labs) | French lab founded 2023 releasing open-weight (7B, Mixtral) and proprietary frontier models |

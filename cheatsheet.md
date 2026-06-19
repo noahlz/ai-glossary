@@ -74,7 +74,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Early Stopping](glossary.md#early-stopping) | Halt training when validation loss stops improving – prevents overfitting past best checkpoint |
 | [ElevenLabs](companies.md#consumer-ai-products) | Category-leading voice platform for TTS, voice cloning, dubbing, and voice agents |
 | [Eliezer Yudkowsky](whoswho.md#commentators-and-critics) | MIRI co-founder and foundational figure in AI existential risk – reference point in nearly every AI-risk debate |
-| [Elon Musk](whoswho.md#founders--lab-leadership) | xAI founder and CEO building Grok and Memphis Colossus; acquired X/Twitter (Mar 2025) |
+| [Elon Musk](whoswho.md#founders--lab-leadership) | xAI founder and CEO building Grok and Memphis Colossus; xAI acquired X (Mar 2025) |
 | [Embeddings](glossary.md#embeddings) | Vectors encoding semantic meaning – similar content clusters nearby in vector space |
 | [Emergent Abilities](glossary.md#emergent-abilities) | Capabilities appearing unpredictably above a scale threshold – e.g., three-digit addition; sudden onset disputed |
 | [Emily M. Bender](whoswho.md#commentators-and-critics) | UW linguistics professor and co-author of "Stochastic Parrots" (2021) – leading LLM critic |
@@ -90,7 +90,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Foundation Model](glossary.md#foundation-model) | General-purpose model trained on broad data – not all are LLMs |
 | [Gary Marcus](whoswho.md#commentators-and-critics) | Cognitive scientist and persistent LLM skeptic running "Marcus on AI" Substack on failure modes |
 | [Gemini](companies.md#consumer-ai-products) | Google's consumer chat product – renamed from Bard February 2024 to align with the model family |
-| [Gemini CLI](companies.md#enterprise--developer-ai-products) | Google's open-source agentic coding CLI powered by Gemini for terminal workflows |
+| [Gemini CLI](companies.md#enterprise--developer-ai-products) | Google's open-source Gemini coding CLI – shut down June 2026 for consumer tiers, superseded by Antigravity CLI |
 | [Generative Adversarial Network (GAN)](glossary.md#generative-adversarial-network-gan) | Generator vs. discriminator training loop – suffers mode collapse where diffusion models do not |
 | [Geoffrey Hinton](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | 2018 Turing Award + 2024 Nobel Physics – left Google (May 2023) to speak on AI risk |
 | [GitHub Copilot](companies.md#enterprise--developer-ai-products) | AI pair-programmer launched 2021 with IDE extensions supporting GPT, Claude, and Gemini |
@@ -122,14 +122,14 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Hyperscaler](glossary.md#hyperscaler) | Global cloud providers (AWS, Azure, GCP) – GPU-dense AI clusters are slow and costly to provision |
 | [Hyperscaler Custom Silicon](glossary.md#hyperscaler-custom-silicon) | In-house AI accelerators to cut NVIDIA dependence – examples: Microsoft Maia 100, Meta MTIA, OpenAI/Broadcom |
 | [IBM watsonx](glossary.md#cloud-ai-platforms) | Enterprise AI: watsonx.ai (models), .data (governance), .governance (risk) – no customer data used in training |
-| [Ilya Sutskever](whoswho.md#founders--lab-leadership) | OpenAI co-founder and former Chief Scientist – co-founded safety-focused SSI (June 2024) |
+| [Ilya Sutskever](whoswho.md#founders--lab-leadership) | OpenAI co-founder and former Chief Scientist – now CEO of Safe Superintelligence (SSI) since July 2025 |
 | [In-context Learning (ICL)](glossary.md#in-context-learning-icl) | LLM ability to adapt from prompt context without weight updates – few-shot and zero-shot are both ICL |
 | [Inference](glossary.md#inference) | Running a trained model to generate outputs – LLM inference is autoregressive and memory-bound |
 | [Inflection AI](companies.md#enterprise--developer-ai-products) | Original maker of Pi assistant – Microsoft licensed tech for ~$650M and hired most of team (Mar 2024) |
 | [Jailbreak](glossary.md#jailbreak) | Crafted input that tricks an LLM into producing content it would otherwise refuse |
 | [Jared Kaplan](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Anthropic co-founder and Chief Science Officer – lead author of foundational Scaling Laws paper (2020) |
 | [Jeff Dean](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Google DeepMind Chief Scientist – co-authored MapReduce, BigTable, TensorFlow, and Pathways |
-| [John Schulman](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Anthropic research scientist and OpenAI co-founder – co-invented PPO and architected RLHF for LLMs |
+| [John Schulman](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | OpenAI co-founder, now Chief Scientist at Thinking Machines Lab – co-invented PPO and architected RLHF for LLMs |
 | [K-Means Clustering](glossary.md#k-means-clustering) | Partitions data into K clusters by nearest-centroid assignment – sensitive to init, assumes spherical clusters |
 | [Knowledge Distillation](glossary.md#knowledge-distillation) | Large teacher trains a smaller student on soft probability distributions – carries more signal than hard labels |
 | [KV Cache (Key-Value Cache)](glossary.md#kv-cache-key-value-cache) | Stores key/value tensors to avoid recomputation – grows linearly with context, becoming a GPU memory bottleneck |
@@ -157,7 +157,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Microsoft 365 Copilot](companies.md#enterprise--developer-ai-products) | Enterprise AI assistant in Word, Excel, Outlook, and Teams grounded in Microsoft Graph |
 | [Microsoft Agent Framework](glossary.md#orchestration-frameworks) | Microsoft open-source SDK for single/multi-agent systems (.NET/Python), GA April 2026 – unifies SK and AutoGen |
 | [Microsoft Copilot (consumer)](companies.md#consumer-ai-products) | Free chat assistant at copilot.microsoft.com powered by GPT models and Bing search |
-| [Midjourney](companies.md#consumer-ai-products) | Independent AI image generation lab founded 2022 – dominant consumer brand through 2022–2024 |
+| [Midjourney](companies.md#consumer-ai-products) | Independent AI image generation lab founded 2021 – dominant consumer brand through 2022–2024 |
 | [Mira Murati](whoswho.md#founders--lab-leadership) | Former OpenAI CTO and interim CEO (Nov 2023 crisis) – founded Thinking Machines Lab (Feb 2025) |
 | [Mistral AI](companies.md#frontier-labs) | French lab founded 2023 releasing open-weight (7B, Mixtral) and proprietary frontier models |
 | [Mixture of Experts (MoE)](glossary.md#mixture-of-experts-moe) | Layer split into expert subnetworks routing a subset per token – higher compute efficiency than dense models |
@@ -226,7 +226,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Sierra](companies.md#enterprise--developer-ai-products) | AI customer-service platform building conversational agents for end-to-end issue resolution |
 | [Simon Willison](whoswho.md#commentators-and-critics) | Django co-creator and most-cited practitioner resource for model releases, evals, and LLM tooling |
 | [Snowflake Cortex](glossary.md#cloud-ai-platforms) | AI in Snowflake Data Cloud – SQL/Python functions invoke LLMs from Anthropic, Meta, Mistral, OpenAI in-perimeter |
-| [Sora](companies.md#consumer-ai-products) | OpenAI's video generation product launched Dec 2024, discontinued March 2026 |
+| [Sora](companies.md#consumer-ai-products) | OpenAI's video generation product launched Dec 2024 – app shut down April 2026, API September 2026 |
 | [Speed-to-Power (Time-to-Power)](glossary.md#speed-to-power-time-to-power) | Time from site signing to energization – 4–7 year delays in PJM/ERCOT/N. Virginia make it the primary constraint |
 | [Stability AI](companies.md#enterprise--developer-ai-products) | Maker of Stable Diffusion, the open-weight image model that catalyzed consumer AI-image boom |
 | [Suno](companies.md#consumer-ai-products) | Generative music product launched 2023 – subject of RIAA copyright lawsuit active as of mid-2026 |
@@ -258,6 +258,6 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Watermarking](glossary.md#watermarking) | Hidden machine-detectable signal in AI output (pixels, audio phase, biased tokens) – fragile to paraphrase |
 | [Weights & Biases Weave](glossary.md#observability-and-evaluation) | LLM tracing and evaluation from W&B with structured traces, custom evaluators, and integrated experiment management |
 | [xAI](companies.md#frontier-labs) | Elon Musk's lab founded 2023 – builds Grok and operates the Colossus GPU cluster in Memphis |
-| [Yann LeCun](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Meta Chief AI Scientist, 2018 Turing Award – argues LLMs insufficient for human-level AI |
+| [Yann LeCun](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | AMI Labs executive chairman (left Meta 2025), 2018 Turing Award – argues LLMs insufficient for human-level AI |
 | [Yoshua Bengio](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Mila scientific director, 2018 Turing Award – chairs International AI Safety Report (UK-commissioned) |
 | [Zero-shot Prompting](glossary.md#zero-shot-prompting) | Task performance with no examples, relying on pre-training knowledge – works well with instruction-tuned models |

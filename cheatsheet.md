@@ -5,6 +5,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | Term | Definition |
 |------|------------|
 | [Activation Function](glossary.md#activation-function) | Non-linearity applied after each weighted sum – historically ReLU, now GELU in transformers |
+| [Agent Development Kit (ADK)](glossary.md#orchestration-frameworks) | Google open-source agent framework (Python/Java/Go/TS) for Vertex AI – ADK 2.0 graph workflows May 2026 |
 | [Agentic RAG](glossary.md#agentic-rag) | Agent loop drives retrieval and query reformulation for multi-hop questions – higher latency than standard RAG |
 | [Agentic Workflow](glossary.md#agentic-workflow) | Connected agent steps – patterns include reflection, tool use, planning, and multi-agent collaboration |
 | [AI Agent](glossary.md#ai-agent) | System that autonomously designs workflows and uses tools to complete multi-step tasks |
@@ -13,10 +14,10 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Alibaba (Qwen)](companies.md#frontier-labs) | Alibaba Cloud team releasing competitive open-weight LLMs and vision-language models under the Qwen brand |
 | [Alignment](glossary.md#alignment) | Research ensuring AI behavior matches human values – key methods include RLHF, Constitutional AI, and DPO |
 | [Amazon Bedrock](glossary.md#cloud-ai-platforms) | AWS managed GenAI service – unified API across 8+ model providers with fine-tuning, RAG, agents, and guardrails |
-| [Amazon Quick Suite](companies.md#enterprise--developer-ai-products) | AWS agentic AI workspace merging Amazon Q Business and QuickSight (Oct 2025) |
+| [Amazon Quick Suite](companies.md#enterprise--developer-ai-products) | AWS agentic AI workspace (Amazon Quick, formerly Quick Suite) merging Amazon Q Business and QuickSight (Oct 2025) |
 | [Amazon SageMaker](glossary.md#cloud-ai-platforms) | AWS ML platform for training, tuning, and deploying custom models – JumpStart exposes foundation models |
 | [AMD Instinct MI300 Series](glossary.md#amd-instinct-mi300-series) | 3D chiplet design stacking compute dies on HBM – MI325X has 256 GB HBM3E, deployed at scale by Azure and Meta |
-| [Andrej Karpathy](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Founder of Eureka Labs; Tesla AI director, OpenAI founding member, and "Zero to Hero" educator |
+| [Andrej Karpathy](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Anthropic pre-training (May 2026), Eureka Labs founder – ex-Tesla AI director, OpenAI founding member, "Zero to Hero" educator |
 | [Andrew Ng](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Founded DeepLearning.AI, Landing AI, and AI Fund; Coursera ML course is world's most-completed |
 | [Anthropic](companies.md#frontier-labs) | AI safety lab behind Claude, Constitutional AI, and Model Context Protocol |
 | [Arize Phoenix](glossary.md#observability-and-evaluation) | Open-source LLM observability library with OpenTelemetry tracing, evaluation, prompt management, and self-hosted UI |
@@ -27,8 +28,8 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Attention Mechanism](glossary.md#attention-mechanism) | Computes a weighted combination of all inputs at each position, weighting relevant tokens higher |
 | [AutoGen](glossary.md#orchestration-frameworks) | Microsoft Research multi-agent framework – in maintenance mode 2026, consolidated into Microsoft Agent Framework |
 | [Autoregressive Generation](glossary.md#autoregressive-generation) | Generates a sequence one token at a time, each conditioned on all prior tokens – the default for LLMs |
-| [AWS Trainium and Inferentia](glossary.md#aws-trainium-and-inferentia) | Amazon AI chips: Trainium2 for training, Inferentia2 for inference – Anthropic Project Rainier uses Trainium2 |
-| [Azure OpenAI Service and Azure AI Foundry](glossary.md#cloud-ai-platforms) | Azure OpenAI: enterprise access to OpenAI models; AI Foundry: multi-vendor platform for building AI agents |
+| [AWS Trainium and Inferentia](glossary.md#aws-trainium-and-inferentia) | Amazon AI chips: Trainium2/3 for training, Inferentia2 for inference – Anthropic Project Rainier uses Trainium2 |
+| [Azure OpenAI Service and Microsoft Foundry](glossary.md#cloud-ai-platforms) | Azure OpenAI: enterprise access to OpenAI models – Microsoft Foundry (ex-Azure AI Foundry): multi-vendor platform for building AI agents |
 | [Backpropagation](glossary.md#backpropagation) | Computes gradients via chain rule from output to input – makes deep learning tractable |
 | [Bahdanau Attention](glossary.md#bahdanau-attention) | Decoder attends over all encoder states with learned alignment weights – fixed the seq2seq bottleneck |
 | [Bare-metal](glossary.md#bare-metal) | Direct physical hardware access without virtualization – avoids latency on compute and networking |
@@ -38,9 +39,10 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Bias-Variance Tradeoff](glossary.md#bias-variance-tradeoff) | Prediction error = bias (underfitting) + variance (sensitivity to sample) + irreducible noise |
 | [BM25](glossary.md#bm25) | Lexical ranking by term frequency and inverse document frequency – strong on rare terms and acronyms |
 | [Bolt.new](companies.md#enterprise--developer-ai-products) | StackBlitz's browser-based AI builder that generates full-stack apps entirely in the browser |
-| [Boris Cherny](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Anthropic engineer and Claude Code creator |
+| [Boris Cherny](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Anthropic Claude Code creator and head |
 | [Braintrust](glossary.md#observability-and-evaluation) | Commercial eval and observability platform focused on offline evaluations, datasets, and continuous improvement |
 | [C2PA / Content Credentials](glossary.md#c2pa--content-credentials) | Cryptographically signed manifest tracking generation, edits, and AI status – one EU AI Act Article 50 path |
+| [C2PA Text Embedding](glossary.md#c2pa-text-embedding-unstructured-text-manifests) | C2PA 2.3 method hiding a signed manifest in plain text via invisible Unicode variation selectors – implemented by Encypher |
 | [Cache-Augmented Generation (CAG)](glossary.md#cache-augmented-generation-cag) | Preloads fixed knowledge as KV-cache, skipping retrieval – simpler than RAG for static corpora |
 | [Cerebras WSE (Wafer-Scale Engine)](glossary.md#cerebras-wse-wafer-scale-engine) | Single-wafer processor with ~4T transistors and 900k cores – eliminates inter-chip communication bottleneck |
 | [Chain-of-Thought (CoT) Prompting](glossary.md#chain-of-thought-cot-prompting) | Instructing an LLM to show intermediate reasoning steps – only reliably improves ~100B+ param models |
@@ -50,13 +52,13 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Claude](companies.md#consumer-ai-products) | Anthropic's consumer and team product with Free, Pro, Max, Team, and Enterprise tiers |
 | [Claude Code](companies.md#enterprise--developer-ai-products) | Anthropic's terminal-native coding agent with IDE integrations, file editing, and shell execution |
 | [Clay](companies.md#enterprise--developer-ai-products) | AI-native sales-prospecting platform combining data enrichment with AI-written outbound |
-| [Cohere](companies.md#frontier-labs) | Enterprise RAG and embeddings platform (Command R+, Embed, Rerank) – merged with Aleph Alpha April 2026 |
+| [Cohere](companies.md#frontier-labs) | Enterprise RAG and embeddings platform (Command R+, Embed, Rerank) – merging with Aleph Alpha (definitive agreement Sept 2026) |
 | [Constitutional AI (CAI)](glossary.md#constitutional-ai-cai) | Model critiques and refines its own outputs against a predefined set of principles |
 | [Context Window](glossary.md#context-window) | Max tokens a model considers at once – prone to lost-in-the-middle bias |
 | [Convolutional Neural Network (CNN)](glossary.md#convolutional-neural-network-cnn) | Filters sliding over input detect local patterns – translation-equivariant and parameter-efficient on images |
 | [CrewAI](glossary.md#orchestration-frameworks) | Open-source Python framework orchestrating role-playing agents via sequential, hierarchical, or event-driven flows |
 | [Cross-Validation (K-fold)](glossary.md#cross-validation-k-fold) | Trains K times rotating which fold is validation – averages to a stable performance estimate |
-| [Cursor](companies.md#enterprise--developer-ai-products) | AI-first VS Code fork by Anysphere with agent mode and multi-file editing – leading commercial AI IDE |
+| [Cursor](companies.md#enterprise--developer-ai-products) | AI-first VS Code fork by Anysphere with agent mode and multi-file editing – acquired by SpaceX 2026 |
 | [Daniela Amodei](whoswho.md#founders--lab-leadership) | Anthropic co-founder and president running operations, policy, and go-to-market |
 | [Dario Amodei](whoswho.md#founders--lab-leadership) | Anthropic co-founder and CEO, former OpenAI VP Research – author of "Machines of Loving Grace" |
 | [Data Lineage](glossary.md#data-lineage) | Recorded flow of data through transformations – necessary but not sufficient for provenance |
@@ -67,7 +69,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Decoder-Only Architecture](glossary.md#decoder-only-architecture) | Transformer with masked self-attention + feed-forward, used by GPT and most LLMs – optimized for generation |
 | [Deep Learning](glossary.md#deep-learning) | Neural networks with many hidden layers learning feature hierarchies – inflection point: AlexNet (2012) |
 | [DeepSeek](companies.md#frontier-labs) | Chinese lab whose January 2025 R1 model matched o1 at a fraction of training cost – spun from a hedge fund |
-| [Demis Hassabis](whoswho.md#founders--lab-leadership) | Google DeepMind co-founder and CEO – 2024 Nobel Prize in Chemistry for AlphaFold |
+| [Demis Hassabis](whoswho.md#founders--lab-leadership) | Google DeepMind co-founder, Alphabet chief scientist since Aug 2026 – 2024 Nobel Prize in Chemistry for AlphaFold |
 | [Devin](companies.md#enterprise--developer-ai-products) | Cognition Labs' autonomous coding agent announced March 2024 – first widely-marketed agentic coder |
 | [Diffusion Language Model (dLLM)](glossary.md#diffusion-language-model-dllm) | Applies diffusion to text – denoises masked tokens in parallel instead of decoding left-to-right |
 | [Diffusion Model](glossary.md#diffusion-model) | Generates content by progressively denoising random noise – powers Stable Diffusion, DALL-E, Sora; text analog is the dLLM |
@@ -78,7 +80,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Early Stopping](glossary.md#early-stopping) | Halt training when validation loss stops improving – prevents overfitting past best checkpoint |
 | [ElevenLabs](companies.md#consumer-ai-products) | Category-leading voice platform for TTS, voice cloning, dubbing, and voice agents |
 | [Eliezer Yudkowsky](whoswho.md#commentators-and-critics) | MIRI co-founder and foundational figure in AI existential risk – reference point in nearly every AI-risk debate |
-| [Elon Musk](whoswho.md#founders--lab-leadership) | xAI founder and CEO building Grok and Memphis Colossus; xAI acquired X (Mar 2025) |
+| [Elon Musk](whoswho.md#founders--lab-leadership) | xAI founder building Grok and Memphis Colossus – xAI acquired X (Mar 2025), merged into SpaceX (Feb 2026) |
 | [Embeddings](glossary.md#embeddings) | Vectors encoding semantic meaning – similar content clusters nearby in vector space |
 | [Emergent Abilities](glossary.md#emergent-abilities) | Capabilities appearing unpredictably above a scale threshold – e.g., three-digit addition; sudden onset disputed |
 | [Emily M. Bender](whoswho.md#commentators-and-critics) | UW linguistics professor and co-author of "Stochastic Parrots" (2021) – leading LLM critic |
@@ -107,15 +109,15 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Gradient Boosting (XGBoost, LightGBM, CatBoost)](glossary.md#gradient-boosting-xgboost-lightgbm-catboost) | Sequentially builds shallow trees on residual errors – dominates tabular data in fraud, credit, and forecasting |
 | [Gradient Descent (SGD / Mini-batch SGD)](glossary.md#gradient-descent-sgd--mini-batch-sgd) | Updates weights by stepping in the negative gradient direction; mini-batch uses a small subset per step |
 | [Greg Brockman](whoswho.md#founders--lab-leadership) | OpenAI co-founder and president; technical leader of early infrastructure and engineering |
-| [Grok](companies.md#consumer-ai-products) | xAI's chat assistant on X and grok.com with real-time access to X content |
-| [Groq](glossary.md#developer-platforms-and-model-hosts) | Custom LPU inference hardware and GroqCloud serving open-weight models at high tokens-per-second |
-| [Groq LPU](glossary.md#groq-lpu) | Language Processing Unit for low-latency inference – compiler-controlled scheduling, 80+ TB/s on-chip bandwidth |
+| [Grok](companies.md#consumer-ai-products) | xAI's (now SpaceX's) chat assistant on X and grok.com with real-time access to X content |
+| [Groq](glossary.md#developer-platforms-and-model-hosts) | Custom LPU inference hardware and GroqCloud serving open-weight models at high tokens-per-second – technology licensed to NVIDIA Dec 2025 |
+| [Groq LPU](glossary.md#groq-lpu) | Language Processing Unit for low-latency inference – compiler-controlled scheduling, 80+ TB/s on-chip bandwidth – licensed by NVIDIA Dec 2025 |
 | [Grounding](glossary.md#grounding) | Connecting model output to real-world facts or trusted data sources to prevent hallucination |
 | [Guardrails](glossary.md#guardrails) | Input/output monitors that detect and block harmful or policy-violating content |
 | [Hallucination](glossary.md#hallucination) | Fluent but ungrounded output generated by predicting likely tokens, not verified facts |
 | [Harvey](companies.md#enterprise--developer-ai-products) | AI platform for legal work – contract analysis, drafting, and research deployed at major law firms |
 | [Haystack](glossary.md#orchestration-frameworks) | Open-source Python framework by deepset composing retrievers, rankers, and document stores into RAG pipelines |
-| [Helicone](glossary.md#model-gateways-and-routers) | Open-source LLM observability gateway capturing requests, costs, and traces across providers with dashboards |
+| [Helicone](glossary.md#model-gateways-and-routers) | Open-source LLM observability gateway capturing requests, costs, and traces across providers with dashboards – acquired by Mintlify 2026 |
 | [HeyGen](companies.md#consumer-ai-products) | AI avatar video platform generating talking-head videos from text with cloned voices and faces |
 | [High-Bandwidth Memory (HBM)](glossary.md#high-bandwidth-memory-hbm) | On-chip memory determining model state capacity on AI accelerators – bandwidth is primary inference bottleneck |
 | [Hugging Face](glossary.md#developer-platforms-and-model-hosts) | Community hub for 1M+ open models and 100k+ datasets – maintains Transformers, Diffusers, TGI |
@@ -124,7 +126,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Hybrid Search](glossary.md#hybrid-search) | Fuses BM25 and dense vector rankings – captures both exact terms and paraphrases |
 | [Hyperparameter](glossary.md#hyperparameter) | Config set before training (learning rate, batch size, dropout, etc.) – tuned on the validation set |
 | [Hyperscaler](glossary.md#hyperscaler) | Global cloud providers (AWS, Azure, GCP) – GPU-dense AI clusters are slow and costly to provision |
-| [Hyperscaler Custom Silicon](glossary.md#hyperscaler-custom-silicon) | In-house AI accelerators to cut NVIDIA dependence – examples: Microsoft Maia 100, Meta MTIA, OpenAI/Broadcom |
+| [Hyperscaler Custom Silicon](glossary.md#hyperscaler-custom-silicon) | In-house AI accelerators to cut NVIDIA dependence – examples: Microsoft Maia 200, Meta MTIA, OpenAI/Broadcom |
 | [IBM watsonx](glossary.md#cloud-ai-platforms) | Enterprise AI: watsonx.ai (models), .data (governance), .governance (risk) – no customer data used in training |
 | [Ilya Sutskever](whoswho.md#founders--lab-leadership) | OpenAI co-founder and former Chief Scientist – now CEO of Safe Superintelligence (SSI) since July 2025 |
 | [In-context Learning (ICL)](glossary.md#in-context-learning-icl) | LLM ability to adapt from prompt context without weight updates – few-shot and zero-shot are both ICL |
@@ -133,7 +135,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Inflection AI](companies.md#enterprise--developer-ai-products) | Original maker of Pi assistant – Microsoft licensed tech for ~$650M and hired most of team (Mar 2024) |
 | [Jailbreak](glossary.md#jailbreak) | Crafted input that tricks an LLM into producing content it would otherwise refuse |
 | [Jared Kaplan](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Anthropic co-founder and Chief Science Officer – lead author of foundational Scaling Laws paper (2020) |
-| [Jeff Dean](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Google DeepMind Chief Scientist – co-authored MapReduce, BigTable, TensorFlow, and Pathways |
+| [Jeff Dean](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Discovery Loop co-founder, ex-Google Chief Scientist (left Aug 2026) – co-authored MapReduce, BigTable, TensorFlow, and Pathways |
 | [Jim Fan](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | NVIDIA Distinguished Scientist co-leading the GEAR robotics lab and Project GR00T – "physical AGI" voice |
 | [John Schulman](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | OpenAI co-founder, now Chief Scientist at Thinking Machines Lab – co-invented PPO and architected RLHF for LLMs |
 | [K-Means Clustering](glossary.md#k-means-clustering) | Partitions data into K clusters by nearest-centroid assignment – sensitive to init, assumes spherical clusters |
@@ -158,8 +160,8 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Luma AI](companies.md#consumer-ai-products) | AI video generation from 3D/NeRF tech – Dream Machine launched June 2024 as top consumer brand |
 | [Memory (Agent Context)](glossary.md#memory-agent-context) | Agent context retention: short-term in-context, long-term via external vector stores |
 | [Memory (Conversational)](glossary.md#memory-conversational) | Persistent storage that recalls user facts across sessions via engineered retrieval and reinjection |
-| [Meta AI](companies.md#consumer-ai-products) | Meta's consumer assistant embedded in WhatsApp, Instagram, Messenger, and Facebook via Llama |
-| [Meta AI / FAIR](companies.md#frontier-labs) | Meta's AI org behind open-weight Llama models and the Meta AI assistant across Meta apps |
+| [Meta AI](companies.md#consumer-ai-products) | Meta's consumer assistant embedded in WhatsApp, Instagram, Messenger, and Facebook via Muse Spark |
+| [Meta AI / FAIR](companies.md#frontier-labs) | Meta's AI org behind open-weight Llama, the proprietary Muse Spark model, and the Meta AI assistant |
 | [Microsoft 365 Copilot](companies.md#enterprise--developer-ai-products) | Enterprise AI assistant in Word, Excel, Outlook, and Teams grounded in Microsoft Graph |
 | [Microsoft Agent Framework](glossary.md#orchestration-frameworks) | Microsoft open-source SDK for single/multi-agent systems (.NET/Python), GA April 2026 – unifies SK and AutoGen |
 | [Microsoft Copilot (consumer)](companies.md#consumer-ai-products) | Free chat assistant at copilot.microsoft.com powered by GPT models and Bing search |
@@ -169,12 +171,12 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Mistral AI](companies.md#frontier-labs) | French lab founded 2023 releasing open-weight (7B, Mixtral) and proprietary frontier models |
 | [Mixture of Experts (MoE)](glossary.md#mixture-of-experts-moe) | Layer split into expert subnetworks routing a subset per token – higher compute efficiency than dense models |
 | [Model Card](glossary.md#model-card) | Structured doc covering intended use, training data, evaluations, and limitations – required under EU AI Act |
-| [Model Context Protocol (MCP)](glossary.md#model-context-protocol-mcp) | Anthropic open standard (Nov 2024) for AI access to external data/systems – adopted by OpenAI March 2025 |
+| [Model Context Protocol (MCP)](glossary.md#model-context-protocol-mcp) | Open standard for AI access to external data/systems – Anthropic Nov 2024, Linux Foundation AAIF since Dec 2025 |
 | [Multimodal Model](glossary.md#multimodal-model) | Foundation model that processes text, images, audio, and/or video together |
 | [Mustafa Suleyman](whoswho.md#founders--lab-leadership) | Microsoft AI CEO (since Mar 2024) – co-founded DeepMind (2010) and Inflection AI (2022) |
 | [Neocloud](glossary.md#neocloud) | GPU-optimized cloud emerged 2024–25 – H100 ~$34/hr vs ~$98 hyperscaler (66% cheaper) |
 | [Neural Network](glossary.md#neural-network) | Layers of units computing weighted sums + non-linear activations, with weights learned by gradient descent |
-| [Noam Shazeer](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Transformer paper co-author, inventor of MoE and Multi-Query Attention – Google DeepMind Gemini co-lead |
+| [Noam Shazeer](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Transformer paper co-author, inventor of MoE and Multi-Query Attention – OpenAI architecture research lead since Jun 2026 |
 | [NotebookLM](companies.md#consumer-ai-products) | Google's source-grounded research product known for Gemini-powered podcast-style Audio Overviews |
 | [Notion AI](companies.md#enterprise--developer-ai-products) | Writing assistance, summarization, Q&A, and autonomous agents embedded in Notion workspaces |
 | [NVIDIA Blackwell](glossary.md#nvidia-blackwell) | 2024 GPU arch with 208B transistors and FP4 precision – B100/B200/GB200 dominant in 2026 |
@@ -185,15 +187,15 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [NVLink / NVSwitch](glossary.md#nvlink--nvswitch) | NVIDIA high-bandwidth intranode interconnects for GPU-to-GPU communication without rack hop penalties |
 | [Ollama](glossary.md#inference-serving-and-runtime) | Open-source tool for running local LLMs on macOS/Linux/Windows via single CLI and OpenAI-compatible API |
 | [One-shot Learning](glossary.md#one-shot-learning) | Prompting with a single example – often the largest performance jump is zero-shot to one-shot |
-| [OpenAI](companies.md#frontier-labs) | Creator of GPT, o-series, ChatGPT, Sora, and Codex – capped-profit under nonprofit, Microsoft-backed |
+| [OpenAI](companies.md#frontier-labs) | Creator of GPT, ChatGPT, and Codex – public benefit corporation under the OpenAI Foundation, Microsoft-backed |
 | [OpenAI Codex](companies.md#enterprise--developer-ai-products) | OpenAI's 2025 agentic coding product with cloud and CLI surfaces – distinct from the original 2021 API |
-| [OpenRouter](glossary.md#model-gateways-and-routers) | Hosted model marketplace with one OpenAI-compatible API spanning hundreds of models across major providers |
+| [OpenRouter](glossary.md#model-gateways-and-routers) | Hosted model marketplace with one OpenAI-compatible API spanning hundreds of models across major providers – Stripe acquisition announced Aug 2026 |
 | [Optimizer (Adam, AdamW)](glossary.md#optimizer-adam-adamw) | Adam adds momentum and per-parameter scaling; AdamW is the standard variant for LLMs |
 | [Overfitting and Underfitting](glossary.md#overfitting-and-underfitting) | Overfitting: fits noise (high train, low valid loss); underfitting: low capacity (both losses high) |
 | [Parameter-Efficient Fine-Tuning (PEFT)](glossary.md#parameter-efficient-fine-tuning-peft) | Freezes bulk of model and fine-tunes a small subset – selective, reparameterization (LoRA), or additive methods |
 | [Parameters](glossary.md#parameters) | Learned numerical values defining model behavior – modern models have hundreds of billions to trillions |
 | [Perplexity](companies.md#consumer-ai-products) | Answer engine combining LLM generation with real-time web search and inline citations |
-| [Portkey](glossary.md#model-gateways-and-routers) | Production LLM gateway with observability, routing across 200+ models, caching, fallbacks, budgets, and guardrails |
+| [Portkey](glossary.md#model-gateways-and-routers) | Production LLM gateway with observability, routing across 200+ models, caching, fallbacks, budgets, and guardrails – acquired by Palo Alto Networks 2026 |
 | [Power Density (kW per Rack)](glossary.md#power-density-kw-per-rack) | Primary AI datacenter sizing unit – jumped from 5–15 kW (enterprise) to 120 kW (NVL72) |
 | [Pre-training](glossary.md#pre-training) | Initial self-supervised training on large data to build general capability |
 | [Principal Component Analysis (PCA)](glossary.md#principal-component-analysis-pca) | Projects data onto top-K orthogonal axes of maximum variance – cheap linear dim-reduction before clustering |
@@ -201,7 +203,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Prompt Caching](glossary.md#prompt-caching) | API feature that reuses cached KV state for repeated prompt prefixes at ~10% of normal input token cost |
 | [Prompt Engineering](glossary.md#prompt-engineering) | Designing and refining LLM inputs via techniques like few-shot, CoT, and role assignment |
 | [Prompt Injection](glossary.md#prompt-injection) | Untrusted content carries instructions the model follows as if from the developer (OWASP LLM01) |
-| [Provenance](glossary.md#provenance) | Origin metadata (creator, date, tools, transformations) for verification – EU AI Act enforceable Aug 2026 |
+| [Provenance](glossary.md#provenance) | Origin metadata (creator, date, tools, transformations) for verification – EU AI Act Art. 50 applies Aug 2026 |
 | [Pruning](glossary.md#pruning) | Compress model by removing redundant parameters – replaces near-zero values with zero (sparsity) |
 | [PUE (Power Usage Effectiveness)](glossary.md#pue-power-usage-effectiveness) | Total facility power ÷ IT load; 1.0 = zero overhead – hyperscalers target ~1.1 vs. global average ~1.55–1.59 |
 | [Pydantic AI](glossary.md#orchestration-frameworks) | Type-safe Python agent framework treating LLM calls as validated Pydantic functions – with dependency injection |
@@ -214,7 +216,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Reinforcement Learning (RL)](glossary.md#reinforcement-learning-rl) | Agent learns by interacting with an environment and updating policy on reward signal – powers RLHF |
 | [Reinforcement Learning from AI Feedback (RLAIF)](glossary.md#reinforcement-learning-from-ai-feedback-rlaif) | RLHF variant using an LLM instead of humans to generate preferences – matches RLHF on summarization and dialogue |
 | [Reinforcement Learning from Human Feedback (RLHF)](glossary.md#reinforcement-learning-from-human-feedback-rlhf) | Collect preferences, train reward model, fine-tune LLM with RL – aligns outputs to human values |
-| [Replicate](glossary.md#developer-platforms-and-model-hosts) | Cloud platform for running ML models via HTTP with pay-per-second GPU pricing and Cog packaging |
+| [Replicate](glossary.md#developer-platforms-and-model-hosts) | Cloud platform for running ML models via HTTP with pay-per-second GPU pricing and Cog packaging – acquired by Cloudflare |
 | [Replit Agent](companies.md#enterprise--developer-ai-products) | In-browser autonomous coding agent that ships full apps from natural-language prompts |
 | [Reranking](glossary.md#reranking) | Cross-encoder second-pass rescoring of top-N candidates – highest-ROI RAG add, 10–30% precision gain |
 | [Residual Connection (Skip Connection)](glossary.md#residual-connection-skip-connection) | Adds input directly to layer output (f(x) + x) so layers learn only the residual – enables very deep networks |
@@ -233,15 +235,15 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Sierra](companies.md#enterprise--developer-ai-products) | AI customer-service platform building conversational agents for end-to-end issue resolution |
 | [Simon Willison](whoswho.md#commentators-and-critics) | Django co-creator and most-cited practitioner resource for model releases, evals, and LLM tooling |
 | [Snowflake Cortex](glossary.md#cloud-ai-platforms) | AI in Snowflake Data Cloud – SQL/Python functions invoke LLMs from Anthropic, Meta, Mistral, OpenAI in-perimeter |
-| [Sora](companies.md#consumer-ai-products) | OpenAI's video generation product launched Dec 2024 – app shut down April 2026, API September 2026 |
+| [Sora](companies.md#consumer-ai-products) | OpenAI's video generation product launched Dec 2024 – app shut down April 2026, API discontinued September 2026 |
 | [Speed-to-Power (Time-to-Power)](glossary.md#speed-to-power-time-to-power) | Time from site signing to energization – 4–7 year delays in PJM/ERCOT/N. Virginia make it the primary constraint |
 | [Stability AI](companies.md#enterprise--developer-ai-products) | Maker of Stable Diffusion, the open-weight image model that catalyzed consumer AI-image boom |
-| [Suno](companies.md#consumer-ai-products) | Generative music product launched 2023 – subject of RIAA copyright lawsuit active as of mid-2026 |
+| [Suno](companies.md#consumer-ai-products) | Generative music product launched 2023 – Warner settled and licensed Nov 2025, Universal and Sony still suing |
 | [Supervised Fine-Tuning (SFT)](glossary.md#supervised-fine-tuning-sft) | Fine-tunes a model on high-quality human-written examples – typically precedes RLHF in the training pipeline |
 | [Supervised Learning](glossary.md#supervised-learning) | Train on labeled input-output pairs for classification or regression – label cost is the bottleneck |
 | [Swyx](whoswho.md#commentators-and-critics) | Coined "AI Engineer" (2023); Latent Space podcast co-host and AI Engineer conference founder |
 | [Synthesia](companies.md#enterprise--developer-ai-products) | Enterprise AI avatar video platform generating videos from text using stock and custom avatars |
-| [SynthID](glossary.md#synthid) | Google DeepMind watermarking system for text, image, audio, and video – text detector public May 2026 |
+| [SynthID](glossary.md#synthid) | Google DeepMind watermarking for text, image, audio, and video – adopted by OpenAI, ElevenLabs, Kakao May 2026 |
 | [System Prompt](glossary.md#system-prompt) | Instructions framing model role and behavior, separate from user task input – e.g. "you are a helpful assistant" |
 | [Temperature](glossary.md#temperature) | Controls output randomness – lower favors high-probability tokens; 0 is greedy decoding |
 | [TensorRT-LLM](glossary.md#inference-serving-and-runtime) | NVIDIA library for low-latency GPU inference with FP8/INT4 quantization, in-flight batching, and tensor parallelism |
@@ -254,7 +256,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Tool Use / Function Calling](glossary.md#tool-use--function-calling) | LLM calls external functions with structured arguments to retrieve data or execute tasks |
 | [Top-K Sampling](glossary.md#top-k-sampling) | Retains only the K highest-probability tokens before sampling – cuts the tail without reweighting survivors |
 | [Top-P (Nucleus) Sampling](glossary.md#top-p-nucleus-sampling) | Selects the smallest token set whose cumulative probability exceeds p – more adaptive than top-K |
-| [TPU (Tensor Processing Unit)](glossary.md#tpu-tensor-processing-unit) | Google's ML-specific custom accelerators – generations: v4, v5e, v5p, v6 (Trillium) |
+| [TPU (Tensor Processing Unit)](glossary.md#tpu-tensor-processing-unit) | Google's ML-specific custom accelerators – generations: v4, v5e, v5p, v6 (Trillium), v7 (Ironwood) |
 | [Train, Validation, Test Split](glossary.md#train-validation-test-split) | Three-way partition: train to fit, validation to tune, test for final unbiased estimate |
 | [Transfer Learning](glossary.md#transfer-learning) | Reuses a model trained on one task as the starting point for another – pre-training plus fine-tuning is canonical |
 | [Transformer](glossary.md#transformer) | Neural architecture using self-attention instead of recurrence – underpins nearly all current AI systems |
@@ -265,7 +267,8 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [vLLM](glossary.md#inference-serving-and-runtime) | Open-source inference engine with PagedAttention, continuous batching, quantization, and OpenAI-compatible API |
 | [Watermarking](glossary.md#watermarking) | Hidden machine-detectable signal in AI output (pixels, audio phase, biased tokens) – fragile to paraphrase |
 | [Weights & Biases Weave](glossary.md#observability-and-evaluation) | LLM tracing and evaluation from W&B with structured traces, custom evaluators, and integrated experiment management |
-| [xAI](companies.md#frontier-labs) | Elon Musk's lab founded 2023 – builds Grok and operates the Colossus GPU cluster in Memphis |
+| [xAI](companies.md#frontier-labs) | Elon Musk's lab founded 2023, now part of SpaceX – builds Grok and operates the Colossus GPU cluster in Memphis |
 | [Yann LeCun](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | AMI Labs executive chairman (left Meta 2025), 2018 Turing Award – argues LLMs insufficient for human-level AI |
 | [Yoshua Bengio](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Mila scientific director, 2018 Turing Award – chairs International AI Safety Report (UK-commissioned) |
+| [Zero Data Retention (ZDR)](glossary.md#zero-data-retention-zdr) | Provider discards prompts/outputs after inference – contractual API tier, unavailable for Anthropic Mythos-class models |
 | [Zero-shot Prompting](glossary.md#zero-shot-prompting) | Task performance with no examples, relying on pre-training knowledge – works well with instruction-tuned models |

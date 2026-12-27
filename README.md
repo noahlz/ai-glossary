@@ -31,6 +31,29 @@ term added without an explicit descriptor falls back to a truncated first
 sentence from the source entry — ask Claude to run a compression pass to give
 it a proper terse one-liner.
 
+## Building PDFs
+
+```
+npm install          # first time only
+npm run setup-pdfs   # first time only: installs pandoc and weasyprint
+npm run build-pdfs
+```
+
+Regenerates the cheatsheet, then writes `glossary.pdf`, `companies.pdf`,
+`whoswho.pdf`, and `cheatsheet.pdf` to `dist/` (not committed). Setup supports
+macOS (Homebrew) and Debian/Ubuntu.
+
+Each PDF shows the commit date, Git SHA, and this repository's URL under the
+title and in the footer. A `-dirty` suffix means the PDF was built with
+uncommitted changes, so the commit alone does not reproduce it.
+
+The [PDFs workflow](./.github/workflows/pdfs.yml) builds the same files on every
+pull request and push to `main`. Download them from the run's **Artifacts**
+section, or start a run by hand with `gh workflow run pdfs.yml`.
+
+Links between documents point to the Markdown files on GitHub. Styling lives in
+`scripts/pdf/style.css`.
+
 ## Attribution
 
 **Reseach and Synthesis:** [Claude](https://www.anthropic.com/claude) (Anthropic)

@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "build-cheatsheet": "node scripts/build-cheatsheet.mjs",
-    "test": "node --test scripts/test-build-cheatsheet.mjs scripts/test-apply-definitions.mjs"
+    "build-pdfs": "npm run build-cheatsheet && node scripts/build-pdfs.mjs",
+    "setup-pdfs": "bash scripts/setup-pdf-tools.sh",
+    "test": "node --test scripts/test-build-cheatsheet.mjs scripts/test-apply-definitions.mjs scripts/test-build-pdfs.mjs"
   },
   "devDependencies": {
     "unified": "^11.0.5",

@@ -54,7 +54,7 @@ A component of transformer models that computes a weighted combination of all in
 
 **Sources:**
 - ["The Attention Mechanism and Transformer Architecture Explained"](https://www.colabcodes.com/post/attention-mechanism-and-transformer-architecture) (Colabcodes)
-- ["Transformer Architecture: Attention Mechanism Fully Explained"](https://skywork.ai/blog/llm/transformer-architecture-attention-mechanism-fully-explained/) (Skywork.ai)
+- ["The Illustrated Transformer"](https://jalammar.github.io/illustrated-transformer/) (Jay Alammar)
 
 ### Self-Attention
 <!-- index: Self-Attention | Attention within a sequence – computes importance weights between all token pairs -->
@@ -151,7 +151,7 @@ Numerical representations of data, such as text, images, or audio, in which sema
 > **Mix-up: Embedding vs. encoding vs. vector** A vector is the generic mathematical object, an ordered list of numbers. An encoding is any deterministic mapping from data into a structured representation, including simple schemes like one-hot or ASCII. An embedding is a specific kind of learned vector representation, typically dense and low-dimensional, where geometric proximity reflects semantic similarity. All embeddings are vectors and a form of encoding, but not all vectors or encodings are embeddings. The distinction matters when an architecture document says "we will encode the documents" (ambiguous) versus "we will embed the documents into a vector store" (a specific semantic retrieval design).
 >
 > **Sources:**
-> - ["How are embeddings different from one-hot encoding?"](https://milvus.io/ai-quick-reference/how-are-embeddings-different-from-onehot-encoding) (Milvus)
+> - ["Embeddings"](https://developers.google.com/machine-learning/crash-course/embeddings) (Google ML Crash Course)
 
 ### Vector Database
 <!-- index: Vector Database | Storage optimized for high-dimensional vectors with similarity search (cosine, Euclidean) – central to RAG -->
@@ -169,13 +169,13 @@ A search technique that uses the intent and contextual meaning behind a query ra
 
 **Sources:**
 - ["Understanding Semantic Search"](https://dev.to/derrickryangiggs/understanding-semantic-search-vector-embeddings-and-similarity-search-2ahp) (DEV Community)
-- ["How do vector embeddings work in semantic search?"](https://milvus.io/ai-quick-reference/how-do-vector-embeddings-work-in-semantic-search) (Milvus)
+- ["Semantic Search"](https://www.sbert.net/examples/applications/semantic-search/README.html) (Sentence Transformers)
 - ["Vector Databases and Embeddings"](https://medium.com/data-science-collective/vector-databases-and-embeddings-the-foundation-of-semantic-search-d7db677af9ae) (Medium)
 
 ### BM25
 <!-- index: BM25 | Lexical ranking by term frequency and inverse document frequency – strong on rare terms and acronyms -->
 
-A classical lexical retrieval algorithm (Best Matching 25, Robertson and Spärck Jones, 1994) that scores documents by term frequency and inverse document frequency with length normalization. BM25 remains the keyword half of modern hybrid search pipelines because it handles rare terms, exact identifiers (product SKUs, error codes, names), and out-of-distribution vocabulary that dense embeddings miss.
+A classical lexical retrieval algorithm (Best Matching 25, developed by Robertson, Walker, Spärck Jones, and colleagues in the Okapi system, 1994) that scores documents by term frequency and inverse document frequency with length normalization. BM25 remains the keyword half of modern hybrid search pipelines because it handles rare terms, exact identifiers (product SKUs, error codes, names), and out-of-distribution vocabulary that dense embeddings miss.
 
 **Sources:**
 - ["Okapi BM25"](https://en.wikipedia.org/wiki/Okapi_BM25) (Wikipedia)
@@ -399,7 +399,7 @@ A residual connection adds a layer's input directly to its output – y = f(x) +
 - ["Deep Residual Learning for Image Recognition"](https://arxiv.org/abs/1512.03385) (arXiv, He et al. 2015)
 - ["Residual neural network"](https://en.wikipedia.org/wiki/Residual_neural_network) (Wikipedia)
 
-> **Mix-up: Neural network vs. deep learning vs. machine learning** These are nested, not synonymous. Machine learning is the broad field of models that learn from data and includes tree ensembles (XGBoost, random forests), kernel methods (SVMs), and probabilistic graphical models alongside neural networks. A neural network is one model class within ML. Deep learning is the subset of neural networks with many hidden layers. Linear regression is machine learning but not a neural network. A two-layer MLP is a neural network but rarely called deep learning. When a business stakeholder says "we need ML for this," they usually mean supervised learning on tabular data, where gradient boosting almost always outperforms a neural network and trains in minutes on a laptop. Reaching for deep learning by default for problems that fit in a spreadsheet is a common and expensive mistake in applied ML.
+> **Mix-up: Neural network vs. deep learning vs. machine learning** These are nested, not synonymous. Machine learning is the broad field of models that learn from data and includes tree ensembles (XGBoost, random forests), kernel methods (SVMs), and probabilistic graphical models alongside neural networks. A neural network is one model class within ML. Deep learning is the subset of neural networks with many hidden layers. Linear regression is machine learning but not a neural network. A two-layer MLP is a neural network but rarely called deep learning. When a business stakeholder says "we need ML for this," they usually mean supervised learning on tabular data, where tree-based models still tend to outperform neural networks on small and medium-sized datasets and gradient boosting trains in minutes on a laptop. Reaching for deep learning by default for problems that fit in a spreadsheet is a common and expensive mistake in applied ML.
 >
 > **Sources:**
 > - ["What's the difference between AI, ML, and Deep Learning?"](https://blogs.nvidia.com/blog/whats-difference-artificial-intelligence-machine-learning-deep-learning-ai/) (NVIDIA)
@@ -413,7 +413,7 @@ A residual connection adds a layer's input directly to its output – y = f(x) +
 Terms often conflated when discussing training duration and throughput. An epoch is one full pass through the training dataset. A batch (or mini-batch) is the subset of examples processed in a single forward-and-backward pass before the optimizer updates weights. An iteration is one such optimizer step over one batch, so iterations per epoch equals dataset size divided by batch size. Batch size has effects in two directions at once: smaller batches inject gradient noise that can improve generalization, while larger batches keep accelerators saturated and reduce wall-clock training time. Reporting "we trained for 100,000 steps" and "we trained for 3 epochs" describe different quantities, and the conversion depends on dataset and batch size.
 
 **Sources:**
-- ["Epoch (machine learning)"](https://en.wikipedia.org/wiki/Epoch_(machine_learning)) (Wikipedia)
+- ["Linear regression: Hyperparameters"](https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters) (Google ML Crash Course)
 - ["Stochastic gradient descent"](https://en.wikipedia.org/wiki/Stochastic_gradient_descent) (Wikipedia)
 
 ### Train, Validation, Test Split
@@ -591,7 +591,7 @@ A linear dimensionality-reduction technique that finds the orthogonal axes along
 - ["Decomposition: PCA"](https://scikit-learn.org/stable/modules/decomposition.html#pca) (scikit-learn)
 - ["Principal component analysis"](https://en.wikipedia.org/wiki/Principal_component_analysis) (Wikipedia)
 
-> **Mix-up: "Just use deep learning."** Boards and executives often treat deep learning as the default answer to every prediction problem, on the assumption that newer is better. On tabular data with modest feature counts and row counts in the millions rather than billions, gradient boosting outperforms deep learning at a fraction of the training and serving cost, and with better interpretability. Benchmark studies have shown XGBoost, LightGBM, and CatBoost matching or beating tuned MLPs and tabular transformers across dozens of datasets. The right question for a new ML project is "what is the structure of our data," not "do we have GPUs available." For most enterprise fraud, churn, pricing, and forecasting work, the answer is still a boosted tree.
+> **Mix-up: "Just use deep learning."** Boards and executives often treat deep learning as the default answer to every prediction problem, on the assumption that newer is better. On tabular data with modest feature counts and row counts in the millions rather than billions, gradient boosting outperforms deep learning at a fraction of the training and serving cost, and with better interpretability. Benchmark studies have shown XGBoost beating recent deep models for tabular data, including on the datasets those models were designed around, with less tuning. The right question for a new ML project is "what is the structure of our data," not "do we have GPUs available." For most enterprise fraud, churn, pricing, and forecasting work, the answer is still a boosted tree.
 >
 > **Sources:**
 > - ["Tabular Data: Deep Learning is Not All You Need"](https://arxiv.org/abs/2106.03253) (Shwartz-Ziv and Armon, arXiv)
@@ -628,7 +628,7 @@ A category of instructions that frame the model's role and behavior (for example
 ### Zero-shot Prompting
 <!-- index: Zero-shot Prompting | Task performance with no examples, relying on pre-training knowledge – works well with instruction-tuned models -->
 
-A prompting approach where the model performs a task without seeing any task-specific examples in the prompt, relying entirely on knowledge gained during pre-training and its general understanding of language. For example, asking an instruction-tuned LLM to classify the sentiment of a sentence with no labeled examples in the prompt relies on zero-shot capabilities. Zero-shot prompting is less resource-intensive than few-shot and works well with instruction-tuned models. The term is related to but distinct from "zero-shot learning," a pre-LLM concept (coined by Palatucci et al. at NeurIPS 2009) referring to a model's ability to classify instances of classes it never saw during training.
+A prompting approach where the model performs a task without seeing any task-specific examples in the prompt, relying entirely on knowledge gained during pre-training and its general understanding of language. For example, asking an instruction-tuned LLM to classify the sentiment of a sentence with no labeled examples in the prompt relies on zero-shot capabilities. Zero-shot prompting is less resource-intensive than few-shot and works well with instruction-tuned models. The term is related to but distinct from "zero-shot learning," a pre-LLM concept (formalized by Palatucci et al. at NeurIPS 2009) referring to a model's ability to classify instances of classes it never saw during training.
 
 **Sources:**
 - ["Few-Shot and Zero-Shot Learning"](https://medium.com/@anicomanesh/mastering-few-shot-and-zero-shot-learning-in-llms-a-deep-dive-into-cross-domain-generalization-b33f779f5259) (Medium, Arash Nicoomanesh)
@@ -751,7 +751,7 @@ A model that spends time "thinking" before giving an answer, typically by genera
 A memory structure in transformer inference that stores intermediate key and value tensors from the attention mechanism so they don't need to be recomputed at each decoding step. The KV cache grows linearly with context length, and its memory footprint can exceed a single GPU's high-bandwidth memory for large models or long contexts, making it a bottleneck for LLM inference.
 
 **Sources:**
-- [arXiv 2504.06319](https://arxiv.org/abs/2504.06319)
+- ["Efficient Memory Management for Large Language Model Serving with PagedAttention"](https://arxiv.org/abs/2309.06180) (Kwon et al., 2023 – vLLM paper)
 
 ### Prompt Caching
 <!-- index: Prompt Caching | API feature that reuses cached KV state for repeated prompt prefixes at ~2.5–10% of normal input token cost -->
@@ -773,7 +773,7 @@ The time delay between a request being sent and the response being received. In 
 The number of tokens or requests a system can process per unit time. LLM serving involves a tradeoff between latency-sensitive decoding and throughput-oriented prefill phases, which has driven trends toward prefill-decode disaggregation across separate GPUs.
 
 **Sources:**
-- [arXiv 2510.09665](https://arxiv.org/abs/2510.09665)
+- ["DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving"](https://arxiv.org/abs/2401.09670) (Zhong et al., 2024)
 
 ## Training and Alignment
 
@@ -800,7 +800,7 @@ A variant of RLHF that uses a ready-made LLM to mimic the job of human annotator
 A training stage where the model is fine-tuned on a small dataset of high-quality human-written answers to align its outputs with those answers. SFT typically precedes RLHF in the training pipeline.
 
 **Sources:**
-- [arXiv 2504.03784](https://arxiv.org/abs/2504.03784)
+- ["Training language models to follow instructions with human feedback"](https://arxiv.org/abs/2203.02155) (Ouyang et al., 2022 – InstructGPT paper)
 
 ### Direct Preference Optimization (DPO)
 <!-- index: Direct Preference Optimization (DPO) | Fine-tunes on human preference data without a separate reward model – simpler alternative to RLHF -->
@@ -839,7 +839,7 @@ When AI models generate text that appears credible and authoritative but is not 
 > **Mix-up: Hallucination vs. lying vs. being wrong** Non-technical users often say "the model lied to me," which anthropomorphizes the system and invites the wrong remediation. A hallucination is fluent and plausible output unsupported by training data or external evidence. The model is not concealing a true answer it knows. It is producing the statistically likely continuation of the prompt without any internal mechanism for verifying truth. Recent academic work formalizes this as an inherent property of next-token prediction rather than a bug to be fully patched. The remediation is grounding in trusted sources, retrieval, and human review, not prompt-level accusations or threats.
 >
 > **Sources:**
-> - ["What are AI hallucinations?"](https://www.ibm.com/think/topics/hallucination) (IBM)
+> - ["What are AI hallucinations?"](https://www.ibm.com/think/topics/ai-hallucinations) (IBM)
 > - ["Hallucination is Inevitable"](https://arxiv.org/abs/2401.11817) (arXiv 2401.11817)
 
 ### Grounding
@@ -848,7 +848,7 @@ When AI models generate text that appears credible and authoritative but is not 
 Connecting model outputs to real-world facts or trusted data sources so responses are based on verifiable information rather than just learned patterns. A strict definition from Lee and colleagues in 2024 requires that, given some contextual information, the LLM uses all essential knowledge from that context and adheres to its scope, without hallucinating any information.
 
 **Sources:**
-- ["LLM Grounding"](https://aisera.com/blog/llm-grounding/) (Aisera)
+- ["How Well Do Large Language Models Truly Ground?"](https://arxiv.org/abs/2311.09069) (Lee et al., 2024)
 
 ### Retrieval-Augmented Generation (RAG)
 <!-- index: Retrieval-Augmented Generation (RAG) | Retriever fetches relevant data from an external knowledge base before LLM generation -->
@@ -1117,6 +1117,7 @@ An extension of LoRA that enables fine-tuning on quantized weights, backpropagat
 
 **Sources:**
 - ["Parameter-Efficient Fine-Tuning"](https://www.hopsworks.ai/dictionary/parameter-efficient-fine-tuning-of-llms) (Hopsworks)
+- ["QLoRA: Efficient Finetuning of Quantized LLMs"](https://arxiv.org/abs/2305.14314) (Dettmers et al., 2023)
 
 ### Parameter-Efficient Fine-Tuning (PEFT)
 <!-- index: Parameter-Efficient Fine-Tuning (PEFT) | Freezes bulk of model and fine-tunes a small subset – selective, reparameterization (LoRA), or additive methods -->
@@ -1211,6 +1212,7 @@ In agentic systems, memory refers to the ability of agents to retain context, le
 Empirical relationships showing that model performance improves in predictable power-law fashion as model size (parameters), dataset size, and compute budget scale up. The Kaplan et al. (2020) scaling laws were succeeded by Chinchilla scaling, which suggested approximately 20 tokens of training data per parameter for compute-optimal training.
 
 **Sources:**
+- ["Training Compute-Optimal Large Language Models"](https://arxiv.org/abs/2203.15556) (Hoffmann et al., 2022 – Chinchilla paper)
 - ["Scaling Laws and Emergent Abilities in LLMs"](https://medium.com/@lmpo/scaling-laws-and-emergent-abilities-in-llms-a02d6e98bb14) (Medium)
 
 ### The Bitter Lesson
@@ -1315,7 +1317,7 @@ A deployment model where customers get direct access to physical hardware rather
 Accelerators that have become the dominant hardware for training and inference of LLMs due to their efficiency in memory bandwidth utilization and parallel computation. NVIDIA GPUs (the Hopper, Blackwell, and Vera Rubin generations) currently lead the market for AI workloads.
 
 **Sources:**
-- [arXiv 2504.06319](https://arxiv.org/abs/2504.06319)
+- ["NVIDIA AI Chip Market Share: Who Are the Next AI Chip Competitors?"](https://resources.altium.com/p/nvidia-holds-80-ai-chip-market-share-whos-next-ai-chip-supplier) (Altium)
 
 #### TPU (Tensor Processing Unit)
 <!-- index: TPU (Tensor Processing Unit) | Google's ML-specific custom accelerators – generations: v4, v5e, v5p, v6 (Trillium), v7 (Ironwood), 8t/8i (2026) -->
@@ -1418,7 +1420,7 @@ NVIDIA's high-bandwidth intranode interconnects that allow GPUs in a cluster to 
 The memory technology used on modern AI accelerators that determines how much model state can be held next to the processor. HBM stacks DRAM dies vertically and sits in the same package as the GPU, not on the chip itself. When HBM becomes the bottleneck, systems must reduce batch size, shorten context, or accept higher latency.
 
 **Sources:**
-- [arXiv 2602.00328](https://arxiv.org/abs/2602.00328)
+- ["High Bandwidth Memory"](https://en.wikipedia.org/wiki/High_Bandwidth_Memory) (Wikipedia)
 
 #### Rack-Scale System (NVL72)
 <!-- index: Rack-Scale System (NVL72) | Single liquid-cooled rack as one logical accelerator: 72 Blackwell GPUs, 36 Grace CPUs, 1.8 TB/s per GPU, ~120 kW -->

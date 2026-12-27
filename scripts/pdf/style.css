@@ -1,0 +1,141 @@
+/* Liberation fonts are the Linux/CI fallback: same metrics as Arial. */
+@page {
+  size: Letter;
+  margin: 0.5in 0.55in 0.6in;
+
+  @bottom-left {
+    content: string(doc-title) " · " string(doc-version) " · github.com/noahlz/ai-glossary · CC BY-NC-SA 4.0";
+    font: 7pt Arial, "Liberation Sans", sans-serif;
+    color: #666;
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 7pt Arial, "Liberation Sans", sans-serif;
+    color: #666;
+  }
+}
+
+body {
+  margin: 0;
+  font: 8.5pt/1.32 Arial, "Liberation Sans", sans-serif;
+  color: #1a1a1a;
+}
+
+a {
+  color: #0b57a4;
+  text-decoration: none;
+}
+
+.title {
+  string-set: doc-title content();
+  font-size: 16pt;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.version {
+  margin: 2pt 0 8pt;
+  padding-bottom: 5pt;
+  border-bottom: 0.75pt solid #ccc;
+  font-size: 7.5pt;
+  color: #666;
+}
+
+.stamp {
+  string-set: doc-version content();
+}
+
+/* Headings are shifted up one level: h1 is a Markdown H2, h2 an H3. */
+h1, h2, h3 {
+  break-after: avoid;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 12.5pt;
+  border-bottom: 0.75pt solid #ccc;
+  padding-bottom: 2pt;
+  margin: 12pt 0 5pt;
+}
+
+h2 {
+  font-size: 10pt;
+  margin: 8pt 0 2pt;
+}
+
+h3 {
+  font-size: 9pt;
+  margin: 6pt 0 2pt;
+}
+
+p {
+  margin: 0 0 4pt;
+  orphans: 2;
+  widows: 2;
+}
+
+ul, ol {
+  margin: 0 0 4pt;
+  padding-left: 11pt;
+}
+
+blockquote {
+  margin: 4pt 0;
+  padding: 4pt 7pt;
+  background: #f4f6f8;
+  border-left: 2pt solid #9db4c8;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+code {
+  font: 7.5pt Menlo, "Liberation Mono", monospace;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.5pt;
+  line-height: 1.25;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 1.5pt 4pt;
+  border-bottom: 0.5pt solid #ddd;
+}
+
+tr {
+  break-inside: avoid;
+}
+
+.toc {
+  break-after: page;
+  font-size: 7.5pt;
+}
+
+.toc ul {
+  list-style: none;
+  padding: 0;
+}
+
+.toc > ul > li > a {
+  font-weight: bold;
+  break-after: avoid;
+}
+
+.toc ul ul {
+  columns: 3;
+  column-gap: 14pt;
+  margin: 1pt 0 5pt;
+}
+
+.toc a::after {
+  content: leader(".") target-counter(attr(href), page);
+  font-weight: normal;
+  color: #666;
+}

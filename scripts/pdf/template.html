@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$pagetitle$</title>
+</head>
+<body>
+<header class="title">$title$</header>
+<p class="version"><span class="stamp">Version <a href="$version-url$">$version$</a></span> · <a href="$repo-url$">$repo-url$</a></p>
+$if(toc)$
+<nav class="toc">
+$table-of-contents$
+</nav>
+$endif$
+$body$
+</body>
+</html>

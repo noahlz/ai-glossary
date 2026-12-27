@@ -27,3 +27,15 @@ npm run build-cheatsheet
 ```
 
 CI fails if the committed `cheatsheet.md` is stale — always commit a fresh build.
+
+## Building PDFs
+
+```
+npm run setup-pdfs     # first time only: installs pandoc and weasyprint
+npm run build-pdfs     # writes dist/*.pdf
+```
+
+- Never commit `dist/`. `.github/workflows/pdfs.yml` builds the PDFs and uploads them as a run artifact.
+- Each PDF is stamped with the HEAD commit's date, SHA, and the repo URL. `-dirty` means uncommitted changes, so build copies to share from a clean commit.
+- Layout lives in `scripts/pdf/style.css` and `scripts/pdf/template.html`. After changing either, build and look at the rendered pages.
+- CI tool versions are pinned in `scripts/setup-pdf-tools.sh`.

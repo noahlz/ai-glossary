@@ -1,0 +1,41 @@
+name: PDFs
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # On PRs, use the branch's own commit rather than GitHub's temporary merge
+      # commit, so the SHA stamped into the PDFs can be traced.
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Install pandoc and weasyprint
+        run: npm run setup-pdfs
+
+      - run: npm run build-pdfs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-glossary-pdfs-${{ env.SOURCE_SHA }}
+          path: dist/*.pdf
+          if-no-files-found: error

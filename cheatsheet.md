@@ -46,10 +46,10 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Cache-Augmented Generation (CAG)](glossary.md#cache-augmented-generation-cag) | Preloads fixed knowledge as KV-cache, skipping retrieval – simpler than RAG for static corpora |
 | [Cerebras WSE (Wafer-Scale Engine)](glossary.md#cerebras-wse-wafer-scale-engine) | Single-wafer processor with ~4T transistors and 900k cores – eliminates inter-chip communication bottleneck |
 | [Chain-of-Thought (CoT) Prompting](glossary.md#chain-of-thought-cot-prompting) | Instructing an LLM to show intermediate reasoning steps – only reliably improves ~100B+ param models |
-| [Character.AI](companies.md#consumer-ai-products) | User-created persona chat platform – Google deal August 2024 brought founders to Google DeepMind |
+| [Character.AI](companies.md#consumer-ai-products) | User-created persona chat platform – Chapter 11 Oct 2026, sale to Smirks and Pangs approved Dec 2026 |
 | [ChatGPT](companies.md#consumer-ai-products) | OpenAI's consumer flagship launched Nov 2022 that mainstreamed generative AI |
 | [Chunking](glossary.md#chunking) | Splitting documents into passages for embedding and retrieval |
-| [Claude](companies.md#consumer-ai-products) | Anthropic's consumer and team product with Free, Pro, Max, Team, and Enterprise tiers |
+| [Claude](companies.md#consumer-ai-products) | Anthropic's consumer and team product with Free, Pro, Max, Ultra, Team, and Enterprise tiers |
 | [Claude Code](companies.md#enterprise--developer-ai-products) | Anthropic's terminal-native coding agent with IDE integrations, file editing, and shell execution |
 | [Clay](companies.md#enterprise--developer-ai-products) | AI-native sales-prospecting platform combining data enrichment with AI-written outbound |
 | [Cohere](companies.md#frontier-labs) | Enterprise RAG and embeddings platform (Command A+, Embed, Rerank) – merged with Aleph Alpha Dec 2026 |
@@ -97,6 +97,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Gary Marcus](whoswho.md#commentators-and-critics) | Cognitive scientist and persistent LLM skeptic running "Marcus on AI" Substack on failure modes |
 | [Gemini](companies.md#consumer-ai-products) | Google's consumer chat product – renamed from Bard February 2024 to align with the model family |
 | [Gemini CLI](companies.md#enterprise--developer-ai-products) | Google's open-source Gemini coding CLI – shut down June 2026 for consumer tiers, superseded by Antigravity CLI |
+| [Gemini Notebook (formerly NotebookLM)](companies.md#consumer-ai-products) | Google's source-grounded research product known for podcast-style Audio Overviews – renamed July 2026 |
 | [Generative Adversarial Network (GAN)](glossary.md#generative-adversarial-network-gan) | Generator vs. discriminator training loop – suffers mode collapse where diffusion models do not |
 | [Geoffrey Hinton](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | 2018 Turing Award + 2024 Nobel Physics – left Google (May 2023) to speak on AI risk |
 | [GitHub Copilot](companies.md#enterprise--developer-ai-products) | AI pair-programmer launched 2021 with IDE extensions supporting GPT, Claude, and Gemini |
@@ -109,7 +110,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Gradient Boosting (XGBoost, LightGBM, CatBoost)](glossary.md#gradient-boosting-xgboost-lightgbm-catboost) | Sequentially builds shallow trees on residual errors – dominates tabular data in fraud, credit, and forecasting |
 | [Gradient Descent (SGD / Mini-batch SGD)](glossary.md#gradient-descent-sgd--mini-batch-sgd) | Updates weights by stepping in the negative gradient direction; mini-batch uses a small subset per step |
 | [Greg Brockman](whoswho.md#founders--lab-leadership) | OpenAI co-founder and president; technical leader of early infrastructure and engineering |
-| [Grok](companies.md#consumer-ai-products) | xAI's (now SpaceX's) chat assistant on X and grok.com with real-time access to X content |
+| [Grok](companies.md#consumer-ai-products) | SpaceXSI's (formerly xAI's) chat assistant on X and grok.com with real-time access to X content |
 | [Groq](glossary.md#developer-platforms-and-model-hosts) | Custom LPU inference hardware and GroqCloud serving open-weight models at high tokens-per-second – technology licensed to NVIDIA Dec 2025 |
 | [Groq LPU](glossary.md#groq-lpu) | Language Processing Unit for low-latency inference – compiler-controlled scheduling, 80+ TB/s on-chip bandwidth – licensed by NVIDIA Dec 2025 |
 | [Grounding](glossary.md#grounding) | Connecting model output to real-world facts or trusted data sources to prevent hallucination |
@@ -157,14 +158,14 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Lovable](companies.md#enterprise--developer-ai-products) | Swedish AI app builder generating full-stack web apps from natural-language prompts |
 | [Low-Rank Adaptation (LoRA)](glossary.md#low-rank-adaptation-lora) | Fine-tune by injecting small trainable low-rank matrices into frozen weights – adds <1% parameters |
 | [LSTM and GRU](glossary.md#lstm-and-gru) | Gated RNN variants that fix vanishing gradients – LSTM uses 3 gates, GRU uses 2 |
-| [Luma AI](companies.md#consumer-ai-products) | AI video generation from 3D/NeRF tech – Dream Machine launched June 2024 as top consumer brand |
+| [Luma AI](companies.md#consumer-ai-products) | AI video generation from 3D/NeRF tech – Dream Machine (June 2024), succeeded by Luma Agents (Mar 2026) |
 | [Memory (Agent Context)](glossary.md#memory-agent-context) | Agent context retention: short-term in-context, long-term via external vector stores |
 | [Memory (Conversational)](glossary.md#memory-conversational) | Persistent storage that recalls user facts across sessions via engineered retrieval and reinjection |
 | [Meta AI](companies.md#consumer-ai-products) | Meta's consumer assistant embedded in WhatsApp, Instagram, Messenger, and Facebook via Muse Spark |
 | [Meta AI / FAIR](companies.md#frontier-labs) | Meta's AI org behind the Muse models (proprietary and open-weight), the earlier Llama family, and the Meta AI assistant |
 | [Microsoft 365 Copilot](companies.md#enterprise--developer-ai-products) | Enterprise AI assistant in Word, Excel, Outlook, and Teams grounded in Microsoft Graph |
 | [Microsoft Agent Framework](glossary.md#orchestration-frameworks) | Microsoft open-source SDK for single/multi-agent systems (.NET/Python), GA April 2026 – unifies SK and AutoGen |
-| [Microsoft Copilot (consumer)](companies.md#consumer-ai-products) | Free chat assistant at copilot.microsoft.com powered by GPT models and Bing search |
+| [Microsoft Copilot (consumer)](companies.md#consumer-ai-products) | Free chat assistant at copilot.com – shares one app with Microsoft 365 Copilot since Aug 2026 |
 | [Microsoft Scout](companies.md#enterprise--developer-ai-products) | Microsoft's first always-on "Autopilot" agent (June 2026) – Frontier preview |
 | [Midjourney](companies.md#consumer-ai-products) | Independent AI image generation lab founded 2021 – dominant consumer brand through 2022–2024 |
 | [Mira Murati](whoswho.md#founders--lab-leadership) | Former OpenAI CTO and interim CEO (Nov 2023 crisis) – founded Thinking Machines Lab (Feb 2025) |
@@ -177,7 +178,6 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Neocloud](glossary.md#neocloud) | GPU-optimized cloud emerged 2024–25 – H100 ~$34/hr vs ~$98 hyperscaler (66% cheaper) |
 | [Neural Network](glossary.md#neural-network) | Layers of units computing weighted sums + non-linear activations, with weights learned by gradient descent |
 | [Noam Shazeer](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Transformer paper co-author, inventor of MoE and Multi-Query Attention – OpenAI architecture research lead since Jun 2026 |
-| [NotebookLM](companies.md#consumer-ai-products) | Google's source-grounded research product known for Gemini-powered podcast-style Audio Overviews |
 | [Notion AI](companies.md#enterprise--developer-ai-products) | Writing assistance, summarization, Q&A, and autonomous agents embedded in Notion workspaces |
 | [NVIDIA Blackwell](glossary.md#nvidia-blackwell) | 2024 GPU arch with 208B transistors and FP4 precision – B100/B200/GB200 dominant in 2026 |
 | [NVIDIA Grace and Grace-Blackwell Superchip](glossary.md#nvidia-grace-and-grace-blackwell-superchip) | Grace Arm CPU paired with GPU via coherent NVLink-C2C – GH200 + Hopper, GB200 + two Blackwell GPUs |
@@ -221,7 +221,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Reranking](glossary.md#reranking) | Cross-encoder second-pass rescoring of top-N candidates – highest-ROI RAG add, 10–30% precision gain |
 | [Residual Connection (Skip Connection)](glossary.md#residual-connection-skip-connection) | Adds input directly to layer output (f(x) + x) so layers learn only the residual – enables very deep networks |
 | [Retrieval-Augmented Generation (RAG)](glossary.md#retrieval-augmented-generation-rag) | Retriever fetches relevant data from an external knowledge base before LLM generation |
-| [Runway](companies.md#consumer-ai-products) | AI video generation pioneer (Gen-3, Gen-4) for text-to-video, image-to-video, and editing |
+| [Runway](companies.md#consumer-ai-products) | AI video generation pioneer – Gen-4.5 (generation), Aleph (editing), and world models |
 | [Salesforce Agentforce](companies.md#enterprise--developer-ai-products) | Salesforce's agent platform for autonomous customer-service, sales, and marketing agents (Sept 2024) |
 | [Sam Altman](whoswho.md#founders--lab-leadership) | OpenAI CEO since 2019 – board ouster and return (Nov 2023) reset governance |
 | [Scale AI](companies.md#enterprise--developer-ai-products) | Data-labeling and RLHF training data provider – Meta took 49% stake for ~$14.3B (June 2025) |

@@ -1,7 +1,7 @@
 /**
  * test-build-pdfs.mjs
  *
- * Tests for link rewriting and version stamps in build-pdfs.mjs. Rendering itself needs
+ * Tests for link rewriting, entry marking, and version stamps in build-pdfs.mjs. Rendering itself needs
  * pandoc and weasyprint, so it is not covered here.
  * Run with: node --test scripts/test-build-pdfs.mjs
  */
@@ -9,7 +9,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { formatVersion, rewriteDocLinks } from './build-pdfs.mjs';
+import { formatVersion, markEntries, rewriteDocLinks } from './build-pdfs.mjs';
 
 const BLOB = 'https://github.com/noahlz/ai-glossary/blob/main';
 
@@ -30,6 +30,21 @@ test('rewriteDocLinks: leading ./ is dropped', () => {
 test('rewriteDocLinks: external and in-document links are unchanged', () => {
   const html = '<a href="https://example.com/a.md">x</a><a href="#rag">y</a>';
   assert.equal(rewriteDocLinks(html), html);
+});
+
+test('markEntries: tags a paragraph that opens with a bold term', () => {
+  assert.equal(
+    markEntries('<p><strong><a href="#">Acme</a></strong> A lab.</p>'),
+    '<p class="entry"><strong><a href="#">Acme</a></strong> A lab.</p>'
+  );
+});
+
+test('markEntries: leaves callouts and bold-only labels alone', () => {
+  const html =
+    '<p><strong>Mix-up: A vs. B</strong> Text.</p>\n' +
+    '<p><strong>Discussion: C</strong> Text.</p>\n' +
+    '<p><strong>Sources:</strong></p>\n<ul></ul>';
+  assert.equal(markEntries(html), html);
 });
 
 const COMMIT = {

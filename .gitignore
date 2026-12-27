@@ -7,3 +7,4 @@ scratch/
 node_modules/
 dist/
 cheatsheet.md.tmp
+.DS_Store

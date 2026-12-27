@@ -3,14 +3,15 @@
  *
  * Renders each content doc to dist/<name>.pdf. Run via: npm run build-pdfs
  *
- * Pipeline: pandoc (GFM → HTML) → rewriteDocLinks → weasyprint (HTML → PDF).
+ * Pipeline: pandoc (GFM → HTML) → rewriteDocLinks, markEntries → weasyprint (HTML → PDF).
  * Both tools must be on PATH; `npm run setup-pdfs` installs them.
  *
  * Each PDF is stamped with the HEAD commit's date and SHA plus the repo URL.
  * The commit date is used instead of the build date so that rebuilding a commit
  * gives the same output. Uncommitted changes add a "-dirty" suffix.
  *
- * Exports: rewriteDocLinks(html) → html, formatVersion(commit) → {label, url}
+ * Exports: rewriteDocLinks(html) → html, markEntries(html) → html,
+ * formatVersion(commit) → {label, url}
  */
 
 import { spawnSync } from 'node:child_process';
@@ -36,6 +37,17 @@ export function rewriteDocLinks(html) {
   return html.replace(
     /href="(?:\.\/)?([\w-]+\.md)(#[^"]*)?"/g,
     (_, file, anchor = '') => `href="${REPO_URL}/blob/main/${file}${anchor}"`
+  );
+}
+
+/**
+ * Tag bold-term entries (`**Term** definition…`) so the stylesheet can put the
+ * term on its own line. Skips callouts and bold-only labels such as "Sources:".
+ */
+export function markEntries(html) {
+  return html.replace(
+    /<p>(?=<strong>(?!Mix-up|Discussion)(?:(?!<\/strong>).)*<\/strong>\s+\S)/gs,
+    '<p class="entry">'
   );
 }
 
@@ -94,6 +106,7 @@ function main() {
       `--template=${path.join(pdfDir, 'template.html')}`,
       // Promotes the H1 to the document title, so the TOC can follow it.
       '--shift-heading-level-by=-1',
+      `--variable=doc:${name}`,
       `--variable=version:${version.label}`,
       `--variable=version-url:${version.url}`,
       `--variable=repo-url:${REPO_URL}`,
@@ -103,7 +116,7 @@ function main() {
     run(
       'weasyprint',
       ['--quiet', '--stylesheet', path.join(pdfDir, 'style.css'), '-', outPath],
-      rewriteDocLinks(html)
+      markEntries(rewriteDocLinks(html))
     );
     process.stdout.write(`${path.relative(repoRoot, outPath)} written: ${version.label}\n`);
   }

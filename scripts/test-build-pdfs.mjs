@@ -1,15 +1,16 @@
 /**
  * test-build-pdfs.mjs
  *
- * Tests for link rewriting, entry marking, and version stamps in build-pdfs.mjs. Rendering itself needs
- * pandoc and weasyprint, so it is not covered here.
+ * Tests for link rewriting, entry marking, version stamps, and the cover sheet in
+ * build-pdfs.mjs. Rendering itself needs pandoc and weasyprint, so it is not
+ * covered here.
  * Run with: node --test scripts/test-build-pdfs.mjs
  */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { formatVersion, markEntries, rewriteDocLinks } from './build-pdfs.mjs';
+import { coverMarkdown, formatVersion, markEntries, rewriteDocLinks } from './build-pdfs.mjs';
 
 const BLOB = 'https://github.com/noahlz/ai-glossary/blob/main';
 
@@ -68,5 +69,51 @@ test('formatVersion: uncommitted changes are flagged in the label', () => {
   assert.equal(
     formatVersion({ ...COMMIT, dirty: true }).label,
     '2026-12-27 (7cf6de2f14-dirty)'
+  );
+});
+
+const README = `# Title
+
+Intro.
+
+## Documents
+
+- [\`glossary.md\`](./glossary.md) — Terms.
+
+## Building PDFs
+
+Run it.
+
+## Attribution
+
+Someone.
+
+## License
+
+[![CC](https://example.com/badge.png)](https://example.com/)
+
+Licensed under [CC](https://example.com/).
+`;
+
+test('coverMarkdown: keeps the intro and cover sections only', () => {
+  const cover = coverMarkdown(README);
+  assert.match(cover, /^# Title\n\nIntro\.\n/);
+  assert.deepEqual(cover.match(/^## .*/gm), ['## Documents', '## Attribution', '## License']);
+});
+
+test('coverMarkdown: lists documents by PDF file name', () => {
+  assert.match(coverMarkdown(README), /^- \*\*glossary\.pdf\*\* — Terms\.$/m);
+});
+
+test('coverMarkdown: drops images but keeps links', () => {
+  const cover = coverMarkdown(README);
+  assert.doesNotMatch(cover, /badge\.png/);
+  assert.match(cover, /Licensed under \[CC\]\(https:\/\/example\.com\/\)/);
+});
+
+test('coverMarkdown: a missing section is an error', () => {
+  assert.throws(
+    () => coverMarkdown(README.replace('## License', '## Licence')),
+    /no "## License" section/
   );
 });

@@ -1,7 +1,8 @@
 /**
  * build-pdfs.mjs
  *
- * Renders each content doc to dist/<name>.pdf. Run via: npm run build-pdfs
+ * Renders each content doc to dist/<name>.pdf, plus a one-page cover sheet,
+ * dist/README.pdf, taken from README.md. Run via: npm run build-pdfs
  *
  * Pipeline: pandoc (GFM → HTML) → rewriteDocLinks, markEntries → weasyprint (HTML → PDF).
  * Both tools must be on PATH; `npm run setup-pdfs` installs them.
@@ -11,17 +12,20 @@
  * gives the same output. Uncommitted changes add a "-dirty" suffix.
  *
  * Exports: rewriteDocLinks(html) → html, markEntries(html) → html,
- * formatVersion(commit) → {label, url}
+ * formatVersion(commit) → {label, url}, coverMarkdown(readme) → markdown
  */
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const REPO_URL = 'https://github.com/noahlz/ai-glossary';
 
+const COVER_SECTIONS = ['Documents', 'Attribution', 'License'];
+
 const DOCS = [
+  { name: 'README', prepare: coverMarkdown },
   { name: 'glossary', toc: true },
   { name: 'companies' },
   { name: 'whoswho' },
@@ -49,6 +53,25 @@ export function markEntries(html) {
     /<p>(?=<strong>(?!Mix-up|Discussion)(?:(?!<\/strong>).)*<\/strong>\s+\S)/gs,
     '<p class="entry">'
   );
+}
+
+/**
+ * Reduce README.md to the cover sheet: title, intro, and COVER_SECTIONS.
+ * Documents are listed by PDF file name, without links, because PDF viewers
+ * handle links between files inconsistently. Images are dropped so that the
+ * build does not fetch the license badge.
+ */
+export function coverMarkdown(readme) {
+  const [intro, ...sections] = readme.split(/^(?=## )/m);
+  const kept = COVER_SECTIONS.map((title) => {
+    const section = sections.find((s) => s.split('\n', 1)[0].trim() === `## ${title}`);
+    if (!section) throw new Error(`README.md has no "## ${title}" section`);
+    return section;
+  });
+  return [intro, ...kept]
+    .join('')
+    .replace(/^\[?!\[.*\n/gm, '')
+    .replace(/\[`([\w-]+)\.md`\]\([^)]*\)/g, '**$1.pdf**');
 }
 
 /**
@@ -97,9 +120,9 @@ function main() {
   // Fixes the timestamps weasyprint embeds in subsetted fonts.
   process.env.SOURCE_DATE_EPOCH = commit.epoch;
 
-  for (const { name, toc } of DOCS) {
+  for (const { name, toc, prepare = (markdown) => markdown } of DOCS) {
+    const markdown = readFileSync(path.join(repoRoot, `${name}.md`), 'utf8');
     const html = run('pandoc', [
-      path.join(repoRoot, `${name}.md`),
       '--from=gfm',
       '--to=html5',
       '--standalone',
@@ -111,7 +134,7 @@ function main() {
       `--variable=version-url:${version.url}`,
       `--variable=repo-url:${REPO_URL}`,
       ...(toc ? ['--toc', '--toc-depth=2'] : []),
-    ]);
+    ], prepare(markdown));
     const outPath = path.join(outDir, `${name}.pdf`);
     run(
       'weasyprint',

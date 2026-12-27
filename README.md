@@ -9,6 +9,8 @@ A working glossary of GenAI terminology, concepts, and jargon.
 - [`whoswho.md`](./whoswho.md) — AI-insider figures whose names get name-dropped in industry discussion.
 - [`cheatsheet.md`](./cheatsheet.md) — Terse alphabetical quick-reference of every term, each linking to its full definition (auto-generated).
 
+## Contributing
+
 Editing the content files? See [CONTRIBUTING.md](./CONTRIBUTING.md) for index-marker and descriptor conventions.
 
 ## Regenerating the cheatsheet
@@ -40,23 +42,42 @@ npm run build-pdfs
 ```
 
 Regenerates the cheatsheet, then writes `glossary.pdf`, `companies.pdf`,
-`whoswho.pdf`, and `cheatsheet.pdf` to `dist/` (not committed). Setup supports
-macOS (Homebrew) and Debian/Ubuntu.
+`whoswho.pdf`, `cheatsheet.pdf`, and `README.pdf` to `dist/` (not committed).
+Setup supports macOS (Homebrew) and Debian/Ubuntu.
+
+`README.pdf` is a one-page cover sheet built from the title, Documents,
+Attribution, and License sections of this file.
 
 Each PDF shows the commit date, Git SHA, and this repository's URL under the
 title and in the footer. A `-dirty` suffix means the PDF was built with
 uncommitted changes, so the commit alone does not reproduce it.
 
-The [PDFs workflow](./.github/workflows/pdfs.yml) builds the same files on every
+The [Build PDFs workflow](./.github/workflows/pdfs.yml) builds the same files on every
 pull request and push to `main`. Download them from the run's **Artifacts**
-section, or start a run by hand with `gh workflow run pdfs.yml`.
+section. To build on demand without releasing, use **Run workflow** on its
+Actions page or `gh workflow run pdfs.yml`.
 
 Links between documents point to the Markdown files on GitHub. Styling lives in
 `scripts/pdf/style.css`.
 
+## Publishing a release
+
+Run the [Release workflow](https://github.com/noahlz/ai-glossary/actions/workflows/release.yml)
+from `main` with **Run workflow**, or:
+
+```
+gh workflow run release.yml                      # tag from the commit date
+gh workflow run release.yml -f tag=v2026.12.27.1 # or name the tag
+```
+
+It builds the PDFs, tags the commit, and publishes a
+[GitHub release](https://github.com/noahlz/ai-glossary/releases) with
+`ai-glossary-<tag>.zip` attached, containing all five PDFs. It fails if the tag
+already exists, so a second release from the same date needs its own tag.
+
 ## Attribution
 
-**Reseach and Synthesis:** [Claude](https://www.anthropic.com/claude) (Anthropic)
+**Research and Synthesis:** [Claude](https://www.anthropic.com/claude) (Anthropic)
 
 **Prompting and HITL:** [@noahlz](https://github.com/noahlz)
 

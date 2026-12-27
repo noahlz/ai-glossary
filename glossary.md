@@ -1207,6 +1207,14 @@ Empirical relationships showing that model performance improves in predictable p
 **Sources:**
 - ["Scaling Laws and Emergent Abilities in LLMs"](https://medium.com/@lmpo/scaling-laws-and-emergent-abilities-in-llms-a02d6e98bb14) (Medium)
 
+### The Bitter Lesson
+<!-- index: The Bitter Lesson | Sutton's 2019 essay – general methods that scale with compute (search, learning) beat hand-built human knowledge -->
+
+A 2019 essay by reinforcement learning pioneer Rich Sutton arguing that "general methods that leverage computation are ultimately the most effective, and by a large margin." Sutton cites chess, Go, speech recognition, and computer vision, where encoding human expertise helped in the short term but plateaued, then lost to search and learning methods that scaled with cheaper compute. The lesson is "bitter" because it is a "success over a favored, human-centric approach." The term is now shorthand for betting on scale over hand-engineered structure, and is often invoked in debates over scaling LLMs and over how much scaffolding to build around them.
+
+**Sources:**
+- ["The Bitter Lesson"](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (Rich Sutton)
+
 ### Emergent Abilities
 <!-- index: Emergent Abilities | Capabilities appearing unpredictably above a scale threshold – e.g., three-digit addition; sudden onset disputed -->
 

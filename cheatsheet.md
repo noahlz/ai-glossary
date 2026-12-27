@@ -248,6 +248,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Temperature](glossary.md#temperature) | Controls output randomness – lower favors high-probability tokens; 0 is greedy decoding |
 | [TensorRT-LLM](glossary.md#inference-serving-and-runtime) | NVIDIA library for low-latency GPU inference with FP8/INT4 quantization, in-flight batching, and tensor parallelism |
 | [Test-Time Compute](glossary.md#test-time-compute) | Compute spent at inference – more reasoning time produces better answers, a new scaling axis |
+| [The Bitter Lesson](glossary.md#the-bitter-lesson) | Sutton's 2019 essay – general methods that scale with compute (search, learning) beat hand-built human knowledge |
 | [Throughput](glossary.md#throughput) | Tokens or requests per unit time – LLM serving trades it against latency via prefill-decode disaggregation |
 | [Timnit Gebru](whoswho.md#commentators-and-critics) | DAIR founder and "Stochastic Parrots" co-author – critic of AI's labor, environmental, and representational harms |
 | [Together AI](glossary.md#developer-platforms-and-model-hosts) | Inference and fine-tuning platform with OpenAI-compatible APIs for hundreds of open models |

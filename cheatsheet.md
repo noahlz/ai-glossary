@@ -11,7 +11,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [AI Agent](glossary.md#ai-agent) | System that autonomously designs workflows and uses tools to complete multi-step tasks |
 | [AI Fabric (InfiniBand, RoCE, Ultra Ethernet)](glossary.md#ai-fabric-infiniband-roce-ultra-ethernet) | East-west GPU interconnect in training clusters – InfiniBand default, RoCE at Meta/Azure, Ultra Ethernet new |
 | [Aidan Gomez](whoswho.md#founders--lab-leadership) | Cohere co-founder and CEO – co-author of "Attention Is All You Need" (2017) |
-| [Alibaba (Qwen)](companies.md#frontier-labs) | Alibaba Cloud team releasing competitive open-weight LLMs and vision-language models under the Qwen brand |
+| [Alibaba (Qwen)](companies.md#frontier-labs) | Alibaba Cloud team releasing open-weight LLMs and vision-language models, plus the API-only Qwen4-Max flagship |
 | [Alignment](glossary.md#alignment) | Research ensuring AI behavior matches human values – key methods include RLHF, Constitutional AI, and DPO |
 | [Amazon Bedrock](glossary.md#cloud-ai-platforms) | AWS managed GenAI service – unified API across 8+ model providers with fine-tuning, RAG, agents, and guardrails |
 | [Amazon Quick Suite](companies.md#enterprise--developer-ai-products) | AWS agentic AI workspace (Amazon Quick, formerly Quick Suite) merging Amazon Q Business and QuickSight (Oct 2025) |
@@ -19,7 +19,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [AMD Instinct MI300 Series](glossary.md#amd-instinct-mi300-series) | 3D chiplet design stacking compute dies on HBM – MI325X has 256 GB HBM3E, deployed at scale by Azure and Meta |
 | [Andrej Karpathy](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Anthropic pre-training (May 2026), Eureka Labs founder – ex-Tesla AI director, OpenAI founding member, "Zero to Hero" educator |
 | [Andrew Ng](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Founded DeepLearning.AI, Landing AI, and AI Fund; Coursera ML course is world's most-completed |
-| [Anthropic](companies.md#frontier-labs) | AI safety lab behind Claude, Constitutional AI, and Model Context Protocol |
+| [Anthropic](companies.md#frontier-labs) | AI safety lab behind Claude, Constitutional AI, and Model Context Protocol – public on Nasdaq (ANT) since Nov 2026 |
 | [Arize Phoenix](glossary.md#observability-and-evaluation) | Open-source LLM observability library with OpenTelemetry tracing, evaluation, prompt management, and self-hosted UI |
 | [Arthur Mensch](whoswho.md#founders--lab-leadership) | Mistral AI co-founder and CEO of Europe's most prominent frontier-AI company |
 | [Artificial Analysis](glossary.md#observability-and-evaluation) | Independent site benchmarking model intelligence, speed, and price across labs and API providers |
@@ -52,7 +52,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Claude](companies.md#consumer-ai-products) | Anthropic's consumer and team product with Free, Pro, Max, Team, and Enterprise tiers |
 | [Claude Code](companies.md#enterprise--developer-ai-products) | Anthropic's terminal-native coding agent with IDE integrations, file editing, and shell execution |
 | [Clay](companies.md#enterprise--developer-ai-products) | AI-native sales-prospecting platform combining data enrichment with AI-written outbound |
-| [Cohere](companies.md#frontier-labs) | Enterprise RAG and embeddings platform (Command R+, Embed, Rerank) – merging with Aleph Alpha (definitive agreement Sept 2026) |
+| [Cohere](companies.md#frontier-labs) | Enterprise RAG and embeddings platform (Command A+, Embed, Rerank) – merged with Aleph Alpha Dec 2026 |
 | [Constitutional AI (CAI)](glossary.md#constitutional-ai-cai) | Model critiques and refines its own outputs against a predefined set of principles |
 | [Context Window](glossary.md#context-window) | Max tokens a model considers at once – prone to lost-in-the-middle bias |
 | [Convolutional Neural Network (CNN)](glossary.md#convolutional-neural-network-cnn) | Filters sliding over input detect local patterns – translation-equivariant and parameter-efficient on images |
@@ -102,7 +102,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [GitHub Copilot](companies.md#enterprise--developer-ai-products) | AI pair-programmer launched 2021 with IDE extensions supporting GPT, Claude, and Gemini |
 | [Glean](companies.md#enterprise--developer-ai-products) | Enterprise search and AI assistant unifying SaaS data (Drive, Slack, Notion, Jira) behind one interface |
 | [Google AI Studio](glossary.md#cloud-ai-platforms) | Free browser workspace for prototyping Gemini models – lightweight stepping stone to Vertex AI production |
-| [Google DeepMind](companies.md#frontier-labs) | Google's AI division building Gemini, Veo, and Imagen – formed by merging DeepMind and Google Brain |
+| [Google DeepMind](companies.md#frontier-labs) | Google's AI division building Gemini and generative-media models – formed by merging DeepMind and Google Brain |
 | [Google Vertex AI](glossary.md#cloud-ai-platforms) | Google Cloud unified ML platform – Model Garden exposes 200+ models including Claude, Gemini, and Llama |
 | [GPU (Graphics Processing Unit)](glossary.md#gpu-graphics-processing-unit) | Dominant hardware for LLM training/inference – NVIDIA leads with A100, H100, B200 |
 | [GPU-as-a-Service (GPUaaS)](glossary.md#gpu-as-a-service-gpuaas) | Rent GPU compute hourly – core neocloud offering with 130+ active providers as of 2025 |
@@ -161,14 +161,14 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Memory (Agent Context)](glossary.md#memory-agent-context) | Agent context retention: short-term in-context, long-term via external vector stores |
 | [Memory (Conversational)](glossary.md#memory-conversational) | Persistent storage that recalls user facts across sessions via engineered retrieval and reinjection |
 | [Meta AI](companies.md#consumer-ai-products) | Meta's consumer assistant embedded in WhatsApp, Instagram, Messenger, and Facebook via Muse Spark |
-| [Meta AI / FAIR](companies.md#frontier-labs) | Meta's AI org behind open-weight Llama, the proprietary Muse Spark model, and the Meta AI assistant |
+| [Meta AI / FAIR](companies.md#frontier-labs) | Meta's AI org behind the Muse models (proprietary and open-weight), the earlier Llama family, and the Meta AI assistant |
 | [Microsoft 365 Copilot](companies.md#enterprise--developer-ai-products) | Enterprise AI assistant in Word, Excel, Outlook, and Teams grounded in Microsoft Graph |
 | [Microsoft Agent Framework](glossary.md#orchestration-frameworks) | Microsoft open-source SDK for single/multi-agent systems (.NET/Python), GA April 2026 – unifies SK and AutoGen |
 | [Microsoft Copilot (consumer)](companies.md#consumer-ai-products) | Free chat assistant at copilot.microsoft.com powered by GPT models and Bing search |
 | [Microsoft Scout](companies.md#enterprise--developer-ai-products) | Microsoft's first always-on "Autopilot" agent (June 2026) – Frontier preview |
 | [Midjourney](companies.md#consumer-ai-products) | Independent AI image generation lab founded 2021 – dominant consumer brand through 2022–2024 |
 | [Mira Murati](whoswho.md#founders--lab-leadership) | Former OpenAI CTO and interim CEO (Nov 2023 crisis) – founded Thinking Machines Lab (Feb 2025) |
-| [Mistral AI](companies.md#frontier-labs) | French lab founded 2023 releasing open-weight (7B, Mixtral) and proprietary frontier models |
+| [Mistral AI](companies.md#frontier-labs) | French lab founded 2023 releasing mostly open-weight models, including the frontier Mistral Large 4 |
 | [Mixture of Experts (MoE)](glossary.md#mixture-of-experts-moe) | Layer split into expert subnetworks routing a subset per token – higher compute efficiency than dense models |
 | [Model Card](glossary.md#model-card) | Structured doc covering intended use, training data, evaluations, and limitations – required under EU AI Act |
 | [Model Context Protocol (MCP)](glossary.md#model-context-protocol-mcp) | Open standard for AI access to external data/systems – Anthropic Nov 2024, Linux Foundation AAIF since Dec 2025 |
@@ -236,6 +236,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Simon Willison](whoswho.md#commentators-and-critics) | Django co-creator and most-cited practitioner resource for model releases, evals, and LLM tooling |
 | [Snowflake Cortex](glossary.md#cloud-ai-platforms) | AI in Snowflake Data Cloud – SQL/Python functions invoke LLMs from Anthropic, Meta, Mistral, OpenAI in-perimeter |
 | [Sora](companies.md#consumer-ai-products) | OpenAI's video generation product launched Dec 2024 – app shut down April 2026, API discontinued September 2026 |
+| [SpaceXSI (formerly xAI)](companies.md#frontier-labs) | Elon Musk's lab founded 2023, now part of SpaceX (briefly SpaceXAI) – builds Grok and operates Colossus in Memphis |
 | [Speed-to-Power (Time-to-Power)](glossary.md#speed-to-power-time-to-power) | Time from site signing to energization – 4–7 year delays in PJM/ERCOT/N. Virginia make it the primary constraint |
 | [Stability AI](companies.md#enterprise--developer-ai-products) | Maker of Stable Diffusion, the open-weight image model that catalyzed consumer AI-image boom |
 | [Suno](companies.md#consumer-ai-products) | Generative music product launched 2023 – Warner settled and licensed Nov 2025, Universal and Sony still suing |
@@ -268,7 +269,6 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [vLLM](glossary.md#inference-serving-and-runtime) | Open-source inference engine with PagedAttention, continuous batching, quantization, and OpenAI-compatible API |
 | [Watermarking](glossary.md#watermarking) | Hidden machine-detectable signal in AI output (pixels, audio phase, biased tokens) – fragile to paraphrase |
 | [Weights & Biases Weave](glossary.md#observability-and-evaluation) | LLM tracing and evaluation from W&B with structured traces, custom evaluators, and integrated experiment management |
-| [xAI](companies.md#frontier-labs) | Elon Musk's lab founded 2023, now part of SpaceX – builds Grok and operates the Colossus GPU cluster in Memphis |
 | [Yann LeCun](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | AMI Labs executive chairman (left Meta 2025), 2018 Turing Award – argues LLMs insufficient for human-level AI |
 | [Yoshua Bengio](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Mila scientific director, 2018 Turing Award – chairs International AI Safety Report (UK-commissioned) |
 | [Zero Data Retention (ZDR)](glossary.md#zero-data-retention-zdr) | Provider discards prompts/outputs after inference – contractual API tier, unavailable for Anthropic Mythos-class models |

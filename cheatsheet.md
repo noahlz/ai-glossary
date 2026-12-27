@@ -39,7 +39,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Bias-Variance Tradeoff](glossary.md#bias-variance-tradeoff) | Prediction error = bias (underfitting) + variance (sensitivity to sample) + irreducible noise |
 | [BM25](glossary.md#bm25) | Lexical ranking by term frequency and inverse document frequency – strong on rare terms and acronyms |
 | [Bolt.new](companies.md#enterprise--developer-ai-products) | StackBlitz's browser-based AI builder that generates full-stack apps entirely in the browser |
-| [Boris Cherny](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Anthropic Claude Code creator and head |
+| [Boris Cherny](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Claude Code creator, Head of Applications at Anthropic |
 | [Braintrust](glossary.md#observability-and-evaluation) | Commercial eval and observability platform focused on offline evaluations, datasets, and continuous improvement |
 | [C2PA / Content Credentials](glossary.md#c2pa--content-credentials) | Cryptographically signed manifest tracking generation, edits, and AI status – one EU AI Act Article 50 path |
 | [C2PA Text Embedding](glossary.md#c2pa-text-embedding-unstructured-text-manifests) | C2PA 2.3 method hiding a signed manifest in plain text via invisible Unicode variation selectors – implemented by Encypher |
@@ -79,7 +79,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Early Stopping](glossary.md#early-stopping) | Halt training when validation loss stops improving – prevents overfitting past best checkpoint |
 | [ElevenLabs](companies.md#consumer-ai-products) | Category-leading voice platform for TTS, voice cloning, dubbing, and voice agents |
 | [Eliezer Yudkowsky](whoswho.md#commentators-and-critics) | MIRI co-founder and foundational figure in AI existential risk – reference point in nearly every AI-risk debate |
-| [Elon Musk](whoswho.md#founders--lab-leadership) | xAI founder building Grok and Memphis Colossus – xAI acquired X (Mar 2025), merged into SpaceX (Feb 2026) |
+| [Elon Musk](whoswho.md#founders--lab-leadership) | xAI founder building Grok and Memphis Colossus – xAI acquired X (Mar 2025), merged into SpaceX (Feb 2026), now SpaceXSI |
 | [Embeddings](glossary.md#embeddings) | Vectors encoding semantic meaning – similar content clusters nearby in vector space |
 | [Emergent Abilities](glossary.md#emergent-abilities) | Capabilities appearing unpredictably above a scale threshold – e.g., three-digit addition; sudden onset disputed |
 | [Emily M. Bender](whoswho.md#commentators-and-critics) | UW linguistics professor and co-author of "Stochastic Parrots" (2021) – leading LLM critic |
@@ -88,7 +88,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Ethan Mollick](whoswho.md#commentators-and-critics) | Wharton professor and "Co-Intelligence" author – runs "One Useful Thing" Substack on practical LLM use |
 | [EV-per-GW (Enterprise Value per Gigawatt)](glossary.md#ev-per-gw-enterprise-value-per-gigawatt) | Normalizes enterprise value against contracted power capacity – used for neoclouds, REITs, campus developers |
 | [Federated Learning](glossary.md#federated-learning) | Clients train locally and send only gradients to a central server, never exposing raw data |
-| [Fei-Fei Li](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Stanford professor who created ImageNet – AlexNet's 2012 win on it launched the deep-learning era |
+| [Fei-Fei Li](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | AMD chief scientist (via World Labs acquisition, Nov 2026) who created ImageNet – AlexNet's 2012 win on it launched the deep-learning era |
 | [Few-shot Learning](glossary.md#few-shot-learning) | Providing 2–10 examples before the task – increases token cost and sensitivity to example selection |
 | [Fine-tuning](glossary.md#fine-tuning) | Further training on a smaller domain-specific dataset to adapt a pre-trained model |
 | [Fireworks AI](glossary.md#developer-platforms-and-model-hosts) | Low-latency serverless and dedicated inference platform with OpenAI-compatible API |
@@ -270,6 +270,6 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Watermarking](glossary.md#watermarking) | Hidden machine-detectable signal in AI output (pixels, audio phase, biased tokens) – fragile to paraphrase |
 | [Weights & Biases Weave](glossary.md#observability-and-evaluation) | LLM tracing and evaluation from W&B with structured traces, custom evaluators, and integrated experiment management |
 | [Yann LeCun](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | AMI Labs executive chairman (left Meta 2025), 2018 Turing Award – argues LLMs insufficient for human-level AI |
-| [Yoshua Bengio](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Mila scientific director, 2018 Turing Award – chairs International AI Safety Report (UK-commissioned) |
+| [Yoshua Bengio](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Mila founder and LawZero president, 2018 Turing Award – chairs International AI Safety Report (UK-commissioned) |
 | [Zero Data Retention (ZDR)](glossary.md#zero-data-retention-zdr) | Provider discards prompts/outputs after inference – contractual API tier, unavailable for Anthropic Mythos-class models |
 | [Zero-shot Prompting](glossary.md#zero-shot-prompting) | Task performance with no examples, relying on pre-training knowledge – works well with instruction-tuned models |

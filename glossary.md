@@ -41,7 +41,7 @@ A subset of foundation models trained on large-scale text corpora and optimized 
 ### Transformer
 <!-- index: Transformer | Neural architecture using self-attention instead of recurrence – underpins nearly all current AI systems -->
 
-A neural network architecture introduced by Vaswani et al. in the 2017 paper "Attention Is All You Need," which replaces recurrence and convolution with attention mechanisms. The transformer relies on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution. This enabled parallelization and scalability across long sequences, and as of 2026, transformers underpin nearly all current AI systems including GPT-4, Claude, and vision transformers.
+A neural network architecture introduced by Vaswani et al. in the 2017 paper "Attention Is All You Need," which replaces recurrence and convolution with attention mechanisms. The transformer relies on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution. This enabled parallelization and scalability across long sequences, and as of 2026, transformers underpin nearly all current AI systems including GPT, Claude, and vision transformers.
 
 **Sources:**
 - ["Transformer Architecture"](https://calmops.com/algorithms/transformer-attention-mechanisms/) (CalmOps)
@@ -54,7 +54,7 @@ A component of transformer models that computes a weighted combination of all in
 
 **Sources:**
 - ["The Attention Mechanism and Transformer Architecture Explained"](https://www.colabcodes.com/post/attention-mechanism-and-transformer-architecture) (Colabcodes)
-- ["Transformer Architecture: Attention Mechanism Fully Explained"](https://skywork.ai/blog/llm/transformer-architecture-attention-mechanism-fully-explained/) (Skywork.ai)
+- ["The Illustrated Transformer"](https://jalammar.github.io/illustrated-transformer/) (Jay Alammar)
 
 ### Self-Attention
 <!-- index: Self-Attention | Attention within a sequence – computes importance weights between all token pairs -->
@@ -151,7 +151,7 @@ Numerical representations of data, such as text, images, or audio, in which sema
 > **Mix-up: Embedding vs. encoding vs. vector** A vector is the generic mathematical object, an ordered list of numbers. An encoding is any deterministic mapping from data into a structured representation, including simple schemes like one-hot or ASCII. An embedding is a specific kind of learned vector representation, typically dense and low-dimensional, where geometric proximity reflects semantic similarity. All embeddings are vectors and a form of encoding, but not all vectors or encodings are embeddings. The distinction matters when an architecture document says "we will encode the documents" (ambiguous) versus "we will embed the documents into a vector store" (a specific semantic retrieval design).
 >
 > **Sources:**
-> - ["How are embeddings different from one-hot encoding?"](https://milvus.io/ai-quick-reference/how-are-embeddings-different-from-onehot-encoding) (Milvus)
+> - ["Embeddings"](https://developers.google.com/machine-learning/crash-course/embeddings) (Google ML Crash Course)
 
 ### Vector Database
 <!-- index: Vector Database | Storage optimized for high-dimensional vectors with similarity search (cosine, Euclidean) – central to RAG -->
@@ -169,13 +169,13 @@ A search technique that uses the intent and contextual meaning behind a query ra
 
 **Sources:**
 - ["Understanding Semantic Search"](https://dev.to/derrickryangiggs/understanding-semantic-search-vector-embeddings-and-similarity-search-2ahp) (DEV Community)
-- ["How do vector embeddings work in semantic search?"](https://milvus.io/ai-quick-reference/how-do-vector-embeddings-work-in-semantic-search) (Milvus)
+- ["Semantic Search"](https://www.sbert.net/examples/applications/semantic-search/README.html) (Sentence Transformers)
 - ["Vector Databases and Embeddings"](https://medium.com/data-science-collective/vector-databases-and-embeddings-the-foundation-of-semantic-search-d7db677af9ae) (Medium)
 
 ### BM25
 <!-- index: BM25 | Lexical ranking by term frequency and inverse document frequency – strong on rare terms and acronyms -->
 
-A classical lexical retrieval algorithm (Best Matching 25, Robertson and Spärck Jones, 1994) that scores documents by term frequency and inverse document frequency with length normalization. BM25 remains the keyword half of modern hybrid search pipelines because it handles rare terms, exact identifiers (product SKUs, error codes, names), and out-of-distribution vocabulary that dense embeddings miss.
+A classical lexical retrieval algorithm (Best Matching 25, developed by Robertson, Walker, Spärck Jones, and colleagues in the Okapi system, 1994) that scores documents by term frequency and inverse document frequency with length normalization. BM25 remains the keyword half of modern hybrid search pipelines because it handles rare terms, exact identifiers (product SKUs, error codes, names), and out-of-distribution vocabulary that dense embeddings miss.
 
 **Sources:**
 - ["Okapi BM25"](https://en.wikipedia.org/wiki/Okapi_BM25) (Wikipedia)
@@ -399,7 +399,7 @@ A residual connection adds a layer's input directly to its output – y = f(x) +
 - ["Deep Residual Learning for Image Recognition"](https://arxiv.org/abs/1512.03385) (arXiv, He et al. 2015)
 - ["Residual neural network"](https://en.wikipedia.org/wiki/Residual_neural_network) (Wikipedia)
 
-> **Mix-up: Neural network vs. deep learning vs. machine learning** These are nested, not synonymous. Machine learning is the broad field of models that learn from data and includes tree ensembles (XGBoost, random forests), kernel methods (SVMs), and probabilistic graphical models alongside neural networks. A neural network is one model class within ML. Deep learning is the subset of neural networks with many hidden layers. Linear regression is machine learning but not a neural network. A two-layer MLP is a neural network but rarely called deep learning. When a business stakeholder says "we need ML for this," they usually mean supervised learning on tabular data, where gradient boosting almost always outperforms a neural network and trains in minutes on a laptop. Reaching for deep learning by default for problems that fit in a spreadsheet is a common and expensive mistake in applied ML.
+> **Mix-up: Neural network vs. deep learning vs. machine learning** These are nested, not synonymous. Machine learning is the broad field of models that learn from data and includes tree ensembles (XGBoost, random forests), kernel methods (SVMs), and probabilistic graphical models alongside neural networks. A neural network is one model class within ML. Deep learning is the subset of neural networks with many hidden layers. Linear regression is machine learning but not a neural network. A two-layer MLP is a neural network but rarely called deep learning. When a business stakeholder says "we need ML for this," they usually mean supervised learning on tabular data, where tree-based models still tend to outperform neural networks on small and medium-sized datasets and gradient boosting trains in minutes on a laptop. Reaching for deep learning by default for problems that fit in a spreadsheet is a common and expensive mistake in applied ML.
 >
 > **Sources:**
 > - ["What's the difference between AI, ML, and Deep Learning?"](https://blogs.nvidia.com/blog/whats-difference-artificial-intelligence-machine-learning-deep-learning-ai/) (NVIDIA)
@@ -413,7 +413,7 @@ A residual connection adds a layer's input directly to its output – y = f(x) +
 Terms often conflated when discussing training duration and throughput. An epoch is one full pass through the training dataset. A batch (or mini-batch) is the subset of examples processed in a single forward-and-backward pass before the optimizer updates weights. An iteration is one such optimizer step over one batch, so iterations per epoch equals dataset size divided by batch size. Batch size has effects in two directions at once: smaller batches inject gradient noise that can improve generalization, while larger batches keep accelerators saturated and reduce wall-clock training time. Reporting "we trained for 100,000 steps" and "we trained for 3 epochs" describe different quantities, and the conversion depends on dataset and batch size.
 
 **Sources:**
-- ["Epoch (machine learning)"](https://en.wikipedia.org/wiki/Epoch_(machine_learning)) (Wikipedia)
+- ["Linear regression: Hyperparameters"](https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters) (Google ML Crash Course)
 - ["Stochastic gradient descent"](https://en.wikipedia.org/wiki/Stochastic_gradient_descent) (Wikipedia)
 
 ### Train, Validation, Test Split
@@ -591,7 +591,7 @@ A linear dimensionality-reduction technique that finds the orthogonal axes along
 - ["Decomposition: PCA"](https://scikit-learn.org/stable/modules/decomposition.html#pca) (scikit-learn)
 - ["Principal component analysis"](https://en.wikipedia.org/wiki/Principal_component_analysis) (Wikipedia)
 
-> **Mix-up: "Just use deep learning."** Boards and executives often treat deep learning as the default answer to every prediction problem, on the assumption that newer is better. On tabular data with modest feature counts and row counts in the millions rather than billions, gradient boosting outperforms deep learning at a fraction of the training and serving cost, and with better interpretability. Benchmark studies have shown XGBoost, LightGBM, and CatBoost matching or beating tuned MLPs and tabular transformers across dozens of datasets. The right question for a new ML project is "what is the structure of our data," not "do we have GPUs available." For most enterprise fraud, churn, pricing, and forecasting work, the answer is still a boosted tree.
+> **Mix-up: "Just use deep learning."** Boards and executives often treat deep learning as the default answer to every prediction problem, on the assumption that newer is better. On tabular data with modest feature counts and row counts in the millions rather than billions, gradient boosting outperforms deep learning at a fraction of the training and serving cost, and with better interpretability. Benchmark studies have shown XGBoost beating recent deep models for tabular data, including on the datasets those models were designed around, with less tuning. The right question for a new ML project is "what is the structure of our data," not "do we have GPUs available." For most enterprise fraud, churn, pricing, and forecasting work, the answer is still a boosted tree.
 >
 > **Sources:**
 > - ["Tabular Data: Deep Learning is Not All You Need"](https://arxiv.org/abs/2106.03253) (Shwartz-Ziv and Armon, arXiv)
@@ -628,7 +628,7 @@ A category of instructions that frame the model's role and behavior (for example
 ### Zero-shot Prompting
 <!-- index: Zero-shot Prompting | Task performance with no examples, relying on pre-training knowledge – works well with instruction-tuned models -->
 
-A prompting approach where the model performs a task without seeing any task-specific examples in the prompt, relying entirely on knowledge gained during pre-training and its general understanding of language. For example, asking an instruction-tuned LLM to classify the sentiment of a sentence with no labeled examples in the prompt relies on zero-shot capabilities. Zero-shot prompting is less resource-intensive than few-shot and works well with instruction-tuned models. The term is related to but distinct from "zero-shot learning," a pre-LLM concept (coined by Palatucci et al. at NeurIPS 2009) referring to a model's ability to classify instances of classes it never saw during training.
+A prompting approach where the model performs a task without seeing any task-specific examples in the prompt, relying entirely on knowledge gained during pre-training and its general understanding of language. For example, asking an instruction-tuned LLM to classify the sentiment of a sentence with no labeled examples in the prompt relies on zero-shot capabilities. Zero-shot prompting is less resource-intensive than few-shot and works well with instruction-tuned models. The term is related to but distinct from "zero-shot learning," a pre-LLM concept (formalized by Palatucci et al. at NeurIPS 2009) referring to a model's ability to classify instances of classes it never saw during training.
 
 **Sources:**
 - ["Few-Shot and Zero-Shot Learning"](https://medium.com/@anicomanesh/mastering-few-shot-and-zero-shot-learning-in-llms-a-deep-dive-into-cross-domain-generalization-b33f779f5259) (Medium, Arash Nicoomanesh)
@@ -679,11 +679,13 @@ A prompt engineering technique that instructs LLMs to show their reasoning by ge
 ### Temperature
 <!-- index: Temperature | Controls output randomness – lower favors high-probability tokens; 0 is greedy decoding -->
 
-A parameter for adjusting the output of LLMs that controls the randomness of generated text during inference. LLMs predict each next token according to a probability distribution. Temperature modifies this distribution so that lower values make high-probability tokens more likely to be selected, while higher values increase the likelihood of selecting less probable tokens. At temperature 0, sampling effectively becomes greedy decoding.
+A parameter for adjusting the output of LLMs that controls the randomness of generated text during inference. LLMs predict each next token according to a probability distribution. Temperature modifies this distribution so that lower values make high-probability tokens more likely to be selected, while higher values increase the likelihood of selecting less probable tokens. At temperature 0, sampling effectively becomes greedy decoding. Many current frontier models restrict sampling parameters. Claude 4.7 and later accept only the default temperature, and Google deprecated temperature, top-p, and top-k starting with Gemini 3.6.
 
 **Sources:**
 - ["What is LLM Temperature?"](https://www.ibm.com/think/topics/llm-temperature) (IBM)
 - ["LLM Temperature, Top-P, and Top-K Explained"](https://machinelearningplus.com/gen-ai/llm-temperature-top-p-top-k-explained/) (Machine Learning Plus)
+- ["Thinking configuration"](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration) (Claude API Docs)
+- ["What's new in Gemini 3.6 Flash and 3.5 Flash-Lite"](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.6) (Google)
 
 > **Mix-up: Temperature equals creativity** "Turn up the temperature to make it more creative" is common shorthand and misleading. Temperature controls randomness, not creativity. At high values it produces output that is more varied but also more incoherent and more prone to factual errors, because low-probability tokens include both inventive continuations and outright nonsense. Teams that crank temperature up for marketing copy and then complain about hallucinations are using the wrong dial. A more reliable path to varied output is better prompting and example diversity at a moderate temperature.
 >
@@ -701,7 +703,7 @@ A filtering step that keeps only the K highest-probability tokens from the model
 ### Top-P (Nucleus) Sampling
 <!-- index: Top-P (Nucleus) Sampling | Selects the smallest token set whose cumulative probability exceeds p – more adaptive than top-K -->
 
-A dynamic alternative to top-K that selects the smallest set of top tokens whose cumulative probability exceeds a threshold p. A top-p close to 1 includes a large portion of the vocabulary and yields more random output. A top-p close to 0 considers only the very top tokens for more deterministic output.
+A dynamic alternative to top-K that selects the smallest set of top tokens whose cumulative probability exceeds a threshold p. A top-p close to 1 includes a large portion of the vocabulary and yields more random output. A top-p close to 0 considers only the very top tokens for more deterministic output. As the Temperature entry notes, many current frontier models no longer accept a custom top-p.
 
 **Sources:**
 - ["Understanding temperature, top_p, top_k"](https://aviralrma.medium.com/understanding-llm-parameters-c2db4b07f0ee) (Medium, Aviral Verma)
@@ -735,9 +737,9 @@ The amount of computational resources spent during inference, particularly when 
 - ["Inference-Time Scaling"](https://introl.com/blog/inference-time-scaling-research-reasoning-models-december-2025) (Introl)
 
 ### Reasoning Model
-<!-- index: Reasoning Model | Generates extended chain-of-thought at inference before answering – OpenAI o1 hides the full trace -->
+<!-- index: Reasoning Model | Generates extended chain-of-thought at inference before answering – OpenAI o1 (Sept 2024) was the first widely available -->
 
-A model that spends time "thinking" before giving an answer, typically by generating extended chain-of-thought reasoning at inference time. OpenAI's o1, released in September 2024, was the first widely available reasoning model and is trained via reinforcement learning to improve implicit search via chain of thought. The o-series implements opaque reasoning, where users see that the model is thinking but don't have access to the full reasoning trace.
+A model that spends time "thinking" before giving an answer, typically by generating extended chain-of-thought reasoning at inference time. OpenAI's o1, released in September 2024, was the first widely available reasoning model and is trained via reinforcement learning to improve implicit search via chain of thought. The o-series, since retired in favor of newer GPT models, used opaque reasoning, where users saw that the model was thinking but didn't have access to the full reasoning trace.
 
 **Sources:**
 - ["o1: A Technical Primer"](https://www.lesswrong.com/posts/byNYzsfFmb2TpYFPW/o1-a-technical-primer) (LessWrong)
@@ -749,12 +751,12 @@ A model that spends time "thinking" before giving an answer, typically by genera
 A memory structure in transformer inference that stores intermediate key and value tensors from the attention mechanism so they don't need to be recomputed at each decoding step. The KV cache grows linearly with context length, and its memory footprint can exceed a single GPU's high-bandwidth memory for large models or long contexts, making it a bottleneck for LLM inference.
 
 **Sources:**
-- [arXiv 2504.06319](https://arxiv.org/abs/2504.06319)
+- ["Efficient Memory Management for Large Language Model Serving with PagedAttention"](https://arxiv.org/abs/2309.06180) (Kwon et al., 2023 – vLLM paper)
 
 ### Prompt Caching
-<!-- index: Prompt Caching | API feature that reuses cached KV state for repeated prompt prefixes at ~10% of normal input token cost -->
+<!-- index: Prompt Caching | API feature that reuses cached KV state for repeated prompt prefixes at ~2.5–10% of normal input token cost -->
 
-A production-API feature that caches transformer KV-cache state for a prompt prefix so that subsequent requests sharing that prefix skip the prefill computation and are billed at a steep discount. Anthropic's Claude API marks cacheable blocks with `cache_control: { type: "ephemeral" }` and prices cache reads at roughly 10% of base input tokens, with a default 5-minute TTL and an optional 1-hour TTL at higher write cost. AWS Bedrock, OpenAI, and Google offer comparable features. Prompt caching is the mechanism that makes Cache-Augmented Generation, long system prompts, and few-shot prefixes economically viable at scale.
+A production-API feature that caches transformer KV-cache state for a prompt prefix so that subsequent requests sharing that prefix skip the prefill computation and are billed at a steep discount. Anthropic's Claude API marks cacheable blocks with `cache_control: { type: "ephemeral" }` and prices cache reads at 2.5% to 10% of the base input price depending on the model, with a default 5-minute TTL and an optional 1-hour TTL at higher write cost. AWS Bedrock, OpenAI, and Google offer comparable features. Prompt caching is the mechanism that makes Cache-Augmented Generation, long system prompts, and few-shot prefixes economically viable at scale.
 
 **Sources:**
 - ["Prompt caching"](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) (Claude API Docs)
@@ -771,7 +773,7 @@ The time delay between a request being sent and the response being received. In 
 The number of tokens or requests a system can process per unit time. LLM serving involves a tradeoff between latency-sensitive decoding and throughput-oriented prefill phases, which has driven trends toward prefill-decode disaggregation across separate GPUs.
 
 **Sources:**
-- [arXiv 2510.09665](https://arxiv.org/abs/2510.09665)
+- ["DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving"](https://arxiv.org/abs/2401.09670) (Zhong et al., 2024)
 
 ## Training and Alignment
 
@@ -798,7 +800,7 @@ A variant of RLHF that uses a ready-made LLM to mimic the job of human annotator
 A training stage where the model is fine-tuned on a small dataset of high-quality human-written answers to align its outputs with those answers. SFT typically precedes RLHF in the training pipeline.
 
 **Sources:**
-- [arXiv 2504.03784](https://arxiv.org/abs/2504.03784)
+- ["Training language models to follow instructions with human feedback"](https://arxiv.org/abs/2203.02155) (Ouyang et al., 2022 – InstructGPT paper)
 
 ### Direct Preference Optimization (DPO)
 <!-- index: Direct Preference Optimization (DPO) | Fine-tunes on human preference data without a separate reward model – simpler alternative to RLHF -->
@@ -819,11 +821,12 @@ The research area focused on ensuring AI systems behave in accordance with human
 ### Constitutional AI (CAI)
 <!-- index: Constitutional AI (CAI) | Model critiques and refines its own outputs against a predefined set of principles -->
 
-An alignment approach developed by Anthropic that gives an AI system a set of principles (a "constitution") against which it can evaluate its own outputs. Rather than relying on human feedback alone, the model critiques and refines its own responses based on predefined principles, then trains on the self-generated preference data. Anthropic released a new constitution for Claude in January 2026 defining four priority tiers: safety, ethical behavior, compliance with guidelines, and helpfulness.
+An alignment approach developed by Anthropic that gives an AI system a set of principles (a "constitution") against which it can evaluate its own outputs. Rather than relying on human feedback alone, the model critiques and refines its own responses based on predefined principles, then trains on the self-generated preference data. Anthropic released a new constitution for Claude in January 2026 that ranked four values: safety, ethical behavior, compliance with guidelines, and helpfulness. A second version in December 2026 reframed it around Claude's role and character, with safety still the highest priority.
 
 **Sources:**
 - ["Constitutional AI: Harmlessness from AI Feedback"](https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback) (Anthropic)
 - ["Anthropic's New AI Constitution"](https://www.aiwithsuny.com/p/anthropic-constitution) (AI with Suny)
+- ["Updating Claude's constitution"](https://www.anthropic.com/news/updating-claudes-constitution) (Anthropic, December 2026)
 
 ### Hallucination
 <!-- index: Hallucination | Fluent but ungrounded output generated by predicting likely tokens, not verified facts -->
@@ -836,7 +839,7 @@ When AI models generate text that appears credible and authoritative but is not 
 > **Mix-up: Hallucination vs. lying vs. being wrong** Non-technical users often say "the model lied to me," which anthropomorphizes the system and invites the wrong remediation. A hallucination is fluent and plausible output unsupported by training data or external evidence. The model is not concealing a true answer it knows. It is producing the statistically likely continuation of the prompt without any internal mechanism for verifying truth. Recent academic work formalizes this as an inherent property of next-token prediction rather than a bug to be fully patched. The remediation is grounding in trusted sources, retrieval, and human review, not prompt-level accusations or threats.
 >
 > **Sources:**
-> - ["What are AI hallucinations?"](https://www.ibm.com/think/topics/hallucination) (IBM)
+> - ["What are AI hallucinations?"](https://www.ibm.com/think/topics/ai-hallucinations) (IBM)
 > - ["Hallucination is Inevitable"](https://arxiv.org/abs/2401.11817) (arXiv 2401.11817)
 
 ### Grounding
@@ -845,7 +848,7 @@ When AI models generate text that appears credible and authoritative but is not 
 Connecting model outputs to real-world facts or trusted data sources so responses are based on verifiable information rather than just learned patterns. A strict definition from Lee and colleagues in 2024 requires that, given some contextual information, the LLM uses all essential knowledge from that context and adheres to its scope, without hallucinating any information.
 
 **Sources:**
-- ["LLM Grounding"](https://aisera.com/blog/llm-grounding/) (Aisera)
+- ["How Well Do Large Language Models Truly Ground?"](https://arxiv.org/abs/2311.09069) (Lee et al., 2024)
 
 ### Retrieval-Augmented Generation (RAG)
 <!-- index: Retrieval-Augmented Generation (RAG) | Retriever fetches relevant data from an external knowledge base before LLM generation -->
@@ -902,12 +905,12 @@ A technique that circumvents an LLM's safety guardrails to elicit harmful inform
 ### Prompt Injection
 <!-- index: Prompt Injection | Untrusted content carries instructions the model follows as if from the developer (OWASP LLM01) -->
 
-An attack on the surrounding application, where untrusted content (a web page being summarized, a document being analyzed, an email being processed) carries instructions that the model follows as if they came from the developer, causing it to leak data, call tools, or override business logic. OWASP's 2025 LLM Top 10 lists prompt injection as LLM01, the top risk.
+An attack on the surrounding application, where untrusted content (a web page being summarized, a document being analyzed, an email being processed) carries instructions that the model follows as if they came from the developer, causing it to leak data, call tools, or override business logic. OWASP's LLM Top 10 lists prompt injection as LLM01, the top risk, in both its 2025 and 2026 editions.
 
 > **Mix-up: Jailbreak vs. prompt injection** These are often used interchangeably in press coverage, but the defenses are different. Jailbreak attacks the model's alignment, and defenses live in RLHF, content filters, and constitutional classifiers. Prompt injection attacks the application around the model, and defenses live in input validation, output handling, tool-call authorization, and instruction-hierarchy enforcement. A CAIO who treats them as the same category will under-invest in one or the other.
 >
 > **Sources:**
-> - [OWASP GenAI Top 10, 2025](https://genai.owasp.org/)
+> - [OWASP Top 10 for LLM Applications, 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
 
 ### Bias
 <!-- index: Bias | Systematic favor/disfavor of groups from data inequities, non-representative sampling, or design -->
@@ -920,15 +923,16 @@ A model's tendency to produce outputs that systematically favor or disfavor cert
 > - ["Towards a Standard for Identifying and Managing Bias in Artificial Intelligence"](https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence) (NIST SP 1270)
 
 ### Provenance
-<!-- index: Provenance | Origin metadata (creator, date, tools, transformations) for verification – EU AI Act Art. 50 applies Aug 2026 -->
+<!-- index: Provenance | Origin metadata (creator, date, tools, transformations) for verification – EU AI Act Art. 50 applies since Aug 2026 -->
 
-A claim about origin – who created a piece of data or content, when, with what tools, and through which subsequent transformations – that travels with the artifact so a downstream consumer can verify it without trusting the intermediate parties. In AI the term splits cleanly along two axes. Data provenance covers the training side: what corpus a model was trained on, whether the data was scraped or licensed, and whether consent or copyright constraints apply. Content provenance covers the output side: whether a given image, audio clip, video, or block of text was generated or edited by an AI system. Both have moved from research concerns to compliance ones with the EU AI Act's Article 50 transparency obligations, which apply from 2 August 2026 and require machine-readable disclosure of AI-generated content (the AI Omnibus gives generative systems already on the market before that date until 2 December 2026 to comply with the marking rule). The two production paths the regulation accepts are C2PA Content Credentials and Watermarking, both covered below.
+A claim about origin – who created a piece of data or content, when, with what tools, and through which subsequent transformations – that travels with the artifact so a downstream consumer can verify it without trusting the intermediate parties. In AI the term splits cleanly along two axes. Data provenance covers the training side: what corpus a model was trained on, whether the data was scraped or licensed, and whether consent or copyright constraints apply. Content provenance covers the output side: whether a given image, audio clip, video, or block of text was generated or edited by an AI system. Both have moved from research concerns to compliance ones with the EU AI Act's Article 50 transparency obligations, which have applied since 2 August 2026 and require machine-readable disclosure of AI-generated content (the AI Omnibus gave generative systems already on the market before that date until 2 December 2026 to comply with the marking rule). The Act names no specific technology. The voluntary Code of Practice published in June 2026 expects providers to layer methods – metadata where the format supports it, plus an imperceptible watermark except on very short text. C2PA Content Credentials and Watermarking, both covered below, are the main ways to do each.
 
 **Sources:**
 - ["PROV-Overview"](https://www.w3.org/TR/prov-overview/) (W3C, 2013)
 - ["Article 50: Transparency Obligations for Providers and Deployers of Certain AI Systems"](https://artificialintelligenceact.eu/article/50/) (EU Artificial Intelligence Act)
 - ["What Is Digital Provenance? Definition and Standards"](https://truescreen.io/articles/digital-provenance/) (Truescreen)
 - ["EU AI Omnibus Agreement: Postponed High-Risk Deadlines and Other Key Changes"](https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/) (Gibson Dunn)
+- ["Code of Practice on Transparency of AI-Generated Content"](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content) (European Commission)
 
 > **Mix-up: Provenance vs. lineage** Provenance answers "where did this come from and can I trust it?" Lineage answers "how did it get here?" A model card listing the datasets used to train a model is provenance work. A diagram showing how a row in a feature store was joined, filtered, and aggregated from three upstream tables is lineage work. The two are routinely conflated because vendors selling "data observability" products bundle them, but the audit obligations differ. Regulators ask for provenance evidence (consent, licensing, origin), while reliability teams ask for lineage evidence (impact analysis, root cause).
 >
@@ -945,12 +949,12 @@ The recorded flow of data through transformations across systems: which source t
 - ["What is Data Lineage?"](https://www.ibm.com/think/topics/data-lineage) (IBM)
 
 ### C2PA / Content Credentials
-<!-- index: C2PA / Content Credentials | Cryptographically signed manifest tracking generation, edits, and AI status – one EU AI Act Article 50 path -->
+<!-- index: C2PA / Content Credentials | Cryptographically signed manifest tracking generation, edits, and AI status – covers the metadata layer of EU AI Act Art. 50 marking -->
 
-An open standard from the Coalition for Content Provenance and Authenticity (C2PA), founded in 2021 by Adobe, Microsoft, Intel, Arm, BBC, and Truepic, for embedding a cryptographically signed manifest – called a Content Credential – into a media file. The manifest records the capture device or generating model, the tools used, whether the content was AI-generated, and every meaningful edit, with each assertion signed by the actor that made it. Verification is third-party: a viewer fetches the public key, validates the signature chain, and renders a tamper-evident history without trusting the platform serving the file. Adoption shifted from optional to expected over 2025–2026. Pixel 10 and Galaxy S25 ship C2PA signing in the camera app, LinkedIn and TikTok display a verification icon, and OpenAI attaches Content Credentials to supported generated media. C2PA is one of the two implementation paths the EU AI Act Article 50 machine-readable disclosure rule accepts, the other being Watermarking.
+An open standard from the Coalition for Content Provenance and Authenticity (C2PA), founded in 2021 by Adobe, Microsoft, Intel, Arm, BBC, and Truepic, for embedding a cryptographically signed manifest – called a Content Credential – into a media file. The manifest records the capture device or generating model, the tools used, whether the content was AI-generated, and every meaningful edit, with each assertion signed by the actor that made it. Verification is third-party: a viewer fetches the public key, validates the signature chain, and renders a tamper-evident history without trusting the platform serving the file. Adoption shifted from optional to expected over 2025–2026. Pixel 10 signs camera photos and Galaxy S25 marks AI-edited images, LinkedIn and TikTok display a verification icon, and OpenAI attaches Content Credentials to supported generated media. For EU AI Act Article 50, C2PA can supply the metadata layer that the Code of Practice expects alongside Watermarking.
 
 **Sources:**
-- ["C2PA Technical Specifications"](https://c2pa.org/specifications/specifications/2.1/index.html) (C2PA)
+- ["C2PA Technical Specifications"](https://spec.c2pa.org/specifications/specifications/2.5/index.html) (C2PA, version 2.5)
 - ["Content Authenticity Initiative"](https://contentauthenticity.org/) (Adobe / CAI)
 - ["C2PA Adoption Status 2026"](https://www.eyesift.com/faq/c2pa-content-credentials-2026-cryptographic-provenance-adoption/) (Eyesift)
 
@@ -960,9 +964,9 @@ An open standard from the Coalition for Content Provenance and Authenticity (C2P
 > - ["Draft guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of the AI Act"](https://digital-strategy.ec.europa.eu/en/library/draft-guidelines-implementation-transparency-obligations-certain-ai-systems-under-article-50-ai-act) (European Commission)
 
 ### C2PA Text Embedding (Unstructured Text Manifests)
-<!-- index: C2PA Text Embedding | C2PA 2.3 method hiding a signed manifest in plain text via invisible Unicode variation selectors – implemented by Encypher -->
+<!-- index: C2PA Text Embedding | C2PA method hiding a signed manifest in plain text via invisible Unicode variation selectors – implemented by Encypher -->
 
-The section of the C2PA 2.3 specification that embeds a Content Credential manifest directly into plain text, where there is no file container to hold metadata. The manifest store is serialized to bytes and each byte is mapped to one of the 256 Unicode variation selectors (U+FE00–U+FE0F and U+E0100–U+E01EF), non-rendering code points that ride along invisibly when text is copied between chat windows, documents, and CMSs. A hard binding hashes the NFC-normalized visible text so any edit breaks verification, while an optional soft binding lets a verifier recover the manifest after edits. The spec calls this a last resort for when no other embedding method is feasible, since tools that strip or normalize invisible characters remove the manifest entirely. Encypher, whose maintainers co-chair the C2PA Text Task Force and authored the section, ships the reference implementation as an open-source SDK, and the approach gives AI text a cryptographic alternative to statistical text Watermarking for EU AI Act Article 50 disclosure.
+The section of the C2PA specification (still marked as under review in version 2.5) that embeds a Content Credential manifest directly into plain text, where there is no file container to hold metadata. The manifest store is serialized to bytes and each byte is mapped to one of the 256 Unicode variation selectors (U+FE00–U+FE0F and U+E0100–U+E01EF), non-rendering code points that ride along invisibly when text is copied between chat windows, documents, and CMSs. A hard binding hashes the NFC-normalized visible text so any edit breaks verification, while an optional soft binding lets a verifier recover the manifest after edits. The spec calls this a last resort for when no other embedding method is feasible, since tools that strip or normalize invisible characters remove the manifest entirely. Encypher, whose maintainers co-chair the C2PA Text Task Force and authored the section, ships the reference implementation as an open-source SDK, and the approach gives AI text a cryptographic complement to statistical text Watermarking.
 
 **Sources:**
 - ["C2PA Specification 2.3"](https://spec.c2pa.org/specifications/specifications/2.3/specs/_attachments/C2PA_Specification.pdf) (C2PA)
@@ -990,7 +994,7 @@ Google DeepMind's production watermarking system, covering text (SynthID-Text), 
 - ["Google launches SynthID AI content detector"](https://blog.google/innovation-and-ai/products/google-synthid-ai-content-detector/) (Google)
 
 ### Model Card
-<!-- index: Model Card | Structured doc covering intended use, training data, evaluations, and limitations – required under EU AI Act -->
+<!-- index: Model Card | Structured doc covering intended use, training data, evaluations, and limitations – feeds EU AI Act technical documentation -->
 
 A short structured document, proposed by Mitchell et al. at the 2019 FAT* conference, that ships alongside a trained model and discloses its intended use, training data summary, evaluation results disaggregated across demographic and intersectional groups, known limitations, ethical considerations, and out-of-scope uses. The format was deliberately modeled on hardware datasheets, a one-stop reference for the engineer integrating the component. Adoption is now near-universal at the artifact level: every Hugging Face model has a `README.md` that doubles as a model card, frontier labs publish multi-page cards for each new release (Llama, Claude, Gemini, GPT-class models), and the EU AI Act treats model cards as part of the technical documentation that providers of general-purpose AI models must maintain. Quality varies widely. Many cards omit the disaggregated evaluation results that were the original point, so the existence of a card is weaker evidence of due diligence than its specific contents.
 
@@ -1019,13 +1023,15 @@ The principle that data is subject to the laws and governance of the jurisdictio
 > **Mix-up: Data sovereignty vs. data residency vs. data localization** These travel together but are not synonyms. Residency is a statement of fact about where data physically sits ("our vectors live in eu-west-1"). Localization is a legal requirement that certain data stay in-country. Sovereignty is the broader question of whose laws govern the data wherever it sits, which is why choosing an EU region does not by itself defeat the US CLOUD Act if the provider is US-headquartered. A vendor answering a residency question ("we host in Frankfurt") has not answered the sovereignty question ("can a foreign government compel disclosure"). Pin down which of the three a compliance requirement actually demands before evaluating a deployment.
 
 ### Zero Data Retention (ZDR)
-<!-- index: Zero Data Retention (ZDR) | Provider discards prompts/outputs after inference – contractual API tier, unavailable for Anthropic Mythos-class models -->
+<!-- index: Zero Data Retention (ZDR) | Provider discards prompts/outputs after inference – contractual API tier, restricted for Anthropic's most capable models -->
 
-A contractual commitment from a model provider that prompts and completions are processed in memory and not written to persistent storage once the request completes, so the provider keeps no log it could later review, disclose, or train on. ZDR is an enterprise API tier, not a default: OpenAI, Anthropic, Google, and Azure OpenAI offer it by agreement on eligible endpoints, while consumer chat apps and stateful features (file storage, conversation threads, batch jobs) fall outside it. Gateways such as OpenRouter let callers route only to ZDR-eligible providers. The tension is with abuse monitoring, which normally depends on retained logs. In June 2026 Anthropic released Claude Fable 5 and Mythos 5 with mandatory 30-day retention and human review for safety, with no ZDR option, and in August 2026 OpenAI previewed Private Safety Processing, which scans traffic for misuse and emits only narrow safety signals so ZDR customers keep their guarantee.
+A contractual commitment from a model provider that prompts and completions are processed in memory and not written to persistent storage once the request completes, so the provider keeps no log it could later review, disclose, or train on. ZDR is an enterprise API tier, not a default: OpenAI, Anthropic, Google, and Azure OpenAI offer it by agreement on eligible endpoints, while consumer chat apps and stateful features (file storage, conversation threads, batch jobs) fall outside it. Gateways such as OpenRouter let callers route only to ZDR-eligible providers. The tension is with abuse monitoring, which normally depends on retained logs. In June 2026 Anthropic released Claude Fable 5 and Mythos 5 with mandatory 30-day retention and human review for safety. Its docs still require 30-day retention for these and later "Covered Models" unless an organization qualifies to use them with ZDR. OpenAI took a different route with Private Safety Processing, previewed in August 2026 and rolling out since September, which scans traffic for misuse and emits only narrow safety signals so ZDR customers keep their guarantee.
 
 **Sources:**
 - ["Zero Data Retention (ZDR): What It Means for AI APIs"](https://openrouter.ai/blog/insights/zero-data-retention/) (OpenRouter)
 - ["OpenAI previews zero-retention safety system as Anthropic requires data logs"](https://axios.com/2026/08/19/openai-previews-zero-retention-safety-system-as-anthropic-requires-data-logs) (Axios)
+- ["API and data retention"](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) (Claude API Docs)
+- ["Offering Zero Data Retention for frontier models"](https://openai.com/index/offering-zero-data-retention-for-frontier-models/) (OpenAI)
 - ["Claude Fable data retention compliance"](https://jetstream.security/insights/claude-fable-data-retention-compliance/) (Jetstream Security)
 
 > **Mix-up: ZDR vs. "no training on your data"** Most enterprise API terms already promise not to train on customer inputs, and that promise is often mistaken for ZDR. A provider can decline to train on your prompts and still retain them for 30 days for abuse monitoring, legal holds, or debugging. ZDR covers storage itself. It also binds only the provider: an application that calls a ZDR endpoint can still log every prompt on its own servers, so a vendor's "we use ZDR models" claim says nothing about the vendor's own retention.
@@ -1111,6 +1117,7 @@ An extension of LoRA that enables fine-tuning on quantized weights, backpropagat
 
 **Sources:**
 - ["Parameter-Efficient Fine-Tuning"](https://www.hopsworks.ai/dictionary/parameter-efficient-fine-tuning-of-llms) (Hopsworks)
+- ["QLoRA: Efficient Finetuning of Quantized LLMs"](https://arxiv.org/abs/2305.14314) (Dettmers et al., 2023)
 
 ### Parameter-Efficient Fine-Tuning (PEFT)
 <!-- index: Parameter-Efficient Fine-Tuning (PEFT) | Freezes bulk of model and fine-tunes a small subset – selective, reparameterization (LoRA), or additive methods -->
@@ -1157,10 +1164,10 @@ A system or program that autonomously performs tasks on behalf of a user or anot
 - ["What are Agentic Workflows?"](https://www.ibm.com/think/topics/agentic-workflows) (IBM)
 - ["What Are Agentic Workflows?"](https://www.weaviate.io/blog/what-are-agentic-workflows) (Weaviate)
 
-> **Mix-up: Agent vs. chatbot vs. assistant vs. copilot** These terms have drifted under marketing pressure, but the engineering distinctions still matter for risk. A chatbot is conversation-first and reactive, answering questions inside its own window. A copilot, in the sense Microsoft and GitHub popularized, is embedded inside an existing application and makes contextual suggestions the human accepts, edits, or rejects. An assistant is the broadest term, denoting a general-purpose conversational helper. An agent is the category with real autonomy: it plans multi-step workflows, calls tools and APIs, and takes actions in external systems with limited human approval per step. The risk profile rises across that progression, because an agent can move money, send email, and modify records, while a chatbot can only generate text. OWASP's 2025 LLM Top 10 added new categories because agentic systems expand the attack surface.
+> **Mix-up: Agent vs. chatbot vs. assistant vs. copilot** These terms have drifted under marketing pressure, but the engineering distinctions still matter for risk. A chatbot is conversation-first and reactive, answering questions inside its own window. A copilot, in the sense Microsoft and GitHub popularized, is embedded inside an existing application and makes contextual suggestions the human accepts, edits, or rejects. An assistant is the broadest term, denoting a general-purpose conversational helper. An agent is the category with real autonomy: it plans multi-step workflows, calls tools and APIs, and takes actions in external systems with limited human approval per step. The risk profile rises across that progression, because an agent can move money, send email, and modify records, while a chatbot can only generate text. OWASP publishes a separate Top 10 for agentic applications because agentic systems expand the attack surface.
 >
 > **Sources:**
-> - OWASP 2025 LLM Top 10
+> - [OWASP GenAI Security Project](https://genai.owasp.org/)
 
 ### Agentic Workflow
 <!-- index: Agentic Workflow | Connected agent steps – patterns include reflection, tool use, planning, and multi-agent collaboration -->
@@ -1205,6 +1212,7 @@ In agentic systems, memory refers to the ability of agents to retain context, le
 Empirical relationships showing that model performance improves in predictable power-law fashion as model size (parameters), dataset size, and compute budget scale up. The Kaplan et al. (2020) scaling laws were succeeded by Chinchilla scaling, which suggested approximately 20 tokens of training data per parameter for compute-optimal training.
 
 **Sources:**
+- ["Training Compute-Optimal Large Language Models"](https://arxiv.org/abs/2203.15556) (Hoffmann et al., 2022 – Chinchilla paper)
 - ["Scaling Laws and Emergent Abilities in LLMs"](https://medium.com/@lmpo/scaling-laws-and-emergent-abilities-in-llms-a02d6e98bb14) (Medium)
 
 ### The Bitter Lesson
@@ -1232,14 +1240,17 @@ A loosely defined term for AI with flexible, general intelligence comparable to 
 **Sources:**
 - ["What is Artificial General Intelligence?"](https://www.ibm.com/think/topics/artificial-general-intelligence) (IBM)
 
-> **Discussion: AI 2027 and the AGI timeline as a planning input** The question of when AGI arrives is no longer abstract. The CEOs of OpenAI, Google DeepMind, and Anthropic have all publicly predicted that AGI will arrive within the next five years, and Sam Altman has said OpenAI is targeting "superintelligence in the true sense of the word." In April 2025, former OpenAI researcher Daniel Kokotajlo and collaborators published *AI 2027*, a detailed scenario forecast describing one plausible path from current models through autonomous AI systems capable of recursive self-improvement. The report presents two endings: a "race" scenario in which competitive pressure between US labs and between the US and China leads to catastrophic loss of human control, and a "slowdown" scenario in which coordinated action averts disaster. It was read by over a million people in its first weeks, including U.S. Vice President JD Vance, and has been adapted into tabletop wargames used by policymakers. Kokotajlo has since revised his personal median forecast to around 2030, with significant uncertainty, while the team's model-driven median has shifted back about 1.5 years from the original 2027 superhuman-coder target (notably informed by a METR study suggesting AI coding assistants may slow experienced programmers despite the programmers' subjective impressions of being sped up), and the team's planned follow-up, *AI 2030*, will use somewhat longer timelines while retaining the core dynamic that competitive pressure systematically erodes safety margins.
+> **Discussion: AI 2027 and the AGI timeline as a planning input** The question of when AGI arrives is no longer abstract. The CEOs of OpenAI, Google DeepMind, and Anthropic have all publicly predicted that AGI will arrive within the next five years, and Sam Altman has said OpenAI is targeting "superintelligence in the true sense of the word." In April 2025, former OpenAI researcher Daniel Kokotajlo and collaborators published *AI 2027*, a detailed scenario forecast describing one plausible path from current models through autonomous AI systems capable of recursive self-improvement. The report presents two endings: a "race" scenario in which competitive pressure between US labs and between the US and China leads to catastrophic loss of human control, and a "slowdown" scenario in which coordinated action averts disaster. It was read by over a million people in its first weeks, including U.S. Vice President JD Vance, and has been adapted into tabletop wargames used by policymakers. The team's forecasts lengthened through 2025, informed in part by a METR study suggesting AI coding assistants slowed experienced programmers, and then shortened again in 2026, when METR said developers were likely more sped up than its earlier estimates showed. In the November 2026 update, Kokotajlo's median for a superhuman AI researcher was May 2027 and the other forecasters' medians ran from August to November 2027, all conditional on AI companies not slowing down. The team's follow-up, *AI 2040: Plan A* (July 2026), sets out a recommended policy path rather than a prediction.
 >
 > Whether or not any specific timeline holds, companies are making capital allocation decisions as if transformative AI is imminent. Combined 2026 capital expenditure from Microsoft, Alphabet, Amazon, Meta, and Oracle is projected at $660 to $725 billion, nearly double 2025 levels, with the majority directed at AI compute and data centers. Meta CEO Mark Zuckerberg framed the decision as a wager on AGI, telling analysts that aggressive front-loading prepares the company "for the most optimistic case" and that the downside is slowing builds later. UBS projects global AI capex of $1.3 trillion by 2030. The three leading labs have also published voluntary risk-mitigation frameworks tied to capability thresholds, which reflect internal acknowledgment that dangerously capable systems require operational controls today rather than at some future date. Anthropic's Responsible Scaling Policy (v3.0 in February 2026, v3.4 as of July 2026) defines AI Safety Levels modeled on US biosafety standards and was triggered to ASL-3 in May 2025 over chemical and biological misuse risks. OpenAI's Preparedness Framework (updated April 2025) tracks frontier capabilities by risk tier, and Google DeepMind operates a Frontier Safety Framework with an internal AGI Safety Council.
 >
-> For a CAIO, the practical implication is that AGI timelines are an input to vendor selection, contract length, and workforce planning even for those skeptical of the most aggressive forecasts. The base rate of frontier capability surprises has been high (chain-of-thought reasoning, multimodal models, agentic tool use, and dedicated reasoning models all arrived faster than mainstream expectations), and the asymmetry of being underprepared versus over-prepared favors taking the question seriously. The broader societal implications (cognitive labor displacement, concentration of capability among a small number of labs, US-China security dynamics, and the unsolved alignment problem) are now active topics in regulatory bodies including the EU AI Act, California SB 53, and the UK AI Safety Institute, and they will continue to shape the contractual and compliance environment in which enterprise AI is deployed regardless of when (or whether) AGI in the strict sense actually arrives.
+> For a CAIO, the practical implication is that AGI timelines are an input to vendor selection, contract length, and workforce planning even for those skeptical of the most aggressive forecasts. The base rate of frontier capability surprises has been high (chain-of-thought reasoning, multimodal models, agentic tool use, and dedicated reasoning models all arrived faster than mainstream expectations), and the asymmetry of being underprepared versus over-prepared favors taking the question seriously. The broader societal implications (cognitive labor displacement, concentration of capability among a small number of labs, US-China security dynamics, and the unsolved alignment problem) are now active topics in regulatory bodies including the EU AI Act, California SB 53, and the UK AI Security Institute, and they will continue to shape the contractual and compliance environment in which enterprise AI is deployed regardless of when (or whether) AGI in the strict sense actually arrives.
 >
 > **Sources:**
 > - ["AI 2027"](https://ai-2027.com/) (AI Futures Project)
+> - ["AI 2040: Plan A"](https://ai-2040.com/) (AI Futures Project)
+> - ["Q3.5 Timelines Update: Looks Like the Intelligence Explosion Will Happen in 2027 After All"](https://blog.aifutures.org/p/q35-timelines-update-looks-like-the) (AI Futures Project, November 2026)
+> - ["We are Changing our Developer Productivity Experiment Design"](https://metr.org/blog/2026-02-24-uplift-update/) (METR, February 2026)
 > - ["AI Futures Project"](https://en.wikipedia.org/wiki/AI_Futures_Project) (Wikipedia)
 > - ["Daniel Kokotajlo on AI 2027"](https://80000hours.org/podcast/episodes/daniel-kokotajlo-ai-2027-updates-china-robot-economy/) (80,000 Hours)
 > - ["AI Capex 2026"](https://futurumgroup.com/insights/ai-capex-2026-the-690b-infrastructure-sprint/) (Futurum)
@@ -1273,9 +1284,9 @@ The global cloud providers (AWS, Microsoft Azure, and Google Cloud Platform) tha
 - ["What defines neoclouds"](https://rcrtech.com/programs/rack-to-ran/neoclouds-hyperscalers/) (RCR Wireless)
 
 #### Neocloud
-<!-- index: Neocloud | GPU-optimized cloud emerged 2024–25 – H100 ~$34/hr vs ~$98 hyperscaler (66% cheaper) -->
+<!-- index: Neocloud | GPU-optimized cloud emerged 2024–25 – 8-GPU DGX H100 ~$34/hr vs ~$98 hyperscaler (66% cheaper) -->
 
-A newer category of cloud providers that emerged in late 2024 and gained traction in 2025, purpose-built for AI workloads with GPU infrastructure at lower cost than hyperscalers. Neoclouds offer GPU-as-a-Service, optimized storage, data pipelines, and inference with hourly pricing. Examples include CoreWeave, Crusoe, Lambda Labs, Nebius, Nscale, and Vultr. Uptime Institute analysis found that renting an NVIDIA H100 GPU via a hyperscaler could cost around $98 per hour versus $34 at a neocloud, a 66% saving.
+A newer category of cloud providers that emerged in late 2024 and gained traction in 2025, purpose-built for AI workloads with GPU infrastructure at lower cost than hyperscalers. Neoclouds offer GPU-as-a-Service, optimized storage, data pipelines, and inference with hourly pricing. Examples include CoreWeave, Crusoe, Lambda, Nebius, Nscale, and Vultr. Uptime Institute analysis found that renting an NVIDIA DGX H100 instance (eight GPUs) on demand cost an average of $98 per hour at a hyperscaler versus $34 at a neocloud, a 66% saving.
 
 **Sources:**
 - ["What Is a Neocloud?"](https://blog.equinix.com/blog/2025/10/14/what-is-a-neocloud/) (Equinix)
@@ -1301,17 +1312,17 @@ A deployment model where customers get direct access to physical hardware rather
 ### Silicon
 
 #### GPU (Graphics Processing Unit)
-<!-- index: GPU (Graphics Processing Unit) | Dominant hardware for LLM training/inference – NVIDIA leads with A100, H100, B200 -->
+<!-- index: GPU (Graphics Processing Unit) | Dominant hardware for LLM training/inference – NVIDIA leads with Hopper, Blackwell, and Vera Rubin -->
 
-Accelerators that have become the dominant hardware for training and inference of LLMs due to their efficiency in memory bandwidth utilization and parallel computation. NVIDIA GPUs (notably the A100, H100, and B200) currently lead the market for AI workloads.
+Accelerators that have become the dominant hardware for training and inference of LLMs due to their efficiency in memory bandwidth utilization and parallel computation. NVIDIA GPUs (the Hopper, Blackwell, and Vera Rubin generations) currently lead the market for AI workloads.
 
 **Sources:**
-- [arXiv 2504.06319](https://arxiv.org/abs/2504.06319)
+- ["NVIDIA AI Chip Market Share: Who Are the Next AI Chip Competitors?"](https://resources.altium.com/p/nvidia-holds-80-ai-chip-market-share-whos-next-ai-chip-supplier) (Altium)
 
 #### TPU (Tensor Processing Unit)
-<!-- index: TPU (Tensor Processing Unit) | Google's ML-specific custom accelerators – generations: v4, v5e, v5p, v6 (Trillium), v7 (Ironwood) -->
+<!-- index: TPU (Tensor Processing Unit) | Google's ML-specific custom accelerators – generations: v4, v5e, v5p, v6 (Trillium), v7 (Ironwood), 8t/8i (2026) -->
 
-Google's custom-built accelerators designed specifically for machine learning workloads. Generations include TPU v4, v5e and v5p, the v6 generation marketed as Trillium, and the seventh-generation Ironwood, generally available since November 2025.
+Google's custom-built accelerators designed specifically for machine learning workloads. Generations include TPU v4, v5e and v5p, the v6 generation marketed as Trillium, and the seventh-generation Ironwood, generally available since November 2025. The eighth generation, announced at Google Cloud Next 2026, splits into TPU 8t for training and TPU 8i for inference.
 
 **Sources:**
 - ["Introducing Trillium, sixth-generation TPUs"](https://cloud.google.com/blog/products/compute/introducing-trillium-6th-gen-tpus) (Google Cloud)
@@ -1320,7 +1331,7 @@ Google's custom-built accelerators designed specifically for machine learning wo
 #### NVIDIA Blackwell
 <!-- index: NVIDIA Blackwell | 2024 GPU arch with 208B transistors and FP4 precision – B100/B200/GB200 dominant in 2026 -->
 
-NVIDIA's GPU architecture introduced in 2024 and manufactured on a custom TSMC 4NP process with 208 billion transistors per die. The Blackwell family includes the B100, B200, and GB200 – the last fusing two Blackwell GPUs with a Grace CPU via NVLink-C2C to form the Grace-Blackwell Superchip. The flagship rack-scale system, the GB200 NVL72, pairs 36 Grace CPUs with 72 Blackwell GPUs in a single 72-GPU NVLink domain. Blackwell added a second-generation Transformer Engine with FP4 precision and fifth-generation NVLink, and it entered 2026 as the dominant architecture for both AI training and inference at hyperscale. Its successor, Vera Rubin, entered full production in 2026 and began shipping in Q3 2026 per NVIDIA guidance.
+NVIDIA's GPU architecture introduced in 2024 and manufactured on a custom TSMC 4NP process with 208 billion transistors per GPU, spread across two linked dies. The Blackwell family includes the B100, B200, and GB200 – the last fusing two Blackwell GPUs with a Grace CPU via NVLink-C2C to form the Grace-Blackwell Superchip. The flagship rack-scale system, the GB200 NVL72, pairs 36 Grace CPUs with 72 Blackwell GPUs in a single 72-GPU NVLink domain. Blackwell added a second-generation Transformer Engine with FP4 precision and fifth-generation NVLink, and it entered 2026 as the dominant architecture for both AI training and inference at hyperscale. Its successor, Vera Rubin, entered full production in 2026 and began shipping in Q3 2026 per NVIDIA guidance.
 
 **Sources:**
 - ["Blackwell Architecture"](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/) (NVIDIA)
@@ -1338,25 +1349,25 @@ NVIDIA's GPU architecture introduced in 2022, built on TSMC's 4N process with ov
 #### NVIDIA Grace and Grace-Blackwell Superchip
 <!-- index: NVIDIA Grace and Grace-Blackwell Superchip | Grace Arm CPU paired with GPU via coherent NVLink-C2C – GH200 + Hopper, GB200 + two Blackwell GPUs -->
 
-Grace is NVIDIA's datacenter CPU built on Arm Neoverse V2 cores – the Grace CPU Superchip integrates 144 of them with LPDDR5X memory via a proprietary Scalable Coherency Fabric. The "Superchip" designation describes packaging that fuses a Grace CPU with GPU dies over a coherent NVLink-C2C die-to-die interconnect, eliminating PCIe bottlenecks. The GH200 pairs Grace with a Hopper GPU and the GB200 pairs it with two Blackwell GPUs. Grace is sold almost exclusively as the CPU half of these converged systems, targeting rack-scale AI training and HPC rather than standalone server deployments.
+Grace is NVIDIA's datacenter CPU built on Arm Neoverse V2 cores – the Grace CPU Superchip integrates 144 of them with LPDDR5X memory via a proprietary Scalable Coherency Fabric. The "Superchip" designation describes packaging that fuses a Grace CPU with GPU dies over a coherent NVLink-C2C die-to-die interconnect, eliminating PCIe bottlenecks. The GH200 pairs Grace with a Hopper GPU and the GB200 pairs it with two Blackwell GPUs. Grace is sold mostly as the CPU half of these converged systems, targeting rack-scale AI training and HPC though standalone deployments exist, starting with a large Grace-only rollout at Meta announced in 2026.
 
 **Sources:**
 - ["Grace CPU"](https://www.nvidia.com/en-us/data-center/grace-cpu/) (NVIDIA)
 
 #### AMD Instinct MI300 Series
-<!-- index: AMD Instinct MI300 Series | 3D chiplet design stacking compute dies on HBM – MI325X has 256 GB HBM3E, deployed at scale by Azure and Meta -->
+<!-- index: AMD Instinct MI300 Series | 3D chiplet design stacking compute dies on I/O dies, HBM alongside – MI325X has 256 GB HBM3E, deployed at scale by Azure and Meta -->
 
-AMD's answer to NVIDIA's H100/H200 and B200, built using a 3D chiplet design that stacks compute dies on top of HBM memory stacks rather than placing them side by side. The MI300X ships with 192 GB of HBM3, and the MI325X extends that to 256 GB of HBM3E – offering substantially more on-chip memory than contemporary NVIDIA options. A follow-on MI355X targeting Blackwell launched in 2025. Microsoft Azure and Meta have deployed the MI300X at scale, making it the only non-NVIDIA merchant GPU with confirmed hyperscale adoption through 2025 and into 2026. AMD's next generation, the MI400 series in the Helios rack-scale system, is slated to begin deploying in the second half of 2026, starting with an up-to-6 GW OpenAI partnership announced in October 2025.
+AMD's answer to NVIDIA's H100/H200 and B200, built using a 3D chiplet design that stacks compute dies on top of I/O dies, with HBM memory stacks alongside in the same package. The MI300X ships with 192 GB of HBM3, and the MI325X extends that to 256 GB of HBM3E – offering substantially more on-package memory than contemporary NVIDIA options. A follow-on MI355X targeting Blackwell launched in 2025. Microsoft Azure and Meta have deployed the MI300X at scale. AMD's next generation, the MI450 series in the Helios rack-scale system, began running customer workloads in the second half of 2026 at Anthropic, Meta, Microsoft, OpenAI, and Oracle. OpenAI's partnership with AMD, announced in October 2025, covers up to 6 GW.
 
 **Sources:**
 - ["Instinct MI300 Series"](https://www.amd.com/en/products/accelerators/instinct/mi300.html) (AMD)
-- ["Next Generation Meta Training and Inference Accelerator"](https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/) (Meta AI Blog)
+- ["AMD Reports Third Quarter 2026 Financial Results"](https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results) (AMD)
 - ["OpenAI to deploy AMD Helios rack-scale system as first part of up to 6GW partnership"](https://www.datacenterdynamics.com/en/news/openai-to-deploy-amd-helios-rackscale-system-as-first-part-of-up-to-6gw-partnership/) (DCD)
 
 #### AWS Trainium and Inferentia
 <!-- index: AWS Trainium and Inferentia | Amazon AI chips: Trainium2/3 for training, Inferentia2 for inference – Anthropic Project Rainier uses Trainium2 -->
 
-Amazon's family of custom AI accelerators developed by Annapurna Labs: Trainium, Trainium2, and Trainium3 for model training, Inferentia and Inferentia2 for inference. All generations are programmed through the AWS Neuron SDK, which integrates with PyTorch, JAX, and Hugging Face without requiring code rewrites. Trn2 UltraServers connect up to 64 Trainium2 chips via NeuronLink, AWS's proprietary chip-to-chip fabric. Trn3 UltraServers, generally available since December 2025 on a 3 nm process, connect up to 144 Trainium3 chips. Anthropic is a named customer, with the Trainium2-based Project Rainier cluster – built for Anthropic's training workloads – representing the largest known non-NVIDIA AI training deployment.
+Amazon's family of custom AI accelerators developed by Annapurna Labs: Trainium, Trainium2, and Trainium3 for model training, Inferentia and Inferentia2 for inference. All generations are programmed through the AWS Neuron SDK, which integrates with PyTorch, JAX, and Hugging Face without requiring code rewrites. Trn2 UltraServers connect up to 64 Trainium2 chips via NeuronLink, AWS's proprietary chip-to-chip fabric. Trn3 UltraServers, generally available since December 2025 on a 3 nm process, connect up to 144 Trainium3 chips. Anthropic is a named customer, with the Trainium2-based Project Rainier cluster – built for Anthropic's training workloads – one of the largest AI compute clusters in the world by Anthropic's account.
 
 **Sources:**
 - ["AWS Trainium"](https://aws.amazon.com/ai/machine-learning/trainium/) (AWS)
@@ -1364,13 +1375,15 @@ Amazon's family of custom AI accelerators developed by Annapurna Labs: Trainium,
 - ["Amazon EC2 Trn3 UltraServers"](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/) (AWS)
 
 #### Hyperscaler Custom Silicon
-<!-- index: Hyperscaler Custom Silicon | In-house AI accelerators to cut NVIDIA dependence – examples: Microsoft Maia 200, Meta MTIA, OpenAI/Broadcom -->
+<!-- index: Hyperscaler Custom Silicon | In-house AI accelerators to cut NVIDIA dependence – examples: Microsoft Maia 200, Meta MTIA, OpenAI/Broadcom Jalapeño -->
 
-In-house AI accelerators built by hyperscalers and large model labs to reduce dependence on NVIDIA's pricing, supply constraints, and product roadmap. Microsoft's Azure Maia 100 targets AI training and inference for internal workloads including OpenAI models, Bing, and GitHub Copilot, alongside the Cobalt 100 Arm-based CPU for general compute, and its successor Maia 200, an inference-focused 3 nm accelerator, launched in January 2026. Meta's MTIA v1 and v2 chips run ranking and recommendation inference across Meta's consumer products. OpenAI is developing a custom accelerator chip in partnership with Broadcom. The economic logic is consistent: at sufficient owned volume, custom silicon lowers per-token cost even after amortizing NRE.
+In-house AI accelerators built by hyperscalers and large model labs to reduce dependence on NVIDIA's pricing, supply constraints, and product roadmap. Microsoft's Azure Maia 100 targets AI training and inference for internal workloads including OpenAI models, Bing, and GitHub Copilot, alongside the Cobalt 100 Arm-based CPU for general compute, and its successor Maia 200, an inference-focused 3 nm accelerator, launched in January 2026. Meta's MTIA line began with ranking and recommendation workloads, which MTIA 300 now trains in production, while the MTIA 400, 450, and 500 are aimed mainly at generative-AI inference into 2027. OpenAI unveiled Jalapeño, an LLM inference chip built with Broadcom, in June 2026. The economic logic is consistent: at sufficient owned volume, custom silicon lowers per-token cost even after amortizing NRE.
 
 **Sources:**
 - ["Microsoft Ignite 2023: AI transformation and the technology driving change"](https://blogs.microsoft.com/blog/2023/11/15/microsoft-ignite-2023-ai-transformation-and-the-technology-driving-change/) (Microsoft)
 - ["Next Generation Meta Training and Inference Accelerator"](https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/) (Meta AI Blog)
+- ["Expanding Meta's Custom Silicon to Power Our AI Workloads"](https://about.fb.com/news/2026/03/expanding-metas-custom-silicon/) (Meta)
+- ["OpenAI and Broadcom unveil LLM-optimized inference chip"](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/) (OpenAI)
 - ["Microsoft unveils latest AI chip to reduce reliance on Nvidia"](https://www.bloomberg.com/news/articles/2026-01-26/microsoft-unveils-latest-ai-chip-to-reduce-reliance-on-nvidia) (Bloomberg)
 
 #### Cerebras WSE (Wafer-Scale Engine)
@@ -1402,17 +1415,17 @@ NVIDIA's high-bandwidth intranode interconnects that allow GPUs in a cluster to 
 - ["What are Neoclouds"](https://www.voltagepark.com/blog/neoclouds-the-next-generation-of-ai-infrastructure) (Voltage Park)
 
 #### High-Bandwidth Memory (HBM)
-<!-- index: High-Bandwidth Memory (HBM) | On-chip memory determining model state capacity on AI accelerators – bandwidth is primary inference bottleneck -->
+<!-- index: High-Bandwidth Memory (HBM) | Stacked on-package memory determining model state capacity on AI accelerators – bandwidth is primary inference bottleneck -->
 
-The memory technology used on modern AI accelerators that determines how much model state can be held on-chip. When HBM becomes the bottleneck, systems must reduce batch size, shorten context, or accept higher latency.
+The memory technology used on modern AI accelerators that determines how much model state can be held next to the processor. HBM stacks DRAM dies vertically and sits in the same package as the GPU, not on the chip itself. When HBM becomes the bottleneck, systems must reduce batch size, shorten context, or accept higher latency.
 
 **Sources:**
-- [arXiv 2602.00328](https://arxiv.org/abs/2602.00328)
+- ["High Bandwidth Memory"](https://en.wikipedia.org/wiki/High_Bandwidth_Memory) (Wikipedia)
 
 #### Rack-Scale System (NVL72)
-<!-- index: Rack-Scale System (NVL72) | Single liquid-cooled rack as one logical accelerator: 72 Blackwell GPUs, 36 Grace CPUs, 900 GB/s per GPU, ~120 kW -->
+<!-- index: Rack-Scale System (NVL72) | Single liquid-cooled rack as one logical accelerator: 72 Blackwell GPUs, 36 Grace CPUs, 1.8 TB/s per GPU, ~120 kW -->
 
-A single liquid-cooled rack treated as one logical accelerator rather than as a collection of independent servers. NVIDIA's GB200 NVL72 packages 72 Blackwell GPUs and 36 Grace CPUs connected by a fifth-generation NVLink Switch fabric, exposing one unified 900 GB/s-per-GPU compute domain to the workload. The rack draws roughly 120 kW and ships as the new unit of AI capacity – customers buy racks, not individual GPUs – requiring datacenter infrastructure that can deliver that power density and remove the heat with direct-to-chip liquid cooling.
+A single liquid-cooled rack treated as one logical accelerator rather than as a collection of independent servers. NVIDIA's GB200 NVL72 packages 72 Blackwell GPUs and 36 Grace CPUs connected by a fifth-generation NVLink Switch fabric, exposing one unified 1.8 TB/s-per-GPU compute domain to the workload. The rack draws roughly 120 kW and ships as the new unit of AI capacity – customers buy racks, not individual GPUs – requiring datacenter infrastructure that can deliver that power density and remove the heat with direct-to-chip liquid cooling.
 
 **Sources:**
 - ["GB200 NVL72"](https://www.nvidia.com/en-us/data-center/gb200-nvl72/) (NVIDIA)
@@ -1420,13 +1433,15 @@ A single liquid-cooled rack treated as one logical accelerator rather than as a 
 - ["GB200 Hardware Architecture – Component Supply Chain & BOM"](https://newsletter.semianalysis.com/p/gb200-hardware-architecture-and-component) (SemiAnalysis)
 
 #### AI Fabric (InfiniBand, RoCE, Ultra Ethernet)
-<!-- index: AI Fabric (InfiniBand, RoCE, Ultra Ethernet) | East-west GPU interconnect in training clusters – InfiniBand default, RoCE at Meta/Azure, Ultra Ethernet new -->
+<!-- index: AI Fabric (InfiniBand, RoCE, Ultra Ethernet) | East-west GPU interconnect in training clusters – InfiniBand long the default, Ethernet (RoCE, Ultra Ethernet) now ahead -->
 
-The east-west network connecting GPU nodes inside a training cluster. NVIDIA Quantum InfiniBand is the historical default for the largest training jobs: it is RDMA-native, proprietary, and ships with in-network computing that offloads collective operations. RoCE (RDMA over Converged Ethernet) runs RDMA semantics over standard Ethernet hardware and is the choice of Meta and Microsoft Azure, which prefer Ethernet's open supply chain despite added tuning complexity. The Ultra Ethernet Consortium – a Linux Foundation effort backed by AMD, Broadcom, Cisco, Meta, Microsoft, Oracle, and others – is developing an open standard to give Ethernet feature parity with InfiniBand for AI workloads.
+The east-west network connecting GPU nodes inside a training cluster. NVIDIA Quantum InfiniBand is the historical default for the largest training jobs: it is RDMA-native, proprietary, and ships with in-network computing that offloads collective operations. RoCE (RDMA over Converged Ethernet) runs RDMA semantics over standard Ethernet hardware and is the choice of Meta and Microsoft Azure, which prefer Ethernet's open supply chain despite added tuning complexity. The Ultra Ethernet Consortium – a Linux Foundation effort backed by AMD, Broadcom, Cisco, Meta, Microsoft, Oracle, and others – publishes an open standard to give Ethernet feature parity with InfiniBand for AI workloads, with version 1.0 released in June 2025 and 1.1 in October 2026. Analyst firm Dell'Oro reports that Ethernet more than doubled InfiniBand in AI scale-out networks in 2025.
 
 **Sources:**
 - ["NVIDIA Networking"](https://www.nvidia.com/en-us/networking/) (NVIDIA)
 - ["Ultra Ethernet Consortium"](https://ultraethernet.org/) (Ultra Ethernet Consortium)
+- ["Ultra Ethernet 1.1 spec adds scale-up support"](https://www.networkworld.com/article/4235340/) (Network World)
+- ["Ethernet More Than Doubles Size of InfiniBand"](https://www.delloro.com/newsroom/ethernet-more-than-doubles-size-of-infiniband-as-the-leading-fabric-for-ai-scale-out-networks-in-2025/) (Dell'Oro Group)
 - ["Meta Platforms Is Determined To Make Ethernet Work For AI"](https://www.nextplatform.com/2023/09/26/meta-platforms-is-determined-to-make-ethernet-work-for-ai/) (The Next Platform)
 
 ### Power and Cooling
@@ -1441,12 +1456,13 @@ Cooling that uses water or dielectric fluid rather than air to remove heat from 
 - ["Liquid cooling in the generative AI era"](https://www.datacenterdynamics.com/en/analysis/liquid-cooling-in-the-generative-ai-era/) (Data Center Dynamics)
 
 #### PUE (Power Usage Effectiveness)
-<!-- index: PUE (Power Usage Effectiveness) | Total facility power ÷ IT load; 1.0 = zero overhead – hyperscalers target ~1.1 vs. global average ~1.55–1.59 -->
+<!-- index: PUE (Power Usage Effectiveness) | Total facility power ÷ IT load; 1.0 = zero overhead – hyperscalers target ~1.1 vs. global average 1.52 (2026) -->
 
-Total facility power divided by IT load power – the industry's standard datacenter efficiency metric since The Green Grid formalized it in 2007 (later codified as ISO/IEC 30134-2). A PUE of 1.0 means zero overhead from cooling, lighting, and power conversion. Hyperscalers target around 1.1, and some large purpose-built facilities get close. The global industry average has been flat in the 1.55–1.59 band since roughly 2020, held up by older legacy facilities that skew the aggregate. PUE is also a partial measure: a perfectly efficient facility earning a 1.0 could still be running idle GPUs, because PUE measures overhead losses, not whether the IT load is doing useful work.
+Total facility power divided by IT load power – the industry's standard datacenter efficiency metric since The Green Grid formalized it in 2007 (later codified as ISO/IEC 30134-2). A PUE of 1.0 means zero overhead from cooling, lighting, and power conversion. Hyperscalers target around 1.1, and some large purpose-built facilities get close. The global industry average sat in the 1.55–1.59 band for several years from roughly 2020 and reached 1.52 in Uptime Institute's 2026 survey, held up by older legacy facilities that skew the aggregate. PUE is also a partial measure: a perfectly efficient facility earning a 1.0 could still be running idle GPUs, because PUE measures overhead losses, not whether the IT load is doing useful work.
 
 **Sources:**
 - ["PUE: A Comprehensive Examination of the Metric"](https://www.thegreengrid.org/en/resources/library-and-tools/20-PUE:-A-Comprehensive-Examination-of-the-Metric) (The Green Grid)
+- ["The growing PUE advantage of larger data centers"](https://intelligence.uptimeinstitute.com/resource/growing-pue-advantage-larger-data-centers) (Uptime Institute, 2026)
 - ["Global PUEs – are they going anywhere?"](https://journal.uptimeinstitute.com/global-pues-are-they-going-anywhere/) (Uptime Institute)
 
 #### Power Density (kW per Rack)
@@ -1480,12 +1496,13 @@ The elapsed time between signing a datacenter site and getting utility power ene
 - ["Interconnection Service Requests"](https://www.pjm.com/planning/service-requests) (PJM Interconnection)
 
 #### Behind-the-Meter (BTM) Power
-<!-- index: Behind-the-Meter (BTM) Power | On-site generation bypassing the public grid – e.g., Amazon-Talen (Susquehanna), Crusoe (Permian), Microsoft-TMI -->
+<!-- index: Behind-the-Meter (BTM) Power | On-site generation bypassing the public grid – gas turbines, solar-plus-battery, co-located nuclear -->
 
-On-site or co-located generation connected directly to a datacenter load without flowing through the public utility grid. Used to bypass interconnection queues, escape stranded-grid bottlenecks, and lock in predictable power cost. Configurations include natural gas turbines, solar-plus-battery systems, and nuclear power purchase agreements with adjacent plants. Landmark examples include the 2024 Talen Energy–Amazon deal to operate the Cumulus datacenter campus directly adjacent to the Susquehanna nuclear plant, Crusoe Energy's Permian Basin facilities powered by captured flare gas, and Microsoft's 20-year PPA with Constellation Energy to restart Three Mile Island Unit 1 (renamed the Crane Clean Energy Center) to supply its datacenters. Multi-year utility queue delays have accelerated BTM adoption across the industry.
+On-site or co-located generation connected directly to a datacenter load without flowing through the public utility grid. Used to bypass interconnection queues, escape stranded-grid bottlenecks, and lock in predictable power cost. Configurations include natural gas turbines, solar-plus-battery systems, and nuclear power purchase agreements with adjacent plants. The landmark example is the 2024 Talen Energy–Amazon deal to operate the Cumulus datacenter campus directly adjacent to the Susquehanna nuclear plant, though a June 2025 revision expanded it to 1.9 GW and moved it to a front-of-the-meter arrangement. Not every nuclear deal is behind the meter. Microsoft's 20-year PPA with Constellation Energy to restart Three Mile Island Unit 1 (renamed the Crane Clean Energy Center) delivers power through the grid. Multi-year utility queue delays have accelerated BTM adoption across the industry.
 
 **Sources:**
 - ["Texas Powers Past Virginia in Global Data Center Rankings"](https://www.datacenterknowledge.com/build-design/texas-powers-past-virginia-in-global-data-center-rankings) (Data Center Knowledge)
+- ["Talen to sell Amazon 1.9 GW from Susquehanna nuclear plant"](https://www.utilitydive.com/news/talen-amazon-susquehanna-ppa-front-of-meter-ferc/750440/) (Utility Dive)
 - ["Are AI Datacenters Increasing Electric Bills for American Households?"](https://newsletter.semianalysis.com/p/are-ai-datacenters-increasing-electric) (SemiAnalysis)
 
 ## Frameworks, Platforms, and Runtimes
@@ -1504,7 +1521,7 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 **Sources:**
 - ["LangGraph overview"](https://docs.langchain.com/oss/python/langgraph/overview) (LangChain docs)
 
-**LlamaIndex** An open-source Python and TypeScript framework focused on connecting LLMs to private and enterprise data, with broad capabilities for retrieval-augmented generation and agentic document processing. It provides data connectors, parsers, indexes, retrievers, query engines, and workflows tuned for ingestion and search use cases. Relative to LangChain, LlamaIndex is more opinionated and specialized for data-grounded applications <!-- index: LlamaIndex | Open-source Python/TS framework connecting LLMs to private data via connectors, indexes, and retrievers for RAG -->
+**LlamaIndex** An open-source Python framework focused on connecting LLMs to private and enterprise data, with broad capabilities for retrieval-augmented generation and agentic document processing. It provides data connectors, parsers, indexes, retrievers, query engines, and workflows tuned for ingestion and search use cases. Relative to LangChain, LlamaIndex is more opinionated and specialized for data-grounded applications. The TypeScript version was archived in April 2026, and the company's main focus has shifted to document parsing with LlamaParse <!-- index: LlamaIndex | Open-source Python framework connecting LLMs to private data via connectors, indexes, and retrievers for RAG -->
 
 **Sources:**
 - ["LlamaIndex is more than a RAG framework"](https://developers.llamaindex.ai/python/framework/) (LlamaIndex)
@@ -1524,7 +1541,7 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 **Sources:**
 - [DSPy documentation](https://dspy.ai/)
 
-**AutoGen** An open-source multi-agent framework originally developed by Microsoft Research that introduced patterns such as conversable agents, GroupChat, and event-driven agent runtimes. As of 2026 the project is in maintenance mode (bug fixes and critical security patches only), with its capabilities consolidated into Microsoft Agent Framework for production workloads <!-- index: AutoGen | Microsoft Research multi-agent framework – in maintenance mode 2026, consolidated into Microsoft Agent Framework -->
+**AutoGen** An open-source multi-agent framework originally developed by Microsoft Research that introduced patterns such as conversable agents, GroupChat, and event-driven agent runtimes. Microsoft archived the project in November 2026 and no longer provides fixes or support, with its capabilities consolidated into Microsoft Agent Framework <!-- index: AutoGen | Microsoft Research multi-agent framework – archived Nov 2026, consolidated into Microsoft Agent Framework -->
 
 **Sources:**
 - [microsoft/autogen](https://github.com/microsoft/autogen) (GitHub)
@@ -1534,10 +1551,10 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 **Sources:**
 - ["Microsoft Agent Framework Version 1.0"](https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/) (Microsoft DevBlogs)
 
-**Agent Development Kit (ADK)** Google's open-source (Apache 2.0) framework for building, evaluating, and deploying AI agents, with SDKs for Python, Java, Go, and TypeScript. It applies software-engineering abstractions – agent classes, tools, workflow agents for sequential, parallel, and loop control, a CLI, and a built-in evaluation harness – instead of relying on prompting alone, and supports MCP tools and the Agent-to-Agent (A2A) protocol. ADK is model-agnostic but tuned for Gemini, and deploys to Vertex AI Agent Engine, Cloud Run, or GKE. ADK 2.0, announced at Google I/O on May 19, 2026, adds a graph-based execution engine that mixes deterministic nodes with LLM-driven steps, native human-in-the-loop checkpoints, and a Task API for coordinator-to-subagent delegation <!-- index: Agent Development Kit (ADK) | Google open-source agent framework (Python/Java/Go/TS) for Vertex AI – ADK 2.0 graph workflows May 2026 -->
+**Agent Development Kit (ADK)** Google's open-source (Apache 2.0) framework for building, evaluating, and deploying AI agents, with SDKs for Python, Java, Kotlin, Go, and TypeScript. It applies software-engineering abstractions – agent classes, tools, workflow agents for sequential, parallel, and loop control, a CLI, and a built-in evaluation harness – instead of relying on prompting alone, and supports MCP tools and the Agent-to-Agent (A2A) protocol. ADK is model-agnostic but tuned for Gemini, and deploys to Agent Runtime (formerly Vertex AI Agent Engine), Cloud Run, or GKE. ADK 2.0, announced at Google I/O on May 19, 2026, adds a graph-based execution engine that mixes deterministic nodes with LLM-driven steps, native human-in-the-loop checkpoints, and a Task API for coordinator-to-subagent delegation <!-- index: Agent Development Kit (ADK) | Google open-source agent framework (Python/Java/Kotlin/Go/TS) tuned for Gemini – ADK 2.0 graph workflows May 2026 -->
 
 **Sources:**
-- [Agent Development Kit documentation](https://google.github.io/adk-docs/) (Google)
+- [Agent Development Kit documentation](https://adk.dev/) (Google)
 - ["What's new with Agents: ADK, Agent Engine, and A2A Enhancements"](https://developers.googleblog.com/agents-adk-agent-engine-a2a-enhancements-google-io/) (Google Developers Blog)
 - ["Google ADK 2.0 review"](https://chatforest.com/reviews/google-adk-2-agent-development-kit-review/) (ChatForest)
 
@@ -1553,12 +1570,12 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 
 ### Cloud AI Platforms
 
-**Amazon Bedrock** AWS's fully managed, serverless service for building generative AI applications on top of foundation models from providers including Anthropic, Meta, Mistral AI, Cohere, AI21, Stability AI, OpenAI, DeepSeek, and Amazon itself, all behind a single API. Bedrock adds enterprise capabilities such as model evaluation, fine-tuning, Knowledge Bases for RAG, Agents, Guardrails for content safety, and integration with the rest of AWS <!-- index: Amazon Bedrock | AWS managed GenAI service – unified API across 8+ model providers with fine-tuning, RAG, agents, and guardrails -->
+**Amazon Bedrock** AWS's fully managed, serverless service for building generative AI applications on top of foundation models from providers including Anthropic, Meta, Mistral AI, Cohere, AI21, Stability AI, OpenAI, DeepSeek, and Amazon itself, all behind a single API. Bedrock adds enterprise capabilities such as model evaluation, fine-tuning, Knowledge Bases for RAG, AgentCore for building agents (the older Bedrock Agents closed to new customers in July 2026), Guardrails for content safety, and integration with the rest of AWS <!-- index: Amazon Bedrock | AWS managed GenAI service – unified API across 8+ model providers with fine-tuning, RAG, agents, and guardrails -->
 
 **Sources:**
 - [AWS Bedrock documentation](https://docs.aws.amazon.com/bedrock/)
 
-**Amazon SageMaker** AWS's broader, longer-established machine learning platform covering the full lifecycle of training, tuning, deploying, and monitoring custom ML and deep learning models, including foundation models brought to the platform through JumpStart and SageMaker HyperPod. Unlike Bedrock, which exposes managed foundation models behind a unified API, SageMaker gives direct control over compute, containers, distributed training, and inference endpoints. Many enterprise stacks use both <!-- index: Amazon SageMaker | AWS ML platform for training, tuning, and deploying custom models – JumpStart exposes foundation models -->
+**Amazon SageMaker AI** AWS's broader, longer-established machine learning platform covering the full lifecycle of training, tuning, deploying, and monitoring custom ML and deep learning models, including foundation models brought to the platform through JumpStart and SageMaker HyperPod. Unlike Bedrock, which exposes managed foundation models behind a unified API, SageMaker gives direct control over compute, containers, distributed training, and inference endpoints. Many enterprise stacks use both. AWS renamed the service SageMaker AI in December 2024 and now uses plain "Amazon SageMaker" for a broader data and AI platform <!-- index: Amazon SageMaker AI | AWS ML platform for training, tuning, and deploying custom models – JumpStart exposes foundation models -->
 
 **Sources:**
 - ["Get started with NVIDIA NIM on Amazon SageMaker"](https://aws.amazon.com/blogs/machine-learning/get-started-with-nvidia-nim-inference-microservices-on-amazon-sagemaker/) (AWS blog)
@@ -1569,24 +1586,24 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 - ["Upgrade Azure OpenAI"](https://learn.microsoft.com/en-us/azure/foundry/how-to/upgrade-azure-openai) (Microsoft Learn)
 - ["Foundry gets a new name, adds Anthropic models"](https://www.directionsonmicrosoft.com/reports/foundry-gets-new-name-anthropic-models/) (Directions on Microsoft)
 
-**Google Vertex AI** Google Cloud's unified, fully managed platform for building, deploying, and scaling generative AI applications and traditional ML models. Through Vertex AI Model Garden, customers access over 200 models including Gemini, Imagen, Veo, Anthropic's Claude, and open-source models like Llama and Gemma, alongside MLOps tools <!-- index: Google Vertex AI | Google Cloud unified ML platform – Model Garden exposes 200+ models including Claude, Gemini, and Llama -->
+**Gemini Enterprise Agent Platform (formerly Vertex AI)** Google Cloud's unified, fully managed platform for building, deploying, and scaling generative AI applications and traditional ML models, renamed from Vertex AI in April 2026 and shortened to "Gemini platform" in Google's current docs. Through its Model Garden, customers access over 200 models including Gemini, Imagen, Veo, Anthropic's Claude, and open-source models like Llama and Gemma, alongside MLOps tools <!-- index: Gemini Enterprise Agent Platform (formerly Vertex AI) | Google Cloud unified ML platform – Model Garden exposes 200+ models including Claude, Gemini, and Llama -->
 
 **Sources:**
-- ["Vertex AI"](https://docs.cloud.google.com/vertex-ai/docs) (Google Cloud)
+- ["Gemini Enterprise Agent Platform release notes"](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes) (Google Cloud)
 
-**Google AI Studio** Google's free, browser-based workspace for prompting, prototyping, and obtaining API keys for the Gemini models through the Gemini Developer API. It is targeted at individual developers and rapid experimentation, with a lighter feature set than Vertex AI. A common pattern is to validate ideas in AI Studio and then migrate to Vertex AI for production <!-- index: Google AI Studio | Free browser workspace for prototyping Gemini models – lightweight stepping stone to Vertex AI production -->
+**Google AI Studio** Google's free, browser-based workspace for prompting, prototyping, and obtaining API keys for the Gemini models through the Gemini Developer API. It is targeted at individual developers and rapid experimentation, with a lighter feature set than the Gemini Enterprise Agent Platform (formerly Vertex AI). A common pattern is to validate ideas in AI Studio and then migrate to that platform for production <!-- index: Google AI Studio | Free browser workspace for prototyping Gemini models – lightweight stepping stone to Google Cloud production -->
 
-**NVIDIA NIM** A set of prebuilt, containerized inference microservices, part of NVIDIA AI Enterprise, for deploying optimized AI models on NVIDIA GPU infrastructure. Each NIM bundles a foundation model with optimized inference engines such as TensorRT-LLM, vLLM, and SGLang, plus OpenAI-compatible APIs <!-- index: NVIDIA NIM | Prebuilt containerized inference microservices bundling models with optimized engines and OpenAI-compatible APIs -->
+**NVIDIA NIM** A set of prebuilt, containerized inference microservices, part of NVIDIA AI Enterprise, for deploying optimized AI models on NVIDIA GPU infrastructure. Each NIM bundles a foundation model with an optimized inference engine, vLLM or SGLang for current LLM images, plus OpenAI-compatible APIs <!-- index: NVIDIA NIM | Prebuilt containerized inference microservices bundling models with optimized engines and OpenAI-compatible APIs -->
 
 **Sources:**
 - ["NIM Microservices"](https://docs.nvidia.com/nim/index.html) (NVIDIA)
 
-**IBM watsonx** IBM's enterprise AI and data platform, introduced in 2023, consisting of watsonx.ai (a studio for foundation models including IBM's Granite family), watsonx.data (an open data lakehouse), and watsonx.governance (model risk and lifecycle governance). It is positioned for regulated industries that need to bring AI to private enterprise data with governance controls. Customer prompts and tuning data are not used to train IBM's base models <!-- index: IBM watsonx | Enterprise AI: watsonx.ai (models), .data (governance), .governance (risk) – no customer data used in training -->
+**IBM watsonx** IBM's enterprise AI and data platform, introduced in 2023, consisting of watsonx.ai (a studio for foundation models including IBM's Granite family), watsonx.data (an open data lakehouse), and watsonx.governance (model risk and lifecycle governance). It is positioned for regulated industries that need to bring AI to private enterprise data with governance controls. Customer prompts and tuning data are not used to train IBM's base models <!-- index: IBM watsonx | Enterprise AI: watsonx.ai (models), .data (lakehouse), .governance (risk) – no customer data used in training -->
 
 **Sources:**
 - ["watsonx"](https://www.ibm.com/docs/en/watsonx/w-and-w/2.1.0?topic=overview-watsonx) (IBM)
 
-**Databricks Mosaic AI** Databricks' suite for building, deploying, evaluating, and governing AI agent systems and ML models on the Databricks Data Intelligence Platform. Mosaic AI Model Serving provides a unified, OpenAI-compatible API for hosting Databricks-managed foundation models, fine-tuned variants, custom ML models, and external models from providers like OpenAI and Anthropic <!-- index: Databricks Mosaic AI | Databricks AI suite – Model Serving provides OpenAI-compatible API for internal and external models -->
+**Databricks Mosaic AI** Databricks' suite for building, deploying, evaluating, and governing AI agent systems and ML models on the Databricks Data Intelligence Platform. Databricks has dropped the Mosaic AI name from several components, including AI Search (formerly Vector Search) and Model Training. Its Model Serving product provides a unified, OpenAI-compatible API for hosting Databricks-managed foundation models, fine-tuned variants, custom ML models, and external models from providers like OpenAI and Anthropic <!-- index: Databricks Mosaic AI | Databricks AI suite – Model Serving provides OpenAI-compatible API for internal and external models -->
 
 **Sources:**
 - ["Model Serving"](https://www.databricks.com/product/model-serving) (Databricks)
@@ -1603,7 +1620,7 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 **Sources:**
 - [LiteLLM documentation](https://docs.litellm.ai/)
 
-**OpenRouter** A hosted model marketplace and routing service that provides one OpenAI-compatible API for accessing hundreds of frontier and open models from OpenAI, Anthropic, Google, Meta, Mistral, and others, with a unified billing relationship. Stripe agreed to acquire OpenRouter in August 2026 for a reported $7 billion or more. Developers use it to experiment across models, hedge against provider outages, and avoid signing individual contracts with each model vendor <!-- index: OpenRouter | Hosted model marketplace with one OpenAI-compatible API spanning hundreds of models across major providers – Stripe acquisition announced Aug 2026 -->
+**OpenRouter** A hosted model marketplace and routing service that provides one OpenAI-compatible API for accessing hundreds of frontier and open models from OpenAI, Anthropic, Google, Meta, Mistral, and others, with a unified billing relationship. Stripe agreed to acquire OpenRouter in August 2026 for a reported $7 billion or more, and press reports say the deal closed that November. Developers use it to experiment across models, hedge against provider outages, and avoid signing individual contracts with each model vendor <!-- index: OpenRouter | Hosted model marketplace with one OpenAI-compatible API spanning hundreds of models across major providers – Stripe acquisition announced Aug 2026 -->
 
 **Sources:**
 - [OpenRouter documentation](https://openrouter.ai/docs)
@@ -1615,11 +1632,12 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 - [Portkey documentation](https://portkey.ai/docs)
 - ["Palo Alto Networks Completes Acquisition of Portkey to Secure AI Agents"](https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-portkey-to-secure-ai-agents) (Palo Alto Networks)
 
-**Helicone** An open-source LLM observability and gateway platform that captures requests, responses, costs, latency, and traces for production AI applications through either a one-line proxy or asynchronous logging. It offers dashboards, prompt management, evaluation, caching, rate limiting, and user-level analytics across providers. Mintlify acquired Helicone in March 2026, and the project is now in maintenance mode <!-- index: Helicone | Open-source LLM observability gateway capturing requests, costs, and traces across providers with dashboards – acquired by Mintlify 2026 -->
+**Helicone** An open-source LLM observability and gateway platform that captures requests, responses, costs, latency, and traces for production AI applications through either a one-line proxy or asynchronous logging. It offers dashboards, prompt management, evaluation, caching, rate limiting, and user-level analytics across providers. Mintlify acquired Helicone in March 2026, and in December 2026 it changed hands again and became part of Experiential Labs <!-- index: Helicone | Open-source LLM observability gateway capturing requests, costs, and traces across providers with dashboards – part of Experiential Labs since Dec 2026 -->
 
 **Sources:**
 - [Helicone documentation](https://docs.helicone.ai/)
 - ["Mintlify acquires open-source AI observability platform Helicone"](https://ai-startups.dealroom.co/news/feed/mintlify-acquires-open-source-ai-observability-platform-helicone) (Dealroom)
+- ["Experiential Labs acquires LLM observability startup Helicone"](https://dealroom.co/news/179168-experiential-labs-acquires-llm-observability-startup-helicone/) (Dealroom)
 
 ### Observability and Evaluation
 
@@ -1628,10 +1646,11 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 **Sources:**
 - ["LangSmith"](https://docs.langchain.com/langsmith/home) (LangChain)
 
-**Arize Phoenix** An open-source observability and evaluation library for LLM applications and agents, developed by Arize AI. It provides OpenTelemetry-based tracing, evaluation harnesses, prompt management, and a self-hosted UI for inspecting traces and diagnosing quality regressions <!-- index: Arize Phoenix | Open-source LLM observability library with OpenTelemetry tracing, evaluation, prompt management, and self-hosted UI -->
+**Arize Phoenix** A source-available (Elastic License 2.0) observability and evaluation library for LLM applications and agents, developed by Arize AI, which Dynatrace acquired in October 2026. It provides OpenTelemetry-based tracing, evaluation harnesses, prompt management, and a self-hosted UI for inspecting traces and diagnosing quality regressions <!-- index: Arize Phoenix | Source-available LLM observability library with OpenTelemetry tracing and evaluation – Arize acquired by Dynatrace Oct 2026 -->
 
 **Sources:**
 - ["Phoenix documentation"](https://arize.com/docs/phoenix) (Arize)
+- ["Dynatrace completes Arize acquisition to advance AI observability"](https://www.dynatrace.com/news/blog/dynatrace-completes-acquisition-of-arize) (Dynatrace)
 
 **Weights & Biases Weave** The LLM-focused tracing and evaluation product from Weights & Biases, which CoreWeave acquired in May 2025 for about $1.7 billion. It captures structured traces of LLM and agent calls, supports systematic evaluations with custom scorers, and integrates with the broader W&B platform for experiment management <!-- index: Weights & Biases Weave | LLM tracing and evaluation from W&B with structured traces, custom evaluators, and integrated experiment management -->
 
@@ -1644,7 +1663,7 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 **Sources:**
 - [Braintrust documentation](https://www.braintrust.dev/docs)
 
-**Artificial Analysis** An independent site that benchmarks models and API providers – not your own app – on intelligence (its composite Intelligence Index), output speed, latency, and price, plus crowd-voted image and video arenas. Widely cited as a neutral reference for which model is strongest, fastest, or cheapest <!-- index: Artificial Analysis | Independent site benchmarking model intelligence, speed, and price across labs and API providers -->
+**Artificial Analysis** An independent site that benchmarks models and API providers on intelligence (its composite Intelligence Index), output speed, latency, and price, plus crowd-voted image and video arenas. Widely cited as a neutral reference for which model is strongest, fastest, or cheapest. Its Optima product also lets teams build custom benchmarks from their own files and agent traces <!-- index: Artificial Analysis | Independent site benchmarking model intelligence, speed, and price across labs and API providers -->
 
 **Sources:**
 - [Artificial Analysis](https://artificialanalysis.ai/)
@@ -1666,24 +1685,25 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 **Sources:**
 - [Ollama.com](https://ollama.com/)
 
-**Hugging Face Text Generation Inference (TGI)** Hugging Face's open-source serving runtime for LLMs. It supports continuous batching, tensor parallelism, quantization, streaming, and structured output, and powers the Hugging Face Inference Endpoints product <!-- index: Hugging Face Text Generation Inference (TGI) | HF serving runtime with continuous batching, tensor parallelism, quantization, streaming, and structured output -->
+**Hugging Face Text Generation Inference (TGI)** Hugging Face's open-source serving runtime for LLMs. It supports continuous batching, tensor parallelism, quantization, streaming, and structured output. The repository was archived in 2026, and vLLM and SGLang are the usual replacements <!-- index: Hugging Face Text Generation Inference (TGI) | HF's former LLM serving runtime – archived 2026, replaced by vLLM and SGLang -->
 
 **Sources:**
 - ["Text Generation Inference"](https://huggingface.co/docs/text-generation-inference/index) (Hugging Face)
 
-**NVIDIA Triton Inference Server** NVIDIA's open-source, general-purpose inference server for deploying ML and deep learning models from any major framework, including TensorRT, TensorRT-LLM, PyTorch, TensorFlow, ONNX, and Python backends. It is the serving layer underneath many NVIDIA-based inference stacks <!-- index: NVIDIA Triton Inference Server | Open-source inference server supporting TensorRT, PyTorch, TensorFlow, and ONNX backends -->
+**NVIDIA Dynamo-Triton (formerly Triton Inference Server)** NVIDIA's open-source, general-purpose inference server for deploying ML and deep learning models from any major framework, including TensorRT, TensorRT-LLM, PyTorch, TensorFlow, ONNX, and Python backends. It is the serving layer underneath many NVIDIA-based inference stacks <!-- index: NVIDIA Dynamo-Triton (formerly Triton Inference Server) | Open-source inference server supporting TensorRT, PyTorch, TensorFlow, and ONNX backends -->
 
 **Sources:**
-- ["Triton Inference Server"](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html) (NVIDIA Developer)
+- ["NVIDIA Dynamo-Triton"](https://developer.nvidia.com/dynamo-triton) (NVIDIA Developer)
 
 ### Developer Platforms and Model Hosts
 
-**Hugging Face** The central community platform and company for open machine learning, best known for the Hugging Face Hub, which hosts more than a million open models, hundreds of thousands of datasets, and interactive Spaces demos. It maintains core open-source libraries such as Transformers, Diffusers, Datasets, Accelerate, and TGI <!-- index: Hugging Face | Community hub for 1M+ open models and 100k+ datasets – maintains Transformers, Diffusers, TGI -->
+**Hugging Face** The central community platform and company for open machine learning, best known for the Hugging Face Hub, which hosts more than two million models, hundreds of thousands of datasets, and interactive Spaces demos. It maintains core open-source libraries such as Transformers, Diffusers, Datasets, and Accelerate. NVIDIA agreed to acquire it for about $12.9B in September 2026, pending regulatory approval <!-- index: Hugging Face | Community hub for 2M+ models – maintains Transformers and Diffusers, NVIDIA acquisition pending since Sept 2026 -->
 
 **Sources:**
 - [Hugging Face Hub documentation](https://huggingface.co/docs/hub/index)
+- ["NVIDIA to Acquire Hugging Face"](https://blogs.nvidia.com/blog/2026/09/03/nvidia-to-acquire-hugging-face/) (NVIDIA)
 
-> **Mix-up: Open source vs. open weights vs. open model** Llama, DeepSeek, Qwen, and Mistral are routinely called "open source," but the Open Source Initiative's 2024 Open Source AI Definition (OSAID 1.0) is explicit that this label requires releasing the training code, sufficient information about the training data to enable a substantially equivalent reproduction, and the weights, all under terms allowing use, study, modification, and redistribution. By that standard, Meta's Llama is open-weights rather than open-source: the weights are downloadable under the Llama Community License (which imposes a 700-million-MAU threshold), and Meta has documented training token counts, data mix proportions, and filtering methods for Llama 3 and later in model cards and accompanying papers, but the underlying training data and full training pipeline have not been released. Allen Institute for AI's OLMo and Pythia come closer to the OSI bar by also releasing training data and code. The distinction governs reproducibility, audit, EU AI Act exemptions, and the practical question of whether you can defend a claim of independent verification.
+> **Mix-up: Open source vs. open weights vs. open model** Llama, DeepSeek, Qwen, and Mistral are routinely called "open source," but the Open Source Initiative's 2024 Open Source AI Definition (OSAID 1.0) is explicit that this label requires releasing the training code, sufficient information about the training data to enable a substantially equivalent reproduction, and the weights, all under terms allowing use, study, modification, and redistribution. By that standard, Meta's Llama is open-weights rather than open-source: the weights are downloadable under the Llama Community License (which imposes a 700-million-MAU threshold), and Meta has documented training token counts, data mix proportions, and filtering methods for Llama 3 and later in model cards and accompanying papers, but the underlying training data and full training pipeline have not been released. Allen Institute for AI's OLMo and EleutherAI's Pythia come closer to the OSI bar by also releasing training data and code. The distinction governs reproducibility, audit, EU AI Act exemptions, and the practical question of whether you can defend a claim of independent verification.
 
 **Replicate** A commercial cloud platform for running open-source and custom ML models through a simple HTTP API, with pay-per-second GPU pricing and no infrastructure to manage. It hosts thousands of community-contributed models and lets developers package their own models as containers using its open-source Cog tool. Cloudflare acquired Replicate (announced November 2025), and it continues as a brand within Cloudflare's developer platform <!-- index: Replicate | Cloud platform for running ML models via HTTP with pay-per-second GPU pricing and Cog packaging – acquired by Cloudflare -->
 
@@ -1701,7 +1721,7 @@ Open-source frameworks, cloud platforms, gateways, and runtimes an AI profession
 **Sources:**
 - [Fireworks AI documentation](https://docs.fireworks.ai/)
 
-**Groq** A hardware and cloud inference company that designs the Language Processing Unit, a custom deterministic accelerator optimized for sequential token generation, and operates GroqCloud, which serves popular open-weight models at high tokens-per-second. Groq is known for low inference latency on models such as Llama, Qwen, and DeepSeek. In December 2025 NVIDIA licensed Groq's technology and hired founder Jonathan Ross, while Groq continues as an independent company running GroqCloud. It is unrelated to xAI's Grok chatbot despite the similar name <!-- index: Groq | Custom LPU inference hardware and GroqCloud serving open-weight models at high tokens-per-second – technology licensed to NVIDIA Dec 2025 -->
+**Groq** A hardware and cloud inference company that designs the Language Processing Unit, a custom deterministic accelerator optimized for sequential token generation, and operates GroqCloud, which serves popular open-weight models at high tokens-per-second. Groq is known for low inference latency on models such as Qwen and OpenAI's gpt-oss. In December 2025 NVIDIA licensed Groq's technology and hired founder Jonathan Ross, while Groq continues as an independent company running GroqCloud, with Sachin Gupta named CEO in December 2026. It is unrelated to xAI's Grok chatbot despite the similar name <!-- index: Groq | Custom LPU inference hardware and GroqCloud serving open-weight models at high tokens-per-second – technology licensed to NVIDIA Dec 2025 -->
 
 **Sources:**
 - ["About Us"](https://groq.com/) (Groq)

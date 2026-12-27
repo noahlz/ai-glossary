@@ -41,8 +41,8 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Bolt.new](companies.md#enterprise--developer-ai-products) | StackBlitz's browser-based AI builder that generates full-stack apps entirely in the browser |
 | [Boris Cherny](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Claude Code creator, Head of Applications at Anthropic |
 | [Braintrust](glossary.md#observability-and-evaluation) | Commercial eval and observability platform focused on offline evaluations, datasets, and continuous improvement |
-| [C2PA / Content Credentials](glossary.md#c2pa--content-credentials) | Cryptographically signed manifest tracking generation, edits, and AI status – one EU AI Act Article 50 path |
-| [C2PA Text Embedding](glossary.md#c2pa-text-embedding-unstructured-text-manifests) | C2PA 2.3 method hiding a signed manifest in plain text via invisible Unicode variation selectors – implemented by Encypher |
+| [C2PA / Content Credentials](glossary.md#c2pa--content-credentials) | Cryptographically signed manifest tracking generation, edits, and AI status – covers the metadata layer of EU AI Act Art. 50 marking |
+| [C2PA Text Embedding](glossary.md#c2pa-text-embedding-unstructured-text-manifests) | C2PA method hiding a signed manifest in plain text via invisible Unicode variation selectors – implemented by Encypher |
 | [Cache-Augmented Generation (CAG)](glossary.md#cache-augmented-generation-cag) | Preloads fixed knowledge as KV-cache, skipping retrieval – simpler than RAG for static corpora |
 | [Cerebras WSE (Wafer-Scale Engine)](glossary.md#cerebras-wse-wafer-scale-engine) | Single-wafer processor with ~4T transistors and 900k cores – eliminates inter-chip communication bottleneck |
 | [Chain-of-Thought (CoT) Prompting](glossary.md#chain-of-thought-cot-prompting) | Instructing an LLM to show intermediate reasoning steps – only reliably improves ~100B+ param models |
@@ -171,7 +171,7 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Mira Murati](whoswho.md#founders--lab-leadership) | Former OpenAI CTO and interim CEO (Nov 2023 crisis) – founded Thinking Machines Lab (Feb 2025) |
 | [Mistral AI](companies.md#frontier-labs) | French lab founded 2023 releasing mostly open-weight models, including the frontier Mistral Large 4 |
 | [Mixture of Experts (MoE)](glossary.md#mixture-of-experts-moe) | Layer split into expert subnetworks routing a subset per token – higher compute efficiency than dense models |
-| [Model Card](glossary.md#model-card) | Structured doc covering intended use, training data, evaluations, and limitations – required under EU AI Act |
+| [Model Card](glossary.md#model-card) | Structured doc covering intended use, training data, evaluations, and limitations – feeds EU AI Act technical documentation |
 | [Model Context Protocol (MCP)](glossary.md#model-context-protocol-mcp) | Open standard for AI access to external data/systems – Anthropic Nov 2024, Linux Foundation AAIF since Dec 2025 |
 | [Multimodal Model](glossary.md#multimodal-model) | Foundation model that processes text, images, audio, and/or video together |
 | [Mustafa Suleyman](whoswho.md#founders--lab-leadership) | Microsoft AI CEO (since Mar 2024) – co-founded DeepMind (2010) and Inflection AI (2022) |
@@ -200,17 +200,17 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Pre-training](glossary.md#pre-training) | Initial self-supervised training on large data to build general capability |
 | [Principal Component Analysis (PCA)](glossary.md#principal-component-analysis-pca) | Projects data onto top-K orthogonal axes of maximum variance – cheap linear dim-reduction before clustering |
 | [Prompt](glossary.md#prompt) | Structured input providing context, instructions, and format expectations for an LLM |
-| [Prompt Caching](glossary.md#prompt-caching) | API feature that reuses cached KV state for repeated prompt prefixes at ~10% of normal input token cost |
+| [Prompt Caching](glossary.md#prompt-caching) | API feature that reuses cached KV state for repeated prompt prefixes at ~2.5–10% of normal input token cost |
 | [Prompt Engineering](glossary.md#prompt-engineering) | Designing and refining LLM inputs via techniques like few-shot, CoT, and role assignment |
 | [Prompt Injection](glossary.md#prompt-injection) | Untrusted content carries instructions the model follows as if from the developer (OWASP LLM01) |
-| [Provenance](glossary.md#provenance) | Origin metadata (creator, date, tools, transformations) for verification – EU AI Act Art. 50 applies Aug 2026 |
+| [Provenance](glossary.md#provenance) | Origin metadata (creator, date, tools, transformations) for verification – EU AI Act Art. 50 applies since Aug 2026 |
 | [Pruning](glossary.md#pruning) | Compress model by removing redundant parameters – replaces near-zero values with zero (sparsity) |
 | [PUE (Power Usage Effectiveness)](glossary.md#pue-power-usage-effectiveness) | Total facility power ÷ IT load; 1.0 = zero overhead – hyperscalers target ~1.1 vs. global average ~1.55–1.59 |
 | [Pydantic AI](glossary.md#orchestration-frameworks) | Type-safe Python agent framework treating LLM calls as validated Pydantic functions – with dependency injection |
 | [QLoRA](glossary.md#qlora) | LoRA on quantized 4-bit weights – enables fine-tuning a 65B model on a single 48GB GPU at full 16-bit quality |
 | [Quantization](glossary.md#quantization) | Reduce parameter precision from 32-bit float to 8-bit int or lower – shrinks memory and speeds inference |
 | [Rack-Scale System (NVL72)](glossary.md#rack-scale-system-nvl72) | Single liquid-cooled rack as one logical accelerator: 72 Blackwell GPUs, 36 Grace CPUs, 900 GB/s per GPU, ~120 kW |
-| [Reasoning Model](glossary.md#reasoning-model) | Generates extended chain-of-thought at inference before answering – OpenAI o1 hides the full trace |
+| [Reasoning Model](glossary.md#reasoning-model) | Generates extended chain-of-thought at inference before answering – OpenAI o1 (Sept 2024) was the first widely available |
 | [Recurrent Neural Network (RNN)](glossary.md#recurrent-neural-network-rnn) | Processes sequences step-by-step via hidden state – poor gradient flow on long sequences |
 | [Regularization](glossary.md#regularization) | Techniques to prevent overfitting: L1/L2 weight decay, dropout, early stopping, data augmentation |
 | [Reinforcement Learning (RL)](glossary.md#reinforcement-learning-rl) | Agent learns by interacting with an environment and updating policy on reward signal – powers RLHF |
@@ -271,5 +271,5 @@ Terse, alphabetical quick-reference of every indexed term across `glossary.md`, 
 | [Weights & Biases Weave](glossary.md#observability-and-evaluation) | LLM tracing and evaluation from W&B with structured traces, custom evaluators, and integrated experiment management |
 | [Yann LeCun](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | AMI Labs executive chairman (left Meta 2025), 2018 Turing Award – argues LLMs insufficient for human-level AI |
 | [Yoshua Bengio](whoswho.md#notable-researchers-and-engineers-in-current-discourse) | Mila founder and LawZero president, 2018 Turing Award – chairs International AI Safety Report (UK-commissioned) |
-| [Zero Data Retention (ZDR)](glossary.md#zero-data-retention-zdr) | Provider discards prompts/outputs after inference – contractual API tier, unavailable for Anthropic Mythos-class models |
+| [Zero Data Retention (ZDR)](glossary.md#zero-data-retention-zdr) | Provider discards prompts/outputs after inference – contractual API tier, restricted for Anthropic's most capable models |
 | [Zero-shot Prompting](glossary.md#zero-shot-prompting) | Task performance with no examples, relying on pre-training knowledge – works well with instruction-tuned models |

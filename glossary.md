@@ -1282,9 +1282,9 @@ The global cloud providers (AWS, Microsoft Azure, and Google Cloud Platform) tha
 - ["What defines neoclouds"](https://rcrtech.com/programs/rack-to-ran/neoclouds-hyperscalers/) (RCR Wireless)
 
 #### Neocloud
-<!-- index: Neocloud | GPU-optimized cloud emerged 2024–25 – H100 ~$34/hr vs ~$98 hyperscaler (66% cheaper) -->
+<!-- index: Neocloud | GPU-optimized cloud emerged 2024–25 – 8-GPU DGX H100 ~$34/hr vs ~$98 hyperscaler (66% cheaper) -->
 
-A newer category of cloud providers that emerged in late 2024 and gained traction in 2025, purpose-built for AI workloads with GPU infrastructure at lower cost than hyperscalers. Neoclouds offer GPU-as-a-Service, optimized storage, data pipelines, and inference with hourly pricing. Examples include CoreWeave, Crusoe, Lambda Labs, Nebius, Nscale, and Vultr. Uptime Institute analysis found that renting an NVIDIA H100 GPU via a hyperscaler could cost around $98 per hour versus $34 at a neocloud, a 66% saving.
+A newer category of cloud providers that emerged in late 2024 and gained traction in 2025, purpose-built for AI workloads with GPU infrastructure at lower cost than hyperscalers. Neoclouds offer GPU-as-a-Service, optimized storage, data pipelines, and inference with hourly pricing. Examples include CoreWeave, Crusoe, Lambda, Nebius, Nscale, and Vultr. Uptime Institute analysis found that renting an NVIDIA DGX H100 instance (eight GPUs) on demand cost an average of $98 per hour at a hyperscaler versus $34 at a neocloud, a 66% saving.
 
 **Sources:**
 - ["What Is a Neocloud?"](https://blog.equinix.com/blog/2025/10/14/what-is-a-neocloud/) (Equinix)
@@ -1310,17 +1310,17 @@ A deployment model where customers get direct access to physical hardware rather
 ### Silicon
 
 #### GPU (Graphics Processing Unit)
-<!-- index: GPU (Graphics Processing Unit) | Dominant hardware for LLM training/inference – NVIDIA leads with A100, H100, B200 -->
+<!-- index: GPU (Graphics Processing Unit) | Dominant hardware for LLM training/inference – NVIDIA leads with Hopper, Blackwell, and Vera Rubin -->
 
-Accelerators that have become the dominant hardware for training and inference of LLMs due to their efficiency in memory bandwidth utilization and parallel computation. NVIDIA GPUs (notably the A100, H100, and B200) currently lead the market for AI workloads.
+Accelerators that have become the dominant hardware for training and inference of LLMs due to their efficiency in memory bandwidth utilization and parallel computation. NVIDIA GPUs (the Hopper, Blackwell, and Vera Rubin generations) currently lead the market for AI workloads.
 
 **Sources:**
 - [arXiv 2504.06319](https://arxiv.org/abs/2504.06319)
 
 #### TPU (Tensor Processing Unit)
-<!-- index: TPU (Tensor Processing Unit) | Google's ML-specific custom accelerators – generations: v4, v5e, v5p, v6 (Trillium), v7 (Ironwood) -->
+<!-- index: TPU (Tensor Processing Unit) | Google's ML-specific custom accelerators – generations: v4, v5e, v5p, v6 (Trillium), v7 (Ironwood), 8t/8i (2026) -->
 
-Google's custom-built accelerators designed specifically for machine learning workloads. Generations include TPU v4, v5e and v5p, the v6 generation marketed as Trillium, and the seventh-generation Ironwood, generally available since November 2025.
+Google's custom-built accelerators designed specifically for machine learning workloads. Generations include TPU v4, v5e and v5p, the v6 generation marketed as Trillium, and the seventh-generation Ironwood, generally available since November 2025. The eighth generation, announced at Google Cloud Next 2026, splits into TPU 8t for training and TPU 8i for inference.
 
 **Sources:**
 - ["Introducing Trillium, sixth-generation TPUs"](https://cloud.google.com/blog/products/compute/introducing-trillium-6th-gen-tpus) (Google Cloud)
@@ -1329,7 +1329,7 @@ Google's custom-built accelerators designed specifically for machine learning wo
 #### NVIDIA Blackwell
 <!-- index: NVIDIA Blackwell | 2024 GPU arch with 208B transistors and FP4 precision – B100/B200/GB200 dominant in 2026 -->
 
-NVIDIA's GPU architecture introduced in 2024 and manufactured on a custom TSMC 4NP process with 208 billion transistors per die. The Blackwell family includes the B100, B200, and GB200 – the last fusing two Blackwell GPUs with a Grace CPU via NVLink-C2C to form the Grace-Blackwell Superchip. The flagship rack-scale system, the GB200 NVL72, pairs 36 Grace CPUs with 72 Blackwell GPUs in a single 72-GPU NVLink domain. Blackwell added a second-generation Transformer Engine with FP4 precision and fifth-generation NVLink, and it entered 2026 as the dominant architecture for both AI training and inference at hyperscale. Its successor, Vera Rubin, entered full production in 2026 and began shipping in Q3 2026 per NVIDIA guidance.
+NVIDIA's GPU architecture introduced in 2024 and manufactured on a custom TSMC 4NP process with 208 billion transistors per GPU, spread across two linked dies. The Blackwell family includes the B100, B200, and GB200 – the last fusing two Blackwell GPUs with a Grace CPU via NVLink-C2C to form the Grace-Blackwell Superchip. The flagship rack-scale system, the GB200 NVL72, pairs 36 Grace CPUs with 72 Blackwell GPUs in a single 72-GPU NVLink domain. Blackwell added a second-generation Transformer Engine with FP4 precision and fifth-generation NVLink, and it entered 2026 as the dominant architecture for both AI training and inference at hyperscale. Its successor, Vera Rubin, entered full production in 2026 and began shipping in Q3 2026 per NVIDIA guidance.
 
 **Sources:**
 - ["Blackwell Architecture"](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/) (NVIDIA)
@@ -1347,25 +1347,25 @@ NVIDIA's GPU architecture introduced in 2022, built on TSMC's 4N process with ov
 #### NVIDIA Grace and Grace-Blackwell Superchip
 <!-- index: NVIDIA Grace and Grace-Blackwell Superchip | Grace Arm CPU paired with GPU via coherent NVLink-C2C – GH200 + Hopper, GB200 + two Blackwell GPUs -->
 
-Grace is NVIDIA's datacenter CPU built on Arm Neoverse V2 cores – the Grace CPU Superchip integrates 144 of them with LPDDR5X memory via a proprietary Scalable Coherency Fabric. The "Superchip" designation describes packaging that fuses a Grace CPU with GPU dies over a coherent NVLink-C2C die-to-die interconnect, eliminating PCIe bottlenecks. The GH200 pairs Grace with a Hopper GPU and the GB200 pairs it with two Blackwell GPUs. Grace is sold almost exclusively as the CPU half of these converged systems, targeting rack-scale AI training and HPC rather than standalone server deployments.
+Grace is NVIDIA's datacenter CPU built on Arm Neoverse V2 cores – the Grace CPU Superchip integrates 144 of them with LPDDR5X memory via a proprietary Scalable Coherency Fabric. The "Superchip" designation describes packaging that fuses a Grace CPU with GPU dies over a coherent NVLink-C2C die-to-die interconnect, eliminating PCIe bottlenecks. The GH200 pairs Grace with a Hopper GPU and the GB200 pairs it with two Blackwell GPUs. Grace is sold mostly as the CPU half of these converged systems, targeting rack-scale AI training and HPC though standalone deployments exist, starting with a large Grace-only rollout at Meta announced in 2026.
 
 **Sources:**
 - ["Grace CPU"](https://www.nvidia.com/en-us/data-center/grace-cpu/) (NVIDIA)
 
 #### AMD Instinct MI300 Series
-<!-- index: AMD Instinct MI300 Series | 3D chiplet design stacking compute dies on HBM – MI325X has 256 GB HBM3E, deployed at scale by Azure and Meta -->
+<!-- index: AMD Instinct MI300 Series | 3D chiplet design stacking compute dies on I/O dies, HBM alongside – MI325X has 256 GB HBM3E, deployed at scale by Azure and Meta -->
 
-AMD's answer to NVIDIA's H100/H200 and B200, built using a 3D chiplet design that stacks compute dies on top of HBM memory stacks rather than placing them side by side. The MI300X ships with 192 GB of HBM3, and the MI325X extends that to 256 GB of HBM3E – offering substantially more on-chip memory than contemporary NVIDIA options. A follow-on MI355X targeting Blackwell launched in 2025. Microsoft Azure and Meta have deployed the MI300X at scale, making it the only non-NVIDIA merchant GPU with confirmed hyperscale adoption through 2025 and into 2026. AMD's next generation, the MI400 series in the Helios rack-scale system, is slated to begin deploying in the second half of 2026, starting with an up-to-6 GW OpenAI partnership announced in October 2025.
+AMD's answer to NVIDIA's H100/H200 and B200, built using a 3D chiplet design that stacks compute dies on top of I/O dies, with HBM memory stacks alongside in the same package. The MI300X ships with 192 GB of HBM3, and the MI325X extends that to 256 GB of HBM3E – offering substantially more on-package memory than contemporary NVIDIA options. A follow-on MI355X targeting Blackwell launched in 2025. Microsoft Azure and Meta have deployed the MI300X at scale. AMD's next generation, the MI450 series in the Helios rack-scale system, began running customer workloads in the second half of 2026 at Anthropic, Meta, Microsoft, OpenAI, and Oracle. OpenAI's partnership with AMD, announced in October 2025, covers up to 6 GW.
 
 **Sources:**
 - ["Instinct MI300 Series"](https://www.amd.com/en/products/accelerators/instinct/mi300.html) (AMD)
-- ["Next Generation Meta Training and Inference Accelerator"](https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/) (Meta AI Blog)
+- ["AMD Reports Third Quarter 2026 Financial Results"](https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results) (AMD)
 - ["OpenAI to deploy AMD Helios rack-scale system as first part of up to 6GW partnership"](https://www.datacenterdynamics.com/en/news/openai-to-deploy-amd-helios-rackscale-system-as-first-part-of-up-to-6gw-partnership/) (DCD)
 
 #### AWS Trainium and Inferentia
 <!-- index: AWS Trainium and Inferentia | Amazon AI chips: Trainium2/3 for training, Inferentia2 for inference – Anthropic Project Rainier uses Trainium2 -->
 
-Amazon's family of custom AI accelerators developed by Annapurna Labs: Trainium, Trainium2, and Trainium3 for model training, Inferentia and Inferentia2 for inference. All generations are programmed through the AWS Neuron SDK, which integrates with PyTorch, JAX, and Hugging Face without requiring code rewrites. Trn2 UltraServers connect up to 64 Trainium2 chips via NeuronLink, AWS's proprietary chip-to-chip fabric. Trn3 UltraServers, generally available since December 2025 on a 3 nm process, connect up to 144 Trainium3 chips. Anthropic is a named customer, with the Trainium2-based Project Rainier cluster – built for Anthropic's training workloads – representing the largest known non-NVIDIA AI training deployment.
+Amazon's family of custom AI accelerators developed by Annapurna Labs: Trainium, Trainium2, and Trainium3 for model training, Inferentia and Inferentia2 for inference. All generations are programmed through the AWS Neuron SDK, which integrates with PyTorch, JAX, and Hugging Face without requiring code rewrites. Trn2 UltraServers connect up to 64 Trainium2 chips via NeuronLink, AWS's proprietary chip-to-chip fabric. Trn3 UltraServers, generally available since December 2025 on a 3 nm process, connect up to 144 Trainium3 chips. Anthropic is a named customer, with the Trainium2-based Project Rainier cluster – built for Anthropic's training workloads – one of the largest AI compute clusters in the world by Anthropic's account.
 
 **Sources:**
 - ["AWS Trainium"](https://aws.amazon.com/ai/machine-learning/trainium/) (AWS)
@@ -1373,13 +1373,15 @@ Amazon's family of custom AI accelerators developed by Annapurna Labs: Trainium,
 - ["Amazon EC2 Trn3 UltraServers"](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/) (AWS)
 
 #### Hyperscaler Custom Silicon
-<!-- index: Hyperscaler Custom Silicon | In-house AI accelerators to cut NVIDIA dependence – examples: Microsoft Maia 200, Meta MTIA, OpenAI/Broadcom -->
+<!-- index: Hyperscaler Custom Silicon | In-house AI accelerators to cut NVIDIA dependence – examples: Microsoft Maia 200, Meta MTIA, OpenAI/Broadcom Jalapeño -->
 
-In-house AI accelerators built by hyperscalers and large model labs to reduce dependence on NVIDIA's pricing, supply constraints, and product roadmap. Microsoft's Azure Maia 100 targets AI training and inference for internal workloads including OpenAI models, Bing, and GitHub Copilot, alongside the Cobalt 100 Arm-based CPU for general compute, and its successor Maia 200, an inference-focused 3 nm accelerator, launched in January 2026. Meta's MTIA v1 and v2 chips run ranking and recommendation inference across Meta's consumer products. OpenAI is developing a custom accelerator chip in partnership with Broadcom. The economic logic is consistent: at sufficient owned volume, custom silicon lowers per-token cost even after amortizing NRE.
+In-house AI accelerators built by hyperscalers and large model labs to reduce dependence on NVIDIA's pricing, supply constraints, and product roadmap. Microsoft's Azure Maia 100 targets AI training and inference for internal workloads including OpenAI models, Bing, and GitHub Copilot, alongside the Cobalt 100 Arm-based CPU for general compute, and its successor Maia 200, an inference-focused 3 nm accelerator, launched in January 2026. Meta's MTIA line began with ranking and recommendation workloads, which MTIA 300 now trains in production, while the MTIA 400, 450, and 500 are aimed mainly at generative-AI inference into 2027. OpenAI unveiled Jalapeño, an LLM inference chip built with Broadcom, in June 2026. The economic logic is consistent: at sufficient owned volume, custom silicon lowers per-token cost even after amortizing NRE.
 
 **Sources:**
 - ["Microsoft Ignite 2023: AI transformation and the technology driving change"](https://blogs.microsoft.com/blog/2023/11/15/microsoft-ignite-2023-ai-transformation-and-the-technology-driving-change/) (Microsoft)
 - ["Next Generation Meta Training and Inference Accelerator"](https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/) (Meta AI Blog)
+- ["Expanding Meta's Custom Silicon to Power Our AI Workloads"](https://about.fb.com/news/2026/03/expanding-metas-custom-silicon/) (Meta)
+- ["OpenAI and Broadcom unveil LLM-optimized inference chip"](https://openai.com/index/openai-broadcom-jalapeno-inference-chip/) (OpenAI)
 - ["Microsoft unveils latest AI chip to reduce reliance on Nvidia"](https://www.bloomberg.com/news/articles/2026-01-26/microsoft-unveils-latest-ai-chip-to-reduce-reliance-on-nvidia) (Bloomberg)
 
 #### Cerebras WSE (Wafer-Scale Engine)
@@ -1411,17 +1413,17 @@ NVIDIA's high-bandwidth intranode interconnects that allow GPUs in a cluster to 
 - ["What are Neoclouds"](https://www.voltagepark.com/blog/neoclouds-the-next-generation-of-ai-infrastructure) (Voltage Park)
 
 #### High-Bandwidth Memory (HBM)
-<!-- index: High-Bandwidth Memory (HBM) | On-chip memory determining model state capacity on AI accelerators – bandwidth is primary inference bottleneck -->
+<!-- index: High-Bandwidth Memory (HBM) | Stacked on-package memory determining model state capacity on AI accelerators – bandwidth is primary inference bottleneck -->
 
-The memory technology used on modern AI accelerators that determines how much model state can be held on-chip. When HBM becomes the bottleneck, systems must reduce batch size, shorten context, or accept higher latency.
+The memory technology used on modern AI accelerators that determines how much model state can be held next to the processor. HBM stacks DRAM dies vertically and sits in the same package as the GPU, not on the chip itself. When HBM becomes the bottleneck, systems must reduce batch size, shorten context, or accept higher latency.
 
 **Sources:**
 - [arXiv 2602.00328](https://arxiv.org/abs/2602.00328)
 
 #### Rack-Scale System (NVL72)
-<!-- index: Rack-Scale System (NVL72) | Single liquid-cooled rack as one logical accelerator: 72 Blackwell GPUs, 36 Grace CPUs, 900 GB/s per GPU, ~120 kW -->
+<!-- index: Rack-Scale System (NVL72) | Single liquid-cooled rack as one logical accelerator: 72 Blackwell GPUs, 36 Grace CPUs, 1.8 TB/s per GPU, ~120 kW -->
 
-A single liquid-cooled rack treated as one logical accelerator rather than as a collection of independent servers. NVIDIA's GB200 NVL72 packages 72 Blackwell GPUs and 36 Grace CPUs connected by a fifth-generation NVLink Switch fabric, exposing one unified 900 GB/s-per-GPU compute domain to the workload. The rack draws roughly 120 kW and ships as the new unit of AI capacity – customers buy racks, not individual GPUs – requiring datacenter infrastructure that can deliver that power density and remove the heat with direct-to-chip liquid cooling.
+A single liquid-cooled rack treated as one logical accelerator rather than as a collection of independent servers. NVIDIA's GB200 NVL72 packages 72 Blackwell GPUs and 36 Grace CPUs connected by a fifth-generation NVLink Switch fabric, exposing one unified 1.8 TB/s-per-GPU compute domain to the workload. The rack draws roughly 120 kW and ships as the new unit of AI capacity – customers buy racks, not individual GPUs – requiring datacenter infrastructure that can deliver that power density and remove the heat with direct-to-chip liquid cooling.
 
 **Sources:**
 - ["GB200 NVL72"](https://www.nvidia.com/en-us/data-center/gb200-nvl72/) (NVIDIA)
@@ -1429,13 +1431,15 @@ A single liquid-cooled rack treated as one logical accelerator rather than as a 
 - ["GB200 Hardware Architecture – Component Supply Chain & BOM"](https://newsletter.semianalysis.com/p/gb200-hardware-architecture-and-component) (SemiAnalysis)
 
 #### AI Fabric (InfiniBand, RoCE, Ultra Ethernet)
-<!-- index: AI Fabric (InfiniBand, RoCE, Ultra Ethernet) | East-west GPU interconnect in training clusters – InfiniBand default, RoCE at Meta/Azure, Ultra Ethernet new -->
+<!-- index: AI Fabric (InfiniBand, RoCE, Ultra Ethernet) | East-west GPU interconnect in training clusters – InfiniBand long the default, Ethernet (RoCE, Ultra Ethernet) now ahead -->
 
-The east-west network connecting GPU nodes inside a training cluster. NVIDIA Quantum InfiniBand is the historical default for the largest training jobs: it is RDMA-native, proprietary, and ships with in-network computing that offloads collective operations. RoCE (RDMA over Converged Ethernet) runs RDMA semantics over standard Ethernet hardware and is the choice of Meta and Microsoft Azure, which prefer Ethernet's open supply chain despite added tuning complexity. The Ultra Ethernet Consortium – a Linux Foundation effort backed by AMD, Broadcom, Cisco, Meta, Microsoft, Oracle, and others – is developing an open standard to give Ethernet feature parity with InfiniBand for AI workloads.
+The east-west network connecting GPU nodes inside a training cluster. NVIDIA Quantum InfiniBand is the historical default for the largest training jobs: it is RDMA-native, proprietary, and ships with in-network computing that offloads collective operations. RoCE (RDMA over Converged Ethernet) runs RDMA semantics over standard Ethernet hardware and is the choice of Meta and Microsoft Azure, which prefer Ethernet's open supply chain despite added tuning complexity. The Ultra Ethernet Consortium – a Linux Foundation effort backed by AMD, Broadcom, Cisco, Meta, Microsoft, Oracle, and others – publishes an open standard to give Ethernet feature parity with InfiniBand for AI workloads, with version 1.0 released in June 2025 and 1.1 in October 2026. Analyst firm Dell'Oro reports that Ethernet more than doubled InfiniBand in AI scale-out networks in 2025.
 
 **Sources:**
 - ["NVIDIA Networking"](https://www.nvidia.com/en-us/networking/) (NVIDIA)
 - ["Ultra Ethernet Consortium"](https://ultraethernet.org/) (Ultra Ethernet Consortium)
+- ["Ultra Ethernet 1.1 spec adds scale-up support"](https://www.networkworld.com/article/4235340/) (Network World)
+- ["Ethernet More Than Doubles Size of InfiniBand"](https://www.delloro.com/newsroom/ethernet-more-than-doubles-size-of-infiniband-as-the-leading-fabric-for-ai-scale-out-networks-in-2025/) (Dell'Oro Group)
 - ["Meta Platforms Is Determined To Make Ethernet Work For AI"](https://www.nextplatform.com/2023/09/26/meta-platforms-is-determined-to-make-ethernet-work-for-ai/) (The Next Platform)
 
 ### Power and Cooling
@@ -1450,12 +1454,13 @@ Cooling that uses water or dielectric fluid rather than air to remove heat from 
 - ["Liquid cooling in the generative AI era"](https://www.datacenterdynamics.com/en/analysis/liquid-cooling-in-the-generative-ai-era/) (Data Center Dynamics)
 
 #### PUE (Power Usage Effectiveness)
-<!-- index: PUE (Power Usage Effectiveness) | Total facility power ÷ IT load; 1.0 = zero overhead – hyperscalers target ~1.1 vs. global average ~1.55–1.59 -->
+<!-- index: PUE (Power Usage Effectiveness) | Total facility power ÷ IT load; 1.0 = zero overhead – hyperscalers target ~1.1 vs. global average 1.52 (2026) -->
 
-Total facility power divided by IT load power – the industry's standard datacenter efficiency metric since The Green Grid formalized it in 2007 (later codified as ISO/IEC 30134-2). A PUE of 1.0 means zero overhead from cooling, lighting, and power conversion. Hyperscalers target around 1.1, and some large purpose-built facilities get close. The global industry average has been flat in the 1.55–1.59 band since roughly 2020, held up by older legacy facilities that skew the aggregate. PUE is also a partial measure: a perfectly efficient facility earning a 1.0 could still be running idle GPUs, because PUE measures overhead losses, not whether the IT load is doing useful work.
+Total facility power divided by IT load power – the industry's standard datacenter efficiency metric since The Green Grid formalized it in 2007 (later codified as ISO/IEC 30134-2). A PUE of 1.0 means zero overhead from cooling, lighting, and power conversion. Hyperscalers target around 1.1, and some large purpose-built facilities get close. The global industry average sat in the 1.55–1.59 band for several years from roughly 2020 and reached 1.52 in Uptime Institute's 2026 survey, held up by older legacy facilities that skew the aggregate. PUE is also a partial measure: a perfectly efficient facility earning a 1.0 could still be running idle GPUs, because PUE measures overhead losses, not whether the IT load is doing useful work.
 
 **Sources:**
 - ["PUE: A Comprehensive Examination of the Metric"](https://www.thegreengrid.org/en/resources/library-and-tools/20-PUE:-A-Comprehensive-Examination-of-the-Metric) (The Green Grid)
+- ["The growing PUE advantage of larger data centers"](https://intelligence.uptimeinstitute.com/resource/growing-pue-advantage-larger-data-centers) (Uptime Institute, 2026)
 - ["Global PUEs – are they going anywhere?"](https://journal.uptimeinstitute.com/global-pues-are-they-going-anywhere/) (Uptime Institute)
 
 #### Power Density (kW per Rack)
@@ -1489,12 +1494,13 @@ The elapsed time between signing a datacenter site and getting utility power ene
 - ["Interconnection Service Requests"](https://www.pjm.com/planning/service-requests) (PJM Interconnection)
 
 #### Behind-the-Meter (BTM) Power
-<!-- index: Behind-the-Meter (BTM) Power | On-site generation bypassing the public grid – e.g., Amazon-Talen (Susquehanna), Crusoe (Permian), Microsoft-TMI -->
+<!-- index: Behind-the-Meter (BTM) Power | On-site generation bypassing the public grid – gas turbines, solar-plus-battery, co-located nuclear -->
 
-On-site or co-located generation connected directly to a datacenter load without flowing through the public utility grid. Used to bypass interconnection queues, escape stranded-grid bottlenecks, and lock in predictable power cost. Configurations include natural gas turbines, solar-plus-battery systems, and nuclear power purchase agreements with adjacent plants. Landmark examples include the 2024 Talen Energy–Amazon deal to operate the Cumulus datacenter campus directly adjacent to the Susquehanna nuclear plant, Crusoe Energy's Permian Basin facilities powered by captured flare gas, and Microsoft's 20-year PPA with Constellation Energy to restart Three Mile Island Unit 1 (renamed the Crane Clean Energy Center) to supply its datacenters. Multi-year utility queue delays have accelerated BTM adoption across the industry.
+On-site or co-located generation connected directly to a datacenter load without flowing through the public utility grid. Used to bypass interconnection queues, escape stranded-grid bottlenecks, and lock in predictable power cost. Configurations include natural gas turbines, solar-plus-battery systems, and nuclear power purchase agreements with adjacent plants. The landmark example is the 2024 Talen Energy–Amazon deal to operate the Cumulus datacenter campus directly adjacent to the Susquehanna nuclear plant, though a June 2025 revision expanded it to 1.9 GW and moved it to a front-of-the-meter arrangement. Not every nuclear deal is behind the meter. Microsoft's 20-year PPA with Constellation Energy to restart Three Mile Island Unit 1 (renamed the Crane Clean Energy Center) delivers power through the grid. Multi-year utility queue delays have accelerated BTM adoption across the industry.
 
 **Sources:**
 - ["Texas Powers Past Virginia in Global Data Center Rankings"](https://www.datacenterknowledge.com/build-design/texas-powers-past-virginia-in-global-data-center-rankings) (Data Center Knowledge)
+- ["Talen to sell Amazon 1.9 GW from Susquehanna nuclear plant"](https://www.utilitydive.com/news/talen-amazon-susquehanna-ppa-front-of-meter-ferc/750440/) (Utility Dive)
 - ["Are AI Datacenters Increasing Electric Bills for American Households?"](https://newsletter.semianalysis.com/p/are-ai-datacenters-increasing-electric) (SemiAnalysis)
 
 ## Frameworks, Platforms, and Runtimes
